@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../docs/site-upgrade/banner.png" alt="site-upgrade: turns any website into one its owner is proud to show. True claims, a design from the brand's own material, checked in a real browser, shipped as PRs." width="100%">
+  <img src="../../docs/site-of-the-day/banner.png" alt="site-of-the-day: makes a site worthy of a day on Awwwards, from scratch or from what's there: every claim true, its design from the brand's own material. 9/10 before anyone says done." width="100%">
 </p>
 
 <p align="center">
@@ -7,23 +7,25 @@
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-0b0b0b?style=flat" alt="MIT license"></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent%20Skills-compatible-0b0b0b?style=flat" alt="Agent Skills compatible"></a>
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-0b0b0b?style=flat" alt="Claude Code plugin"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/site--upgrade-v2.0.0-0b0b0b?style=flat" alt="site-upgrade v2.0.0"></a>
+  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/site--of--the--day-v3.0.0-0b0b0b?style=flat" alt="site-of-the-day v3.0.0"></a>
 </p>
 
-# site-upgrade
+# site-of-the-day
 
 <sub>A recipe from [tebzira](../../README.md), the blend of agent skills I use in my own work.</sub>
 
-Most design skills teach an agent taste. **site-upgrade** teaches it the whole job a senior design engineer does when a company says *"make our website premium"*:
+Most design skills teach an agent taste. **site-of-the-day** teaches it the whole job a senior design engineer does when someone says *"make our website premium"*, or *"make me a site worth a day on Awwwards"*, whether there's a site already or nothing yet:
 
 1. find out what's actually **true** about the product before writing a word,
-2. design from the **brand's own material**, not from the category's defaults,
+2. design from the **brand's own material**, not from the category's defaults, with a **device of its own for every section**,
 3. build the one or two **moments** visitors remember, with the real product as the hero,
 4. make the contact form **actually reach someone**,
 5. ship **SEO, social cards and security headers** as their own PR,
 6. **look at every screen** at four widths, in every theme, with reduced motion, on a production build,
 7. **score it honestly** and refuse to say "done" below 9/10,
 8. and hand over **PRs the team can review**, with an update they can paste.
+
+Along the way it calls the best specialist skills you have installed (design taste, motion, performance, SEO) at the phase each one is good at, and keeps its own gates in charge.
 
 It wasn't written from theory. It was distilled from real sites that shipped, and from every reaction their owners had along the way, including the ones that started with *"not the kind of spice I'm looking for"*.
 
@@ -34,13 +36,13 @@ It wasn't written from theory. It was distilled from real sites that shipped, an
 *On this site, the stamp in the name becomes an ink seal that slams onto a real invoice.*
 
 <p>
-  <a href="https://invoicestamp.com"><img src="../../docs/site-upgrade/showcase/is-home-1440.webp" alt="InvoiceStamp home page: 'Beautiful invoices, in seconds.' beside an iPhone running the app and an A4 invoice with a PAID stamp" width="100%"></a>
+  <a href="https://invoicestamp.com"><img src="../../docs/site-of-the-day/showcase/is-home-1440.webp" alt="InvoiceStamp home page: 'Beautiful invoices, in seconds.' beside an iPhone running the app and an A4 invoice with a PAID stamp" width="100%"></a>
 </p>
 
 <table>
   <tr>
-    <td width="50%"><img src="../../docs/site-upgrade/showcase/is-demo-1440.webp" alt="A live invoice: an editor styled like the app beside a real A4 document that updates as you edit"></td>
-    <td width="50%"><img src="../../docs/site-upgrade/showcase/is-templates-1440.webp" alt="A 3D coverflow of real rendered invoice templates"></td>
+    <td width="50%"><img src="../../docs/site-of-the-day/showcase/is-demo-1440.webp" alt="A live invoice: an editor styled like the app beside a real A4 document that updates as you edit"></td>
+    <td width="50%"><img src="../../docs/site-of-the-day/showcase/is-templates-1440.webp" alt="A 3D coverflow of real rendered invoice templates"></td>
   </tr>
   <tr>
     <td><sub><b>A live invoice.</b> Edit the quantities; only the values that changed flash, and the totals tween.</sub></td>
@@ -50,7 +52,7 @@ It wasn't written from theory. It was distilled from real sites that shipped, an
 
 <sub>Earned exceptions, named in its direction contract: the indigo and the italic serif accent look like generated-site defaults, but both come from the app's own UI and its product reel's titles.</sub>
 
-[Read the case study →](../../docs/site-upgrade/case-studies/invoicestamp.md)
+[Read the case study →](../../docs/site-of-the-day/case-studies/invoicestamp.md)
 
 ### InvoiceStamp Help Center, built from nothing
 
@@ -58,8 +60,8 @@ It wasn't written from theory. It was distilled from real sites that shipped, an
 
 <table>
   <tr>
-    <td width="50%"><a href="https://help.invoicestamp.com"><img src="../../docs/site-upgrade/showcase/help-home-1440.webp" alt="Help center home: 'How can we help?' over a deep indigo stage"></a></td>
-    <td width="50%"><img src="../../docs/site-upgrade/showcase/help-404-1440.webp" alt="404 page: an invoice numbered INV-0404 with a NOT FOUND stamp"></td>
+    <td width="50%"><a href="https://help.invoicestamp.com"><img src="../../docs/site-of-the-day/showcase/help-home-1440.webp" alt="Help center home: 'How can we help?' over a deep indigo stage"></a></td>
+    <td width="50%"><img src="../../docs/site-of-the-day/showcase/help-404-1440.webp" alt="404 page: an invoice numbered INV-0404 with a NOT FOUND stamp"></td>
   </tr>
   <tr>
     <td><sub><b>The brand owns the frame,</b> the reading column stays calm.</sub></td>
@@ -67,13 +69,19 @@ It wasn't written from theory. It was distilled from real sites that shipped, an
   </tr>
 </table>
 
-[Read the case study →](../../docs/site-upgrade/case-studies/help-center.md)
+[Read the case study →](../../docs/site-of-the-day/case-studies/help-center.md)
 
 ### BigBang Cloud, one company and two complete directions
 
 A B2B private cloud for ERP systems, taken from a template through a "ground control" direction with a mascot rendered from the owner's own 3D model of the logo, then through a corporate direction with problem-to-answer illustrations, an honest comparison with the hyperscalers and a catalog that turns into qualified leads. *Screenshots arrive when the new site is live on its domain.*
 
-[Read the case study →](../../docs/site-upgrade/case-studies/bigbang-cloud.md)
+[Read the case study →](../../docs/site-of-the-day/case-studies/bigbang-cloud.md)
+
+### A developer's portfolio, rebuilt as rooms
+
+*The work becomes an investigation, the photographs a street you steal from, the biography a read where the owner's name rewrites itself.* Each room got a device made from its own content, and the owner stopped the two passes that borrowed another room's.
+
+[Read the case study →](../../docs/site-of-the-day/case-studies/portfolio.md)
 
 ## What makes it different
 
@@ -82,7 +90,10 @@ A B2B private cloud for ERP systems, taken from a template through a "ground con
 | **Truth before design** | A claims ledger (shipped, not shipped, unknown, numbers with their source) is filled before anything is designed. Invented proof, unsourced uptime figures and "join 10,000+ teams" never make it to the page; unknown figures leave an optional slot and a fact-check form for whoever can answer. |
 | **The brand decides the look** | An idea sentence (*"On this site, X becomes Y"*) taken from what only this company has, tested by putting the nearest competitor's name in it. Palette by color theory, sampled from the brand's own material. |
 | **Tells, with earned exceptions** | A dated registry of what makes a site read as generated. Unlike a ban list, a tell is allowed when the brand itself puts it there, and the exception has to be named with its reason. |
-| **Three modes** | Persuade (product and company sites), Read (help centers, docs, changelogs) and Experience (portfolios) each get their own rules. A help center is not a landing page. |
+| **Three modes** | Persuade (product and company sites), Read (help centers, docs, changelogs) and Experience (portfolios, galleries, biographies) each get their own rules. A help center is not a landing page, and a biography is not a gallery. |
+| **Same craft, never the same device** | When an owner says "do it like that section", they mean its level. Each section gets a device made from its own content: a gallery is browsed, a biography is read, a body of work is investigated. |
+| **Personal sites are protected** | A portfolio is an OSINT target. Every image is audited before it ships: strangers' names in a frame, plates, signatures, anything that places home, location metadata. Contact details never sit in plain HTML. |
+| **Companions, called at their phase** | Design-taste, motion, performance and SEO skills widen the options when they're installed; the claims ledger, the direction contract, the feel gate and the 9/10 critique stay in charge. |
 | **The 9/10 rule** | A written, scored critique from screenshots, weighted like an awards jury, with caps that stop a pretty page from hiding a blank band or an invented claim. Up to three rounds; scores below 9 are reported, never rounded up. |
 | **A feedback decoder** | What owners actually say ("it feels like PowerPoint", "colors out of balance", "cheap replica", "all indigo is boring") mapped to what to change. |
 | **It ships like an engineer** | A contact route with bot checks and a designed team email, SEO and standards as a stacked PR, CSP and security headers, a before/after report, a `DESIGN.md` for the next agent, and PRs with a paste-ready team update. |
@@ -110,7 +121,7 @@ The method works on any stack; the recipes and snippets come from where they shi
 **Any agent that reads Agent Skills** (Claude Code, Codex, Cursor, Gemini CLI and others), with the [`skills` CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add vvhybe/tebzira --skill site-upgrade
+npx skills add vvhybe/tebzira --skill site-of-the-day
 ```
 
 <details>
@@ -118,8 +129,22 @@ npx skills add vvhybe/tebzira --skill site-upgrade
 
 ```
 /plugin marketplace add vvhybe/tebzira
-/plugin install site-upgrade@tebzira
+/plugin install site-of-the-day@tebzira
 ```
+
+</details>
+
+<details>
+<summary><b>Upgrading from site-upgrade</b></summary>
+
+The skill was called **site-upgrade** until 3.0. Reinstall it under its new name:
+
+```
+/plugin uninstall site-upgrade@tebzira
+/plugin install site-of-the-day@tebzira
+```
+
+With a linked clone, replace `~/.claude/skills/site-upgrade` with a link to `skills/site-of-the-day`. Scanner exceptions you already marked with `site-upgrade-allow` or a `.site-upgrade-allow` file keep working.
 
 </details>
 
@@ -128,7 +153,7 @@ npx skills add vvhybe/tebzira --skill site-upgrade
 
 ```bash
 git clone https://github.com/vvhybe/tebzira.git ~/src/tebzira
-ln -s ~/src/tebzira/skills/site-upgrade ~/.claude/skills/site-upgrade
+ln -s ~/src/tebzira/skills/site-of-the-day ~/.claude/skills/site-of-the-day
 ```
 
 </details>
@@ -163,7 +188,7 @@ Every check the skill relies on is a script you can run yourself.
 **`slop-scan.mjs`** scans source for generated-site tells, invented proof, genre copy, dead links, secrets and known traps. Zero dependencies. Earned exceptions are named, never silent.
 
 ```text
-$ node skills/site-upgrade/scripts/slop-scan.mjs tests/fixtures/sloppy-site   # from the repo root
+$ node skills/site-of-the-day/scripts/slop-scan.mjs tests/fixtures/sloppy-site   # from the repo root
 slop-scan: 2 files in tests/fixtures/sloppy-site: 4 error(s), 22 warning(s)
 
 ERROR invented-proof  Social proof that needs a source (2)
@@ -200,7 +225,7 @@ all pages pass
 ## What's in the box
 
 ```text
-site-upgrade/
+site-of-the-day/
 ├── SKILL.md                  the map: rules, modes, phases, checkpoints
 ├── references/               read one per phase
 │   ├── discovery.md          truth sources, claims ledger, subject inventory
@@ -211,6 +236,8 @@ site-upgrade/
 │   ├── three-d.md            3D mascots and objects, from source model to runtime
 │   ├── media.md              video, images, device frames, logos, QR codes, protected assets
 │   ├── read-mode.md          help centers, docs and changelogs
+│   ├── experience-mode.md    portfolios: rooms, a gallery, a biography, the owner's voice, privacy
+│   ├── companions.md         the specialist skills it calls, by phase, and what to refuse
 │   ├── contact-email.md      the form, the route, bot checks, the team email, booking
 │   ├── seo-standards.md      rendering, metadata, social cards, JSON-LD, headers, static exports
 │   ├── verification.md       the browser loop and the scripted checks
@@ -225,15 +252,19 @@ site-upgrade/
 
 ## Standing on shoulders
 
-site-upgrade learned from the best open design skills and credits them gladly. If you have them installed, it uses them in the direction phase.
+site-of-the-day learned from the best open design skills and credits them gladly. If you have them installed, it calls them at the phase they're best at ([companions.md](references/companions.md)).
 
 - [**taste-skill**](https://github.com/Leonxlnx/taste-skill) by Leonxlnx: the subject inventory, the competitor test, the "one live thing", the scored critique with caps, and the dated registry of tells.
 - [**impeccable**](https://github.com/pbakaus/impeccable) by Paul Bakaus: surface modes, the craft floor (browser surfaces are part of the design), the direction contract, and calibrating against the looks generated sites cluster around.
 - [**awesome-design-md**](https://github.com/VoltAgent/awesome-design-md) by VoltAgent: the `DESIGN.md` format the skill writes at the end so the next agent stays on brand.
 - [**img2threejs**](https://github.com/img2threejs/img2threejs): procedural Three.js reconstruction from a reference image, the second rung of the 3D source ladder.
 - [**claude-seo**](https://github.com/AgriciDaniel/claude-seo) by AgriciDaniel: current search guidance the SEO phase defers to.
+- [**frontend-design**](https://github.com/anthropics/claude-plugins-public/tree/main/plugins/frontend-design) by Anthropic: the calibration against generated defaults, in the direction phase.
+- [**superpowers**](https://github.com/obra/superpowers) by Jesse Vincent: brainstorming the owner's intent, and verifying before claiming.
+- [**motionmaxxing**](https://github.com/Tejashmakwana/motionmaxxing) by Tejash Makwana: films and reels made like a motion designer's.
+- [**ui-ux-pro-max**](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) by nextlevelbuilder and [**agent-skills**](https://github.com/addyosmani/agent-skills) by Addy Osmani: UX checklists, performance and browser testing.
 
-Where those skills focus on the page, site-upgrade wraps the whole engagement around it: truth, conversion, standards, verification and delivery.
+Where those skills focus on the page, site-of-the-day wraps the whole engagement around it: truth, conversion, standards, verification and delivery.
 
 ## Contributing
 

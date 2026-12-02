@@ -13,7 +13,7 @@ Here a tell is a default to refuse, not a law. It is **earned** when the brand's
 - Hairline blueprint frames, corner marks and mono micro-labels, as one system for an infrastructure company, used where they carry structure.
 - T-3, T-2, T-1, T-0 numbering, because the countdown is the content.
 
-To name an earned tell for the scanner, put `site-upgrade-allow: <rule> <reason>` in a comment; it covers its own line and the lines after it up to the next blank line. For a repo-wide exception, add `<rule> <reason>` to a `.site-upgrade-allow` file at the root. Rule ids (`node <skill>/scripts/slop-scan.mjs --list-rules`): `gradient-text`, `violet-gradient`, `glow`, `glass`, `eyebrow`, `numbered-sections`, `emoji-icon`, `decorative-pulse`, `transition-all`, `layout-tween`, `bounce-ease`, `invented-proof`, `fake-people`, `unsourced-uptime`, `placeholder`, `genre-copy`, `vague-cta`, `not-just`, `middot-meta`, `dead-link`, `img-no-alt`, `clarity-id`, `search-params-layout`, `boolean-env`, `secret`, `env-committed`, `reduced-motion`, `scroll-scrub`, `generated-audio`.
+To name an earned tell for the scanner, put `site-of-the-day-allow: <rule> <reason>` in a comment; it covers its own line and the lines after it up to the next blank line. For a repo-wide exception, add `<rule> <reason>` to a `.site-of-the-day-allow` file at the root. Rule ids (`node <skill>/scripts/slop-scan.mjs --list-rules`): `gradient-text`, `violet-gradient`, `glow`, `glass`, `eyebrow`, `numbered-sections`, `emoji-icon`, `decorative-pulse`, `transition-all`, `layout-tween`, `bounce-ease`, `invented-proof`, `fake-people`, `unsourced-uptime`, `placeholder`, `genre-copy`, `vague-cta`, `not-just`, `middot-meta`, `dead-link`, `img-no-alt`, `clarity-id`, `search-params-layout`, `boolean-env`, `secret`, `env-committed`, `reduced-motion`, `scroll-scrub`, `generated-audio`.
 
 ## Palette and surface
 
@@ -77,6 +77,10 @@ To name an earned tell for the scanner, put `site-upgrade-allow: <rule> <reason>
 | "Get started" and "Learn more" | The action's real name |
 | Middle-dot meta strings ("Fast · Secure · Simple") | A sentence |
 | Lorem ipsum, "Image here", grey placeholder boxes | Real content, or the section waits |
+
+## Borrowed devices
+
+A device lifted from a reference site reads as a copy to the owner, even when no visitor would place it. A hero that took one portfolio's loader and silk background almost as is was rejected: "I'm just a copy, a Frankenstein." Take the quality the reference has, never its mechanism (direction.md § 7). The same holds inside one site: a device reused from another of its sections reads as a template (SKILL.md, ground rule 12).
 
 ## Why removing tells is not enough
 

@@ -229,12 +229,7 @@ An embedded scheduling iframe clashes with the design and widens the CSP. Proxy 
 
 ## Experience mode: portfolios and showcases
 
-- The work leads from the first viewport. The interface recedes.
-- A cover treatment can carry the identity (a 1-bit black-and-white cover that develops into the project's native colors on hover), but on a project's own page the screens show in their native colors.
-- Each project page is a case study: a short summary, chapters, each screen explained as a numbered figure with a note, and a story built only from verified facts. Dates come from git history and releases.
-- Carousels of shots scroll gently and loop without a seam, holding each shot long enough to see.
-- Personality lives in small, optional places: page titles written as paths (`~/name/contact`), a console easter egg, keyboard navigation for the curious. None of it blocks the work.
-- Client work follows the client's disclosure rules: product-level descriptions for employer-owned products, credits to roles when names are off limits, no links to private tools, no contact details in plain HTML.
+Portfolios, galleries and biographies have their own reference: rooms with their own devices, the work as a world, a photo gallery, a biography, hand-offs between rooms, writing in the owner's voice, and privacy on a personal site. Read [experience-mode.md](experience-mode.md).
 
 ## Utilities
 

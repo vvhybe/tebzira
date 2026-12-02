@@ -1,6 +1,6 @@
 ---
 name: dashboard-upgrade
-description: Upgrades an app dashboard, back office or internal tool built for a specific operator into a reliable, premium tool, UX and UI together. It maps the operator's real day, fixes broken actions and data bugs first, builds shared foundations (forms that never lose input, phone-ready lists, error codes the operator can report), reshapes screens around their tasks, adds one or two signature moments, verifies in a real browser and against a local database, and ships one epic PR. Use when asked to "spice up", stabilize, polish or make premium a dashboard or admin tool. Not for marketing sites (use site-upgrade) or single-component tweaks.
+description: Upgrades an app dashboard, back office or internal tool built for a specific operator into a reliable, premium tool, UX and UI together. It maps the operator's real day, fixes broken actions and data bugs first, builds shared foundations (forms that never lose input, phone-ready lists, error codes the operator can report), reshapes screens around their tasks, adds one or two signature moments, verifies in a real browser and against a local database, and ships one epic PR. Use when asked to "spice up", stabilize, polish or make premium a dashboard or admin tool. Not for marketing sites (use site-of-the-day) or single-component tweaks.
 license: MIT
 metadata:
   version: 2.0.0

@@ -21,11 +21,11 @@ These are the agent skills I use in my own work. Each one started as a private s
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="skills/site-upgrade/README.md"><img src="docs/site-upgrade/banner.png" alt="site-upgrade" width="100%"></a>
-      <h3><a href="skills/site-upgrade/README.md">site-upgrade</a></h3>
-      <p>Turns a website into one its owner is proud to show: true claims, a design from the brand's own material, signature moments, a contact form that really delivers, SEO and security headers, a scored critique in a real browser, and PRs the team can review.</p>
-      <p><sub>Built on an app's marketing site, its help center and a B2B company site taken through two directions.</sub></p>
-      <p><code>npx skills add vvhybe/tebzira --skill site-upgrade</code></p>
+      <a href="skills/site-of-the-day/README.md"><img src="docs/site-of-the-day/banner.png" alt="site-of-the-day" width="100%"></a>
+      <h3><a href="skills/site-of-the-day/README.md">site-of-the-day</a></h3>
+      <p>Makes a site worthy of a day on Awwwards, from scratch or from what's there: true claims, a design from the brand's own material, a device of its own for every section, signature moments, a contact form that really delivers, SEO and security headers, a scored critique in a real browser, and PRs the team can review. Calls your design, motion, performance and SEO skills at their phase.</p>
+      <p><sub>Built on an app's marketing site, its help center, a B2B company site taken through two directions, a yoga studio's site and a developer's portfolio.</sub></p>
+      <p><code>npx skills add vvhybe/tebzira --skill site-of-the-day</code></p>
     </td>
     <td width="50%" valign="top">
       <a href="skills/dashboard-upgrade/README.md"><img src="docs/dashboard-upgrade/banner.png" alt="dashboard-upgrade" width="100%"></a>
@@ -68,7 +68,7 @@ Each recipe's own page has its showcase, its method, its tools and what's inside
 
 ```bash
 npx skills add vvhybe/tebzira                        # choose from the list
-npx skills add vvhybe/tebzira --skill site-upgrade   # or name one
+npx skills add vvhybe/tebzira --skill site-of-the-day   # or name one
 ```
 
 <details>
@@ -76,7 +76,7 @@ npx skills add vvhybe/tebzira --skill site-upgrade   # or name one
 
 ```
 /plugin marketplace add vvhybe/tebzira
-/plugin install site-upgrade@tebzira
+/plugin install site-of-the-day@tebzira
 /plugin install dev-guide@tebzira
 /plugin install dashboard-upgrade@tebzira
 ```
@@ -88,7 +88,7 @@ npx skills add vvhybe/tebzira --skill site-upgrade   # or name one
 
 ```bash
 git clone https://github.com/vvhybe/tebzira.git ~/src/tebzira
-ln -s ~/src/tebzira/skills/site-upgrade ~/.claude/skills/site-upgrade
+ln -s ~/src/tebzira/skills/site-of-the-day ~/.claude/skills/site-of-the-day
 ln -s ~/src/tebzira/skills/dev-guide ~/.claude/skills/dev-guide
 ln -s ~/src/tebzira/skills/dashboard-upgrade ~/.claude/skills/dashboard-upgrade
 ```
@@ -99,10 +99,10 @@ ln -s ~/src/tebzira/skills/dashboard-upgrade ~/.claude/skills/dashboard-upgrade
 
 ```text
 skills/
-├── site-upgrade/       SKILL.md, references, scripts, assets, evals, and its README
+├── site-of-the-day/    SKILL.md, references, scripts, assets, evals, and its README
 ├── dev-guide/          SKILL.md, references, scripts, assets, evals, and its README
 └── dashboard-upgrade/  SKILL.md, references, scripts, assets, evals, and its README
-docs/                  each skill's banner, showcase and case studies
+docs/                   each skill's banner, showcase and case studies
 tests/                 regression tests for the scripts, run in CI
 scripts/validate.mjs   checks every skill: frontmatter, size, links, scripts parse
 ```

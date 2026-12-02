@@ -12,13 +12,14 @@
 
 ## 1. Branches and commits
 
-- Never work on the default branch. Name branches the way the repo does (`feat/site-upgrade`, `feat/seo-standards`).
+- Never work on the default branch. Name branches the way the repo does (`feat/site-of-the-day`, `feat/seo-standards`).
 - Read the repo's commitlint config and follow it exactly; some repos add rules of their own (a lowercase subject, a trailing period).
 - End commit messages with the attribution line the session's instructions give.
 - Let the hooks run; never pass `--no-verify`. lint-staged also formats Markdown and JSON.
 - One squash-friendly commit per PR is fine; put the detail in the body. Several atomic commits are better when the PR is large.
 - If you started on a branch whose PR has since been squash-merged, rebase onto the default branch to drop the stale commit, after confirming with `git diff <old-commit> origin/main --stat` that its content is there.
 - To update an open PR's branch with the default branch, merge it in rather than rebasing and force-pushing, unless the owner prefers otherwise.
+- **Public repos commit as the platform's noreply address**, set per repo (`git config user.email <id>+<user>@users.noreply.github.com`) before the first commit or annotated tag. Check `git log --format='%ae %ce'` before the first push. A platform's merge button authors the merge commit with the account's primary email; when that matters to the owner, merge locally with `--no-ff` and push, and the PR shows as merged.
 
 ## 2. Pull requests
 
@@ -34,8 +35,9 @@
 - End the description with the attribution line the session's instructions give.
 - **Stacked PRs** (the redesign, then SEO and standards): `gh pr create --base feat/<redesign> --head feat/<seo>`, with a first line reading "Stacked on #N; retargets to main after #N merges."
 - When a PR changes user-facing pages and the team has a designer who reviews them, mention them on the PR with the surfaces that changed.
+- **A PR that needs another's unmerged work:** merge that branch into yours and open with "Depends on #N; merge #N first." If the owner merges yours first, use a merge commit rather than a squash: both features keep their commits, and the platform marks #N merged too.
 - Run `gh pr checks <n>` and wait for the deploy preview before reporting.
-- Merging, production settings, domains and DNS are the owner's steps unless they have said otherwise.
+- Merging, production settings, domains and DNS are the owner's steps unless they have said otherwise. When they say "merge it", merge, then confirm the live site (verification.md § 8).
 
 ## 3. The team update
 

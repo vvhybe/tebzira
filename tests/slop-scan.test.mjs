@@ -1,4 +1,4 @@
-// Regression tests for skills/site-upgrade/scripts/slop-scan.mjs. Run: node --test tests/
+// Regression tests for skills/site-of-the-day/scripts/slop-scan.mjs. Run: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const scanner = join(here, '..', 'skills', 'site-upgrade', 'scripts', 'slop-scan.mjs');
+const scanner = join(here, '..', 'skills', 'site-of-the-day', 'scripts', 'slop-scan.mjs');
 const scan = (fixture, ...flags) => {
   const run = spawnSync(process.execPath, [scanner, join(here, 'fixtures', fixture), '--json', ...flags], { encoding: 'utf8' });
   return { status: run.status, report: JSON.parse(run.stdout) };
@@ -44,6 +44,14 @@ test('earned exceptions pass and are reported, not hidden', () => {
   const glass = report.allowed.find((a) => a.rule === 'glass');
   assert.ok(glass, 'the repo-level exception is listed');
   assert.match(glass.reason, /signature/);
+});
+
+test('the names from before 3.0 still count: a site-upgrade-allow comment, and the new repo file', () => {
+  // earned-site uses the new block comment and the old .site-upgrade-allow file; this one, the reverse
+  const { status, report } = scan('legacy-marker');
+  assert.equal(status, 0);
+  assert.equal(report.findings.length, 0, JSON.stringify(report.findings, null, 2));
+  assert.ok(report.allowed.some((a) => a.rule === 'glass'));
 });
 
 test('--allow silences a rule for one run and lists it', () => {

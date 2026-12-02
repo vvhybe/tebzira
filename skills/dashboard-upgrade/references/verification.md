@@ -32,6 +32,6 @@ Render the component to static HTML with `assets/static-preview.tsx` and serve t
 
 ## Before each commit
 
-- Typecheck, lint on the changed files, and the unit tests pass. Build when config or dependencies changed; build in an isolated copy so the dev server keeps running (see `site-upgrade`'s `references/verification.md`).
+- Typecheck, lint on the changed files, and the unit tests pass. Build when config or dependencies changed; build in an isolated copy so the dev server keeps running (see `site-of-the-day`'s `references/verification.md`).
 - `.playwright-mcp/` is in `.gitignore`.
 - Scan the staged diff for secrets and, in a public repo, for client details.

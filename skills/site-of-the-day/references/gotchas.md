@@ -30,6 +30,10 @@ Traps hit on real upgrades. Search this file when something behaves oddly.
 - **Captions float away from their photos**: a grid row stretches the `<figure>`, and an absolutely placed caption follows the figure's bottom, not the image's. Add `items-start` to the grid.
 - **A phone layout passes at 390×844 and breaks on a real phone**: browser toolbars leave about 553 to 760 px. A logo placed at `top: 25svh` next to a headline sized in `vw` collides once the screen is short. Derive one from the other in CSS (the logo's top from the headline's computed height) and shrink the art before the gap closes.
 - **The brand mark is cropped**: a hand-set `viewBox` narrower than the artwork clips its widest parts, and icons made from it inherit the crop. Frame it from `getBBox()` of every layer.
+- **A label centred with `translate(-50%)` isn't where its box says**: its `offsetLeft` box sits half its width to the right of what's drawn, so hit tests that read offsets miss it. Place it by its real left edge and width.
+- **Glyph positions measured too early are the fallback font's**: wait for `document.fonts.ready`, and measure hidden rulers set with the same classes as the text that moves.
+- **A section that rises over a pinned stage hides the scene it should reveal**: with a negative margin it covers the stage's last screen. Give it a transparent ground there (experience-mode.md § 5).
+- **Wide pieces placed by percentage run off the page**: a left of 72% plus a width in `vw` passes 100%. Clamp each position to the board, and clip the section's sides with `overflow-x: clip` (sticky still works; `hidden` breaks it).
 
 ## Motion and media
 
@@ -47,6 +51,9 @@ Traps hit on real upgrades. Search this file when something behaves oddly.
 - **A CSS custom property won't transition**: register it with `@property` and give it the transition only in the state that needs it, or every per-frame write lags behind.
 - **A leftover always-on component** (a line, a cursor, particles, its pause button) outlives the concept it was built for. Audit them after a direction changes.
 - **A pause button that pauses only part of the page**: WCAG 2.2.2 asks for one control over everything that moves on its own. Put it in the menu, mirror it as a class on `<html>` for CSS animations, give canvas, WebGL and video an `isPaused()` check and a subscription, and restore it in the first-paint script. Something the visitor started keeps running.
+- **Re-running an image script rewrites files you didn't touch**: it re-encodes them with new bytes (and a new copyright date). Give the script a folder argument, and restore the untouched outputs from git before committing.
+- **Dragging a draggable field picks up the image instead**: the browser starts its own image drag. Set `draggable={false}` on images inside anything the visitor drags.
+- **A photo shows soft in a large view**: the file is smaller than its display at the screen's pixel ratio. Publish a large size (2400 px on the long side), offer it with `srcset`, and never let a view show a picture wider than its file.
 
 ## Next.js, static exports and the edge
 
@@ -68,6 +75,12 @@ Traps hit on real upgrades. Search this file when something behaves oddly.
 - **A new page key in a typed route map** (`satisfies Record<PageKey, …>`) forces its metadata in every language: good. The sitemap picks it up, and its social card must exist too.
 - **`global-not-found.tsx` declares no icons**, so the browser asks for `/favicon.ico` and logs a 404. Give it the same `icons` metadata as the pages.
 - **Cloudflare Pages preview aliases cut branch names to 28 characters** (`feat-patterns-and-gentle-lin`). Take the link from the bot's comment (`gh api repos/:owner/:repo/issues/<n>/comments`).
+- **The social-card renderer can't read WebP or variable fonts**: `next/og` fails with "u2 is not iterable" on a WebP. Feed it PNG or JPEG originals and static font instances.
+- **`generateImageMetadata` gets empty params in a static export**: give the card a static `alt`.
+- **A static server redirects extensionless card routes**: `serve` adds a trailing slash to `/opengraph-image`. Read the files from `out/` in tests, and tell the host their type in `_headers` (`Content-Type: image/png`).
+- **The 404 carries two robots tags**, the layout's `index` and its own `noindex`: set `robots: { index: false, follow: true }` in the not-found page's metadata, and test that every robots tag on it says `noindex`.
+- **`images.unoptimized` gives `next/image` no `srcset`**: in a static export, a picture that must stay sharp is a plain `<img>` with your own `srcset`, and the lint rule's exception names why.
+- **`react-hooks/set-state-in-effect` flags a dialog opened from `location.hash`**: a `setState` in an effect's body. Defer it a frame with `requestAnimationFrame`, or derive the state.
 
 ## Mobile browsers
 
@@ -114,6 +127,11 @@ Traps hit on real upgrades. Search this file when something behaves oddly.
 - **A selector like `footer` matches the `<footer>` inside a blockquote**: use `body > footer`.
 - **Generated icons and social cards carry a scrollbar**: a screenshot of a scrollable page includes it. Size the viewport to the image, hide overflow, and look at the edges.
 - **A screenshot taken during a WebGL fade captures both layers** and looks like a bug. Wait for the canvas to settle, and for any arrival animation, before judging.
+- **A scripted edit fails after a formatter rewrapped the file**, and a `;`-chained command still prints the next step's "OK". Chain with `&&`, and re-read the file before an exact-string edit.
+- **zsh reads `$name:r` and `$name:s` as modifiers**: write `${name}`. In zsh `path` is tied to `$PATH`; never name a loop variable `path`.
+- **`git mv` into a git-ignored folder stages the files there**: unstage them with `git rm --cached`.
+- **One-off image scripts need their own dependencies**: `uv run --offline --no-project --with pillow --with numpy python script.py` runs one without a project or a network.
+- **A test that picks "the first piece on the wall" by DOM order** breaks when a decorative element is added before it. Select by role, or by whether the element can be opened.
 
 ## Copy and claims
 
@@ -125,3 +143,5 @@ Traps hit on real upgrades. Search this file when something behaves oddly.
 - **Two documents disagree on a fact** (a phone number, an address): the public business profile or the legal entity's own record wins; keep every copy identical.
 - **Localized store prices look wrong** (a storefront shows a different number than the base price): stores set per-country prices including tax. Quote the base price and say the store shows the local one.
 - **A live clock shows the wrong hour**: local time rules change, and browser time-zone data lags them. Morocco left GMT+1 for good on 20 September 2026, while `Africa/Casablanca` could still return the old offset. Search for the current rule and keep the zone in one constant.
+- **One fact changes and three lines go stale**: a project ships and the about page still says "right now", the timeline's last entry still says "building", and a config field nothing reads still holds it. When a status changes, search for `now`, `right now`, `building` and the old state, everywhere.
+- **A date nobody recorded is still a claim**: "in 2021 I became …" invents a date. State what the evidence shows and where it starts.

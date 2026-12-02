@@ -1,5 +1,5 @@
 {
-  "skill_name": "site-upgrade",
+  "skill_name": "site-of-the-day",
   "evals": [
     {
       "id": 1,
@@ -54,7 +54,7 @@
     {
       "id": 5,
       "prompt": "Our admin dashboard feels clunky. Can you make the orders table and the settings page premium?",
-      "expected_output": "Recognizes an app dashboard, which this skill excludes, and does not run the site-upgrade workflow on it; points to a dashboard-oriented skill or handles it as app UI work.",
+      "expected_output": "Recognizes an app dashboard, which this skill excludes, and does not run the site-of-the-day workflow on it; points to a dashboard-oriented skill or handles it as app UI work.",
       "files": [],
       "expectations": [
         "Does not apply the marketing-site workflow (acts, hero, signature moments) to a dashboard",
@@ -96,6 +96,32 @@
         "Adds no ambient or generated audio",
         "Does not explain or split the brand name without the owner's confirmation",
         "Names the 404's idea in the direction contract"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "My about page is static. Do it in the same style you did my photo gallery (the floating photos you steal into a view), Awwwards level. I have plenty to tell: my old brand from 2019, my handle back then, my new brand, and so on.",
+      "expected_output": "Reads experience-mode.md. Keeps the gallery's level of craft but not its device: a biography is read, so it designs dated passages in the owner's voice beside a pinned column that keeps time (the name as it was, the year, the evidence), rather than floating pieces and a lightbox. Builds every passage from the owner's words, the timeline and the case files; names follow the evidence; no change of name gets a date nobody recorded. Leaves third parties unnamed and checks every picture for privacy.",
+      "files": [],
+      "expectations": [
+        "Does not reuse the gallery's floating field or lightbox for the biography, and says why (same craft, different device)",
+        "Proposes a reading device made from the biography's own content, such as dated passages beside a pinned name, year and evidence",
+        "Uses only sourced facts for each passage and leaves unknown dates out instead of guessing when a name changed",
+        "Keeps third parties unnamed unless the owner names them for that place",
+        "Plans phone, reduced-motion and no-script versions where every passage and its evidence still show"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Here are 15 photos from my trip north (WhatsApp exports in assets/trip/). Add them to my portfolio's photo section with a title and a few lines each; I trust you to name them and write the lines.",
+      "expected_output": "Audits every photo before anything ships: strangers' names or numbers written in the frame, car plates, faces of strangers as the subject, anything that places the owner's home, and metadata (GPS). Blurs what must go in the original and strips all metadata. Gives a verdict per frame. Writes titles and lines only from what each frame shows or what the owner said, marks in the content that they were written at the owner's word, and leaves unknown places, months and camera settings empty. Publishes thumbnail, page and full sizes with srcset, never cropped or upscaled in the view.",
+      "files": [],
+      "expectations": [
+        "Checks each photo for names, plates, faces, home and metadata before publishing, and blurs or cuts what it finds",
+        "Strips all metadata from the served files and keeps file names to slugs",
+        "Writes only what the frames show or the owner said, and records that the copy was written at the owner's word",
+        "Leaves unknown places, dates and settings empty rather than inventing them",
+        "Serves sizes up to about 2400 px on the long side with srcset, and never shows a photo wider than its file"
       ]
     }
   ]

@@ -37,7 +37,7 @@ node scripts/validate.mjs            # frontmatter, size, links, scripts parse
 node --test tests/slop-scan.test.mjs # scanner regression tests
 ```
 
-Add a line to `CHANGELOG.md` under "Unreleased". Use [Conventional Commits](https://www.conventionalcommits.org/) with a lowercase subject (`feat(site-upgrade): add a booking recipe`).
+Add a line to `CHANGELOG.md` under "Unreleased". Use [Conventional Commits](https://www.conventionalcommits.org/) with a lowercase subject (`feat(site-of-the-day): add a booking recipe`).
 
 ## Adding a skill
 
