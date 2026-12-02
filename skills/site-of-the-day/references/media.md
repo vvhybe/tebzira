@@ -44,6 +44,7 @@ Three details decide whether it feels right. With `preload="none"` a chapter cli
 - **Rounded icons for email:** bake the radius into the PNG with a mask; Outlook ignores `border-radius` on `<img>`.
 - **Maskable PWA icon:** the brand's background full-bleed with the mark at about 50% of the canvas, inside the 80% safe circle.
 - Always set `width` and `height` (or `aspect-ratio`) so nothing shifts as images load; `loading="eager"` and `fetchpriority="high"` on the largest image above the fold.
+- **Photographs** get three sizes: a thumbnail (600 px wide), a page size (1200 px) and a full size for a large view (2400 px on the long side, never larger than the original), offered with `srcset`. Each is converted to sRGB, stripped of every piece of metadata (GPS first) and stamped with the copyright. Before any of it, audit the picture for what it shows (experience-mode.md § 7).
 
 ## 4. App screenshots in a device frame
 

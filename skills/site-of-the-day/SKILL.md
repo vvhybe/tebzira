@@ -1,33 +1,34 @@
 ---
-name: site-upgrade
-description: Upgrades a company, product or personal website into a premium, truthful site, end to end. It audits what is actually true, derives a design direction from the brand's own material, builds one or two signature moments (motion, a live product demo, optional 3D), wires a contact form that really delivers, ships SEO, social cards and web standards, verifies everything in a real browser with a scored self-critique, and lands the work as reviewable PRs. Covers marketing and product sites, company and B2B sites, help centers and docs, and portfolios. Use when asked to "spice up", upgrade, redesign, renovate or make premium a website, or to run an SEO or Open Graph pass on one. Not for app dashboards, admin tools or single-component tweaks.
+name: site-of-the-day
+description: Creates or upgrades a website to Awwwards level, end to end, with taste and without a single untrue word. It audits what is true, finds an idea only this brand could own, derives the design from the brand's own material, gives each section a device of its own, builds one or two signature moments (motion, a live demo, a gallery, a biography, optional 3D), wires a contact form that delivers, ships SEO, social cards and web standards, verifies in a real browser with a scored self-critique, and lands the work as reviewable PRs. Calls the best companion skills at each phase when they are installed (design taste, motion, performance, SEO). Covers marketing and product sites, company and B2B sites, help centers and docs, and portfolios. Use when asked to build, redesign, upgrade, "spice up" or make premium a website, or to run an SEO or Open Graph pass on one. Not for app dashboards or admin tools (use dashboard-upgrade), motion-graphics films, or single-component tweaks.
 license: MIT
 metadata:
-  version: 2.0.0
+  version: 3.0.0
   author: vvhybe
 ---
 
-# Site upgrade
+# Site of the day
 
-A method for turning a site that looks assembled into one its owner is proud to show. It was distilled from real upgrades that shipped and that owners and their teams rated highly: a mobile app's marketing site, a B2B cloud company's site taken through two complete directions, and a help center built from nothing. Reuse the **method, recipes and traps**. Never reuse a look: every site takes its direction from its own brand, product and audience.
+A method for making a site its owner is proud to show, whether you start from nothing or from one that looks assembled. The bar is a site that could win a day on Awwwards, and every word on it is true. It was distilled from real sites that shipped and that owners and their teams rated highly: a mobile app's marketing site, a B2B cloud company's site taken through two complete directions, a help center built from nothing, a yoga studio's site, and a developer's portfolio rebuilt as a set of rooms (the work as an investigation, the photographs as a street, the biography as a read). Reuse the **method, recipes and traps**. Never reuse a look: every site takes its direction from its own brand, product and audience.
 
 ## What "done" means
 
-The upgrade is finished when all of these hold, and not before:
+The site is finished when all of these hold, and not before:
 
 - Every claim on the site traces to a source you can name: product code, legal text, the billing system, or the owner's written answer.
 - The design comes from the brand's own material, and its idea fails the competitor test ([direction.md](references/direction.md)).
 - The brand is exact: the name as the brand file writes it, the real logo at every size, the owner's own fonts and colors where they exist.
-- One or two signature moments the visitor does or watches; everything else is disciplined.
+- One or two signature moments the visitor does or watches; everything else is disciplined. Each section's device comes from its own content: no two sections share one.
 - Nothing needs motion to be seen. With reduced motion, final states show.
 - It was checked in a real browser at 1440, 1920×710, 390 and 320 px and at the heights real phone browsers leave (about 553 to 760 px tall), in every theme, with reduced motion, on a production build.
 - The owner has scrolled the first screen in their own browser and approved how it feels, not only how it looks ([direction.md](references/direction.md) § 10).
 - Your written critique scores it 9/10 or higher, or your report says plainly where it falls short ([critique.md](references/critique.md)).
+- On a personal site, nothing on it helps anyone find, impersonate or defraud the owner ([experience-mode.md](references/experience-mode.md) § 7).
 - It lands as PRs the team can review, with a short update they can paste.
 
 ## Ground rules
 
-1. **Truth before design.** Every feature, number, price, availability date and piece of social proof traces to a source. The product's own onboarding and paywall copy often overpromises: check it in code. "Unknown" is a valid answer: make the slot optional and ask, never fill it with a plausible number. Remove fabricated proof.
+1. **Truth before design.** Every feature, number, price, availability date and piece of social proof traces to a source. The product's own onboarding and paywall copy often overpromises: check it in code. "Unknown" is a valid answer: make the slot optional and ask, never fill it with a plausible number. Remove fabricated proof. Copy you write in the owner's voice says only what the material shows or what they said, and a date nobody recorded stays out.
 2. **The brand decides the look.** Derive palette, type and the signature device from the brand's own material: logo, name, product UI, videos, place. Find the brand file and the owner's other products first: they settle the exact name and logo, and often hold the best idea. A device that reads as generated ([tells.md](references/tells.md)) is allowed only when the brand's material or the owner puts it there, and the direction contract names it.
 3. **The product is the hero.** Real UI and real artifacts beat icons, stock 3D and abstractions. A demo looks like the real thing: a real A4 invoice, a real rendered template, the real catalog. A person on the site comes from real footage or photographs, never from drawn primitives.
 4. **A website, not a slide deck.** Avoid stacks of centered heading-plus-image blocks that each fade in. Use composition, pinned scroll stories, layered depth, interactive demos and state-driven motion.
@@ -35,9 +36,10 @@ The upgrade is finished when all of these hold, and not before:
 6. **Owner in the loop, not in the way.** Show the direction before the full build, then let them feel the first screen and first scroll before you build the rest. Do the home page first and widen to the other pages once it is approved. Ask each open question once, with options, and keep building around it.
 7. **Configuration holds values.** Environment variables carry a URL, an ID or a token, never on/off switches or hardcoded constants. Derive dependent values from them. Commit only `.env.example`.
 8. **Follow the target repo.** Read its README, CONTRIBUTING, AGENTS.md and commitlint config. Use its package manager. Match its framework versions (Next 14 vs 16, Tailwind 3 vs 4, React 18 vs 19).
-9. **Secrets and internals stay out.** Never print, commit or echo a token the owner pastes. Public commits and PRs carry no client names, private prices or unfixed security gaps.
+9. **Secrets, internals and people stay out.** Never print, commit or echo a token the owner pastes. Public commits and PRs carry no client names, private prices or unfixed security gaps. On a personal site, nothing places, identifies or impersonates the owner or anyone else: audit every image before it ships (experience-mode.md § 7).
 10. **Never call it done below 9/10.** Score the work from screenshots before you report it. A self-rating of 6 or 7 offered after "done" is the sign of skipped work.
 11. **Feel outranks screenshots.** Scroll moves transforms and cameras, never video frames. Pinned scenes stay near two screens. No ambient or generated sound. When an owner likes the idea and rejects how it behaves, keep the idea and change the mechanism.
+12. **Same craft, never the same device.** When the owner points at a finished section as the bar ("do it like that one"), they mean its level, not its mechanism. A gallery is browsed, a biography is read, a body of work is investigated: each gets a device made from its own content. A device that fits one section reads as a copy in the next.
 
 ## First, pick the mode
 
@@ -47,7 +49,7 @@ What the visitor came to do decides how far the design may go. One project can h
 | --- | --- | --- | --- | --- |
 | **Persuade** | product, marketing, company, campaign, pricing | decides and acts | the product proving itself; a real action on the first screen | [building-blocks.md](references/building-blocks.md) |
 | **Read** | help center, docs, changelog, blog | understands something | the reader's question; the brand owns the frame, never the reading column | [read-mode.md](references/read-mode.md) |
-| **Experience** | portfolio, showcase, gallery | explores the work | the work itself, from the first viewport | [building-blocks.md](references/building-blocks.md) § Experience |
+| **Experience** | portfolio, showcase, gallery, biography | explores the work and the person | the work itself, from the first viewport; each room its own device | [experience-mode.md](references/experience-mode.md) |
 
 A product's marketing site is Persuade even though it shows the app. Its help center is Read even when it is beautiful.
 
@@ -57,11 +59,11 @@ Work through the phases in order. Read each reference when you reach its phase, 
 
 | Phase | Do | Read |
 | --- | --- | --- |
-| 0. Kickoff | Branch off the default branch, start the dev server (note the real port), capture the "before" set for the report | [verification.md](references/verification.md) § 1 |
+| 0. Kickoff | Branch off the default branch, start the dev server (note the real port), capture the "before" set for the report when there is a site already | [verification.md](references/verification.md) § 1 |
 | 1. Discovery | Audit the site, find the truth sources, write the claims ledger and the subject inventory, collect brand material, report findings | [discovery.md](references/discovery.md) |
 | 2. Direction | Find the idea and pass the competitor test, set palette and type, pick the signature moments, write the direction contract, show it | [direction.md](references/direction.md), [tells.md](references/tells.md) |
 | 2b. Feel gate | Build only the first screen and first scroll on the real stack; the owner opens it and scrolls it; change the mechanism, not the idea | [direction.md](references/direction.md) § 10 |
-| 3. Build it still | Tokens, the hero, each act with real content, the inner pages. Motion off in your head | [building-blocks.md](references/building-blocks.md), [media.md](references/media.md), [read-mode.md](references/read-mode.md) |
+| 3. Build it still | Tokens, the hero, each act with real content, the inner pages. Motion off in your head | [building-blocks.md](references/building-blocks.md), [media.md](references/media.md), [read-mode.md](references/read-mode.md), [experience-mode.md](references/experience-mode.md) |
 | 4. Motion and signature | One choreographed intro, state-driven moments, the signature. 3D only when it earns its place | [motion.md](references/motion.md), [three-d.md](references/three-d.md) |
 | 5. Contact and conversion | Shared validation, the form, an edge route, a designed notification email, booking or lead prefill | [contact-email.md](references/contact-email.md) |
 | 6. SEO and standards | Server rendering, metadata, social cards, structured data, crawler files, headers. Its own stacked PR | [seo-standards.md](references/seo-standards.md) |
@@ -70,7 +72,17 @@ Work through the phases in order. Read each reference when you reach its phase, 
 
 Check [gotchas.md](references/gotchas.md) whenever something behaves oddly. Read [feedback.md](references/feedback.md) whenever the owner reacts: it turns what owners say ("not enough spice", "colors out of balance", "cheap replica") into what to change.
 
-If a design-direction skill is installed (`frontend-design`, `impeccable`, `taste-skill`), load it in phase 2 for extra range. This skill stands on its own without it.
+## Companion skills
+
+This skill runs the whole job and calls specialists for range. At each phase, if one of these is installed, invoke it with the Skill tool and bring back what it gives; if none is, the references here cover the phase. Companions widen the options, and this skill's gates stay in charge: the claims ledger, the direction contract, the feel gate and the 9/10 critique. No companion's default palette, face or layout overrides the brand. Read [companions.md](references/companions.md) for what to take from each and what to refuse.
+
+| Phase | Companions, if installed |
+| --- | --- |
+| 1 Discovery, 2 Direction | `superpowers:brainstorming` (the owner's intent), `frontend-design`, `impeccable`, `taste-skill`, `ui-ux-pro-max` (range and critique) |
+| 4 Motion and signature | `motionmaxxing` (a film, a reel, an intro sting) |
+| 6 SEO and standards | `seo-audit`, `seo-page`, `seo-images`, `seo-geo` (claude-seo) |
+| 7 Verify | `web-perf` or `performance-optimization`, `browser-testing-with-devtools`, `superpowers:verification-before-completion` |
+| 8 Ship | `commit-commands`, `/ship` when the owner types it |
 
 **Stack.** The recipes shipped on Next.js, React, Tailwind and GSAP, hosted on Cloudflare Pages, and the snippets show that stack. The method, the checks and most scripts don't depend on it: on Astro, SvelteKit, Nuxt or plain HTML, keep the rule and translate the recipe to the target's own framework and versions.
 
@@ -78,7 +90,7 @@ If a design-direction skill is installed (`frontend-design`, `impeccable`, `tast
 
 Run from the target repo's root. `<skill>` is this skill's folder.
 
-- `node <skill>/scripts/slop-scan.mjs [dir] [--json] [--strict] [--allow <rules>] [--list-rules]`: scans source for generated-site tells, invented proof, genre copy, dead links, secrets and known traps. Exits 1 on errors (or on warnings with `--strict`). Name an earned exception with a `site-upgrade-allow: <rule> <reason>` comment (it covers the lines below it up to the next blank line) or a `.site-upgrade-allow` file at the repo root. Node 18+, no dependencies.
+- `node <skill>/scripts/slop-scan.mjs [dir] [--json] [--strict] [--allow <rules>] [--list-rules]`: scans source for generated-site tells, invented proof, genre copy, dead links, secrets and known traps. Exits 1 on errors (or on warnings with `--strict`). Name an earned exception with a `site-of-the-day-allow: <rule> <reason>` comment (it covers the lines below it up to the next blank line) or a `.site-of-the-day-allow` file at the repo root. Node 18+, no dependencies.
 - `<skill>/scripts/ssr-audit.sh <base-url> [path]...`: per page (every sitemap page when no paths are given): status, `<h1>` count, JSON-LD blocks, canonical, social image, client-rendering bailouts and the title; then security headers and crawler files. Exits 1 when a page fails. Run it against a production server.
 - `<skill>/scripts/video-prep.sh <source> <out-dir> [name] [poster-second]`: prints scene cuts as chapter candidates and writes silent web encodes with keyframes at each cut, a poster and a square preview clip. Falls back to the `imageio_ffmpeg` binary.
 - `<skill>/scripts/sprite-from-video.py <video> <start> <seconds> <out.webp> --model <file>`: cuts a walking person out of footage with a local segmentation model, finds where the stride loops, and writes a sticker sprite sheet and a preview (media.md § 10). Needs Python with numpy, Pillow and onnxruntime.
@@ -115,3 +127,4 @@ Confirm these before publishing anything that depends on them. Ask once with opt
 - any third party that would receive visitor data (analytics, embeds, fonts, email), and the privacy policy lines it needs
 - the source files for any mascot, 3D model or video before you rebuild one
 - every production step: domains, DNS, deploy settings, migrations. The owner runs or approves them
+- on a personal site: what must never show (home, school, hometown, faces, signatures, ID numbers), which people the owner names and where, and which past names may be linked to the current one

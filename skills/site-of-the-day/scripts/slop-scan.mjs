@@ -5,9 +5,10 @@
 //   node slop-scan.mjs [dir=.] [--json] [--strict] [--allow rule1,rule2]
 //
 // Earned exceptions are named, never silent:
-//   - on a block: a comment containing `site-upgrade-allow: <rule> <reason>` covers its own line and the
-//     lines after it, up to the next blank line
-//   - for the whole repo: a `.site-upgrade-allow` file at the root, one `<rule> <reason>` per line
+//   - on a block: a comment containing `site-of-the-day-allow: <rule> <reason>` covers its own line and
+//     the lines after it, up to the next blank line
+//   - for the whole repo: a `.site-of-the-day-allow` file at the root, one `<rule> <reason>` per line
+//   (the skill was called site-upgrade before 3.0: `site-upgrade-allow` and `.site-upgrade-allow` still count)
 //   - for one run: --allow <rule,rule>
 // Exit codes: 0 clean or warnings only, 1 errors (or warnings with --strict), 2 bad usage.
 // Node 18+, no dependencies. Reads files only; never runs project code.
@@ -190,8 +191,9 @@ const kindOf = (file) => {
 
 const allowed = new Map(); // rule -> reason
 for (const id of cliAllow) allowed.set(id, 'allowed with --allow');
-const allowFile = join(root, '.site-upgrade-allow');
-if (existsSync(allowFile)) {
+for (const name of ['.site-of-the-day-allow', '.site-upgrade-allow']) {
+  const allowFile = join(root, name);
+  if (!existsSync(allowFile)) continue;
   for (const raw of readFileSync(allowFile, 'utf8').split('\n')) {
     const line = raw.trim();
     if (!line || line.startsWith('#')) continue;
@@ -200,7 +202,7 @@ if (existsSync(allowFile)) {
   }
 }
 const allowsIn = (line) => {
-  const m = line.match(/site-upgrade-allow:\s*([\w,-]+)/);
+  const m = line.match(/(?:site-of-the-day|site-upgrade)-allow:\s*([\w,-]+)/);
   return m ? m[1].split(',') : [];
 };
 
@@ -233,7 +235,7 @@ for (const file of files) {
 
   const lines = text.split('\n');
   let fenced = false;
-  let blockAllows = new Set(); // from a site-upgrade-allow comment, until the next blank line
+  let blockAllows = new Set(); // from a site-of-the-day-allow comment, until the next blank line
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const trimmed = line.trim();
@@ -325,7 +327,7 @@ if (json) {
     console.log('');
   }
   if (!findings.length) console.log('No tells found. That is the floor, not the goal: the critique decides if it is good.');
-  else console.log('Fix each finding, or name it as an earned exception: `site-upgrade-allow: <rule> <reason>`.');
+  else console.log('Fix each finding, or name it as an earned exception: `site-of-the-day-allow: <rule> <reason>`.');
 }
 
 process.exit(errors > 0 || (strict && warnings > 0) ? 1 : 0);

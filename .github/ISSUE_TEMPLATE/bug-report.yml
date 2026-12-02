@@ -7,7 +7,7 @@ body:
     id: script
     attributes:
       label: Script
-      placeholder: e.g. skills/site-upgrade/scripts/slop-scan.mjs
+      placeholder: e.g. skills/site-of-the-day/scripts/slop-scan.mjs
     validations:
       required: true
   - type: textarea

@@ -44,6 +44,15 @@ Owners rarely speak in design terms. They say "not enough spice" or "it looks ch
 | "Don't let this masterpiece be shy in the menu." | A signature hidden behind a link. | Its own page with SEO, a door on the home page, and the 404 (building-blocks.md § A minute the visitor can do). |
 | "We're missing sound for this." (after "creepy noise" elsewhere) | Sound inside an experience the visitor starts is welcome; ambient sound is not. | Sound made in the browser, started by their click, with a visible mute that is remembered (media.md § 11). |
 | "What's the point of that sticky line?" | A component that outlived the concept it was built for. | Keep its best idea in the smallest form (a scroll sensor that appears only when rushed) or remove it. |
+| "I didn't mean copy cat. Where is my personal touch? I'm just a copy, a Frankenstein." | A reference's device was rebuilt almost as is (its loader, its silk background). | Name the quality they liked in the reference, then find the owner's own version of it in their material (direction.md § 1). |
+| "Don't copy the style of the gallery. That floating style only works for pictures; I need a strategy that suits a biography." | A device that fits one section was reused for another. | Same craft, new device, made from the new section's content (SKILL.md ground rule 12; experience-mode.md § 4). |
+| "It's about me, my brand and my work. It's called the work for a reason." | Content hung in a room that isn't about it (drawings on the work's wall). | Take it down and give it its own room (experience-mode.md § 1). |
+| "The comic style can and will not contain my photos." | Content has outgrown the device it lives in. | Give it a section of its own, and hand off between the two (experience-mode.md § 5). |
+| "Something that brings dimensions, a 3D dimension." (about a flat pattern behind a 3D mark) | A tiled pattern where a space belongs. | Build the space: a surface in perspective made of the brand's own device, a light, and the mark's real shadow across it. |
+| "Pixelated and blurry." "Never a lower resolution." | Speed was bought with pixels. | Cut work, not resolution: drop multisampling for a post-process edge pass, decode images at the size they're drawn, render only while visible. |
+| "If you're looking for a tool, ask me before you fall back." | A missing tool was replaced by a weaker workaround without asking. | Say what's missing and what you'd use, and ask; they often have a pick (a renderer, a converter). |
+| "In this case you can mention him." | Consent to name someone in one place. | Name them there only, the way the site already credits them, and write the exception into the content rules. |
+| "Be sharp with me and take precautions." | A personal site is an OSINT target. | Audit every image and line before it ships (experience-mode.md § 7). |
 
 ## 2. How owners like to work
 
@@ -59,6 +68,11 @@ Owners rarely speak in design terms. They say "not enough spice" or "it looks ch
 - **"Tell me if you need a tool."** Answer with one recommendation, the exact file, source and size or price, and a no-tool fallback. Check balances first; a connected service may have no credits.
 - **Numbered questions at the end of a report** come back as numbered answers within minutes.
 - **"I'll leave it to you."** When the owner hands you a decision, make it, give the reason in a sentence, and keep it reversible.
+- **"I won't read the plan, I need to see it for myself."** Some owners judge only what runs. Write the short design for the record, build, and put it in front of them; their corrections come fast and exact.
+- **"I trust you to rename them and write lines for me."** Handing over the words is not a license to invent. Write from what the material shows and what they've said, and mark in the content that it was written for them.
+- **"I won't be near for any questions; I gave you all you need."** Keep building, make each call reversibly, and list the calls in the report.
+- **"The one you suggest most, chef."** Lead with your recommendation; owners who hand over the lead often take it as is.
+- **Their machine has limits.** One owner's machine ran out of memory with extra preview servers beside their containers and browsers: check visuals on their running dev server, and start nothing extra without asking.
 - **They review previews on their phone.** Send the preview link with the exact addresses to try (the page, a made-up address for the 404, a `?sky=` hour); Cloudflare cuts branch aliases to 28 characters.
 
 ## 3. What owners approved
@@ -80,3 +94,7 @@ Owners rarely speak in design terms. They say "not enough spice" or "it looks ch
 - The hero's sky following the real hour and place: the sun where it is, the moon in its phase.
 - The brand's sacred geometry in flat sections, faint and slow: "that's the right portion".
 - A scroll sensor that says "gently" only when the visitor rushes.
+- Photographs drifting past like a street, one held still under the pointer, stolen with a click into a view with its story and settings: "that's awesome, from titles to style flow and descriptions."
+- A biography read beside a pinned column where the owner's name rewrites itself, letter by letter, from their first handle to today's.
+- A chapter of the work about the years before the brand, with ink only a UV light shows.
+- An honest audit of a photo batch: a verdict per frame, the privacy catch, the correction.

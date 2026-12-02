@@ -10,12 +10,12 @@
   },
   "plugins": [
     {
-      "name": "site-upgrade",
-      "description": "Upgrades a company, product or personal website into a premium, truthful site, end to end: truth audit, brand-derived direction, signature moments, a contact form that delivers, SEO and web standards, real-browser verification with a scored critique, and reviewable PRs.",
-      "version": "2.0.0",
+      "name": "site-of-the-day",
+      "description": "Makes a website worthy of a day on Awwwards, from scratch or from what's there: truth audit, a design from the brand's own material, a device of its own for every section, signature moments, a contact form that delivers, SEO and web standards, real-browser verification with a scored critique, and reviewable PRs. Calls your design, motion, performance and SEO skills at their phase.",
+      "version": "3.0.0",
       "source": "./",
       "skills": [
-        "./skills/site-upgrade"
+        "./skills/site-of-the-day"
       ],
       "author": {
         "name": "vvhybe",
@@ -27,8 +27,10 @@
       "category": "design",
       "keywords": [
         "website",
-        "redesign",
+        "awwwards",
         "design",
+        "portfolio",
+        "motion",
         "frontend",
         "seo",
         "nextjs",

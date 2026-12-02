@@ -4,8 +4,13 @@ All notable changes to the skills in this repository. Versions follow [Semantic 
 
 ## Unreleased
 
+### Breaking
+
+- **site-upgrade is now site-of-the-day (3.0.0).** It makes sites from scratch as well as upgrading them, aims at a site worthy of a day on Awwwards, and calls companion skills at their phase. Reinstall it: `/plugin uninstall site-upgrade@tebzira`, then `/plugin install site-of-the-day@tebzira`; with a linked clone, link `skills/site-of-the-day` instead of `skills/site-upgrade`. The scanner's new exception markers are `site-of-the-day-allow` and `.site-of-the-day-allow`; the old ones keep working.
+
 ### Added
 
+- **site-of-the-day**, from a developer's portfolio rebuilt as rooms (the work as an investigation, the photographs as a street, the biography as a read): `experience-mode.md` for portfolios, galleries and biographies (rooms each with a device of their own, the work as a world, a photo gallery you steal from, a biography read beside a name that rewrites itself, hand-offs between rooms, writing in the owner's voice, privacy on a personal site); `companions.md`, the specialist skills it calls at each phase and what to refuse from them; ground rule 12, same craft, never the same device; owner-feedback rows ("I'm just a copy, a Frankenstein", "that floating style only works for pictures", "it's called the work for a reason", "something that brings dimensions"), working habits and approvals; gotchas from social cards, static exports, layout measurement, image scripts, tests and zsh; verification of geometry without a browser, sharpness, stillness and no-script pages, and confirming a deploy after merge; delivery notes on noreply commits and PRs that carry another; two evals; a case study.
 - **dashboard-upgrade 2.0.0**, the third recipe: upgrades a dashboard or back office built for one operator into a reliable, premium tool. Reliability first (money and action bugs with tests, a hotfix PR when production is broken), shared foundations (a form sheet that never loses input, one data table, coded errors the operator can report), screens shaped around the operator's day, one signature moment, and verification in a real browser and against a local database. Version 1 was a private skill; 2.0 names its public reference implementation ([jnaninyoga/dashboard](https://github.com/jnaninyoga/dashboard)), adds the 9/10 rule, a feedback decoder, evals and a README.
 
 ### Changed

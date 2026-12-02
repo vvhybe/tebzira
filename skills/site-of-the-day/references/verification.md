@@ -11,7 +11,7 @@ Look at everything you build in a real browser before you claim it works. Screen
 5. Interactions and APIs
 6. Production builds without breaking the dev server
 7. Platform checks
-8. Before every commit
+8. Before every commit, and after every merge
 9. Feel, which screenshots can't show
 
 ## 1. Kickoff: baseline and before captures
@@ -32,6 +32,8 @@ Look at everything you build in a real browser before you claim it works. Screen
 3. Scroll the section into view and wait out its animation.
 4. Screenshot it, then **look at it** with the Read tool. Fix what's off, and batch fixes before the next look rather than screenshotting after every tweak.
 
+To judge a sequence (a morph, a steal, a hand-off), take one screenshot per moment and stitch them into a single contact sheet (a few lines of Pillow), then look at the sheet once.
+
 To capture one section without a fixed navbar over it, add `[data-shot-hide]{display:none!important}` in a style tag, set `data-shot-hide` on the bar, then take the element screenshot.
 
 ## 3. Widths, themes and preferences
@@ -43,6 +45,7 @@ Check every section in each of these:
 - **Themes:** light and dark if the site has both (set the stored theme, then reload).
 - **Reduced motion:** `page.emulateMedia({ reducedMotion: 'reduce' })`. Intro targets must be visible, no video may autoplay, tiles and counters show their end state.
 - **Languages:** every locale's home page and one inner page, looking for overflow from longer words.
+- **No script:** `browser.newContext({ javaScriptEnabled: false })`. Every story, caption and piece of evidence is in the HTML, and nothing waits for a script to be read.
 
 ## 4. Scripted checks
 
@@ -50,19 +53,22 @@ Check every section in each of these:
 - **`overflow.js`** on each page: `scrollWidth − clientWidth` and the offending elements per width.
 - **`reveal-scroll.js`**: text still hidden after a full scroll is a reveal that failed.
 - **`console-scan.js`** on a production server: console errors, page errors, failed requests, 4xx/5xx and CSP violations across every sitemap page.
-- **`slop-scan.mjs`** on the source: tells, invented proof, genre copy, dead links. Every remaining finding is either fixed or an earned exception with a `site-upgrade-allow` comment.
+- **`slop-scan.mjs`** on the source: tells, invented proof, genre copy, dead links. Every remaining finding is either fixed or an earned exception with a `site-of-the-day-allow` comment.
 - **`ssr-audit.sh`** on a production server: server-rendered pages, one `<h1>`, canonical, social image, headers, crawler files.
+- **Geometry, without a browser.** Keep every layout that places things (a wall of prints, a drifting field, a collage, a comic page) in a pure module, and test it in Node: nothing overlaps that shouldn't, everything stays on its board, every label lands in open space, at desktop and phone sizes. It catches what a screenshot hides.
 
 ## 5. Interactions and APIs
 
 - Check real state, not only pixels: the video's `currentTime` and `paused` after clicking a chapter; a live region's text after changing a quantity; which values flashed after one edit; the prefilled field after arriving from the catalog.
 - **Auto-advance:** leave the page alone and log the active chapter and `currentTime` every second for 25 s.
 - **API branches:** call `fetch('/api/...')` from inside the page; fake responses with `page.route`.
-- **Keyboard:** tab through the page; every control reachable in reading order with a visible focus ring; the menu closes on Escape; galleries respond to arrow keys.
+- **Keyboard:** tab through the page; every control reachable in reading order with a visible focus ring; the menu closes on Escape; galleries respond to arrow keys; closing a view gives focus back to what opened it.
+- **Sharpness:** in any large view, the image's `naturalWidth` is at least its displayed width times `devicePixelRatio`.
+- **Stillness:** what is meant to hold still (a held photograph, a settled name) keeps the same `transform` over half a second; under reduced motion, nothing moves on its own.
 
 ## 6. Production builds without breaking the dev server
 
-`next build` and a running `next dev` share `.next/`, and the build knocks out the dev server. Build in an isolated copy instead:
+Next.js 16 keeps `next dev`'s output in `.next/dev`, apart from the build's: there you can build and serve `out/` on another port in the same folder while the owner's dev server keeps running. Before 16, `next build` and a running `next dev` share `.next/`, and the build knocks out the dev server. Build in an isolated copy instead:
 
 ```bash
 B=<scratchpad>/prodcheck && rm -rf "$B" && mkdir -p "$B"
@@ -87,12 +93,17 @@ cp .env "$B/.env" 2>/dev/null || true     # when the build reads env values (pri
 - **`wrangler pages dev` hangs when `out/` is rebuilt under it.** Stop it first. Its `workerd` children keep the port, so find them by process or start on a new port.
 - **`wrangler pages dev` ignores Range requests.** Video seeking can't be tested there; use a small Range-aware server, or the deploy preview.
 
-## 8. Before every commit
+## 8. Before every commit, and after every merge
 
 - The repo's lint, type check and format command, and a production build, all pass.
 - Remove `.playwright-mcp/` artifacts from the repo root; the MCP writes snapshots there.
 - Scan the staged diff for secrets, tokens and env files (only `.env.example` is committed).
 - Stage specific files. Owners keep local drafts in the repo root; `git add -A` sweeps them in.
+- **After a merge that deploys**, poll the live address for a string only the new version has, and tell the owner when it landed:
+
+  ```bash
+  for i in $(seq 1 60); do curl -s https://example.com/page/ | grep -q 'new marker' && { echo "live after ~$((i*15))s"; break; }; sleep 15; done
+  ```
 
 ## 9. Feel, which screenshots can't show
 
