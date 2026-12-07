@@ -116,6 +116,33 @@
         "github-actions",
         "agent-skills"
       ]
+    },
+    {
+      "name": "user-manual",
+      "description": "Writes the user manual a client's staff need for an app built for them: one page per job of their day, in their words, steps with the screen's result after each, real screenshots captured by script on made-up demo data, clips that print as frame strips with a QR code, and a tagged PDF in the client's colours with an optional web edition for phones.",
+      "version": "1.0.0",
+      "source": "./",
+      "skills": [
+        "./skills/user-manual"
+      ],
+      "author": {
+        "name": "vvhybe",
+        "url": "https://github.com/vvhybe"
+      },
+      "homepage": "https://github.com/vvhybe/tebzira",
+      "repository": "https://github.com/vvhybe/tebzira",
+      "license": "MIT",
+      "category": "documentation",
+      "keywords": [
+        "documentation",
+        "user-manual",
+        "user-guide",
+        "screenshots",
+        "playwright",
+        "pdf",
+        "plain-language",
+        "agent-skills"
+      ]
     }
   ]
 }

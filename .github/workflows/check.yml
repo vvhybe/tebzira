@@ -25,12 +25,14 @@ jobs:
         run: node --test tests/slop-scan.test.mjs
       - name: apple-icon-composer tests (checker, PNG, exports)
         run: node --test tests/apple-icon-composer.test.mjs
+      - name: user-manual tests (manifests, writing, labels, the demo manual)
+        run: node --test tests/user-manual.test.mjs tests/user-manual-demo.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: dev-guide cover tests
+      - name: dev-guide cover and user-manual build tests
         run: |
-          python -m pip install --quiet pillow beautifulsoup4
+          python -m pip install --quiet pillow beautifulsoup4 markdown-it-py segno
           python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Shell scripts pass shellcheck
         run: shellcheck -S warning skills/*/scripts/*.sh
