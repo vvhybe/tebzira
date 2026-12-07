@@ -290,3 +290,55 @@ test('more than nine steps is a warning', () => {
   const found = rules(`# Add many numbers\n\nFor a long sale.\n\n${steps}\n`).find((p) => p.rule === 'too-many-steps');
   assert.equal(found?.level, 'warning');
 });
+
+// ---- labels.mjs (Task 4) ----
+const { boldLabels, checkLabels } = await import(join(skill, 'scripts', 'labels.mjs'));
+function labelProblems(tweak) {
+  const { dir, file } = makeManual(tweak);
+  try {
+    return checkLabels(loadManual(file));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('boldLabels lists every bold text, trimmed', () => {
+  assert.deepEqual(boldLabels('Tap **History** then ** Equals ** and **1**.\n```\n**code**\n```'), ['History', 'Equals', '1']);
+});
+
+test('a label from the catalogue passes', () => {
+  assert.deepEqual(labelProblems(({ pages }) => { pages.en['first-sum'] = `${page}\nTap **History**, then **Equals**.\n`; }), []);
+});
+
+test('a misspelt label fails with its page', () => {
+  const found = labelProblems(({ pages }) => { pages.en['first-sum'] = `${page}\nTap **Histroy**.\n`; });
+  assert.deepEqual(found, [{ page: 'en/first-sum.md', label: 'Histroy' }]);
+});
+
+test('labels are case-sensitive', () => {
+  assert.equal(labelProblems(({ pages }) => { pages.en['first-sum'] = `${page}\nTap **history**.\n`; }).length, 1);
+});
+
+test('terms pass', () => {
+  assert.deepEqual(labelProblems(({ pages }) => { pages.en['first-sum'] = `${page}\nThe **+** key adds.\n`; }), []);
+});
+
+test('a French page is checked against fr.json, not en.json', () => {
+  const found = labelProblems(({ pages }) => { pages.fr['first-sum'] = `${page.replace('**1**', '**Égal**')}\nTouchez **History**.\n`; });
+  assert.deepEqual(found, [{ page: 'fr/first-sum.md', label: 'History' }]);
+});
+
+test('a placeholder in the catalogue matches its filled form', () => {
+  const found = labelProblems(({ cats, pages }) => {
+    cats.en.history.count = '{count} calculations';
+    pages.en['first-sum'] = `${page}\nThe list says **3 calculations**, not **calculations**.\n`;
+  });
+  assert.deepEqual(found, [{ page: 'en/first-sum.md', label: 'calculations' }]);
+});
+
+test('a no-break space matches a plain one', () => {
+  assert.deepEqual(labelProblems(({ cats, pages }) => {
+    cats.fr.history.total = 'Total :';
+    pages.fr['first-sum'] = `${page}\nLisez **Total :**.\n`;
+  }), []);
+});
