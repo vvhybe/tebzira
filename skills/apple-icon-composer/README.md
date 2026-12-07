@@ -24,6 +24,8 @@ The iOS 26 and 27 icons are made of glass: layers that catch the light, refract 
 6. **review** a contact sheet of those renders against a ten-point checklist,
 7. and **export** what each platform needs: the `.icon` for Xcode, and for a web app the touch icon, manifest icons, maskable icons and favicon, all cut from Apple's renders.
 
+It wasn't written from theory. The sample icon was rendered on GitHub's Xcode 26 and 27 runners, the format was checked against 454 files Apple's app saved, and the whole route was proven on a stock-replenishment web app whose letter-mark icon it rebuilt in glass, from the layer plan to the icon on a phone's home screen.
+
 ## The showcase
 
 <p>

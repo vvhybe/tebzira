@@ -35,7 +35,7 @@ Read this before you plan the layers, and again when you score Apple's renders. 
 
 | Setting | Lives on | Key | Use |
 | --- | --- | --- | --- |
-| Liquid Glass | layer | `glass` | On for large simple shapes; off for thin lines, hatching, small text |
+| Liquid Glass | layer | `glass` | On for shapes 40 px wide or more, bold stripes included; off for thinner lines, hatching and small text |
 | Fill, opacity, blend mode | layer | `fill`, `opacity`, `blend-mode` | Colour per appearance; transparency goes here, not in the art |
 | Specular | group | `specular` | Leave on (Automatic) unless a render shows a hot spot |
 | Shadow | group | `shadow` | `neutral`; `layer-color` (chromatic) suits colour on a light shape |
@@ -89,6 +89,9 @@ The sample (`assets/sample/Sample.icon`), filled in:
 - Apple: keep at least one foreground element white or near-white. It becomes the bright value in Mono.
 - Colour the background or use a system gradient; never pure `#FFFFFF` or `#000000`. Apple: System Light and System Dark "should be used instead of pure white or black backgrounds", and coloured backgrounds separate the appearances better.
 - Advice: keep every line and gap at least 40 px wide at 1024; at 29 px, one pixel covers about 35 canvas pixels. Soften sharp points with a stroke in the fill colour and `stroke-linejoin="round"`, as the sample star does (28 px).
+- Seen: hatching redrawn as stripes 44 px wide, 40 px apart, took glass like the solid shapes beside it, each stripe with its own lit rim and shadow. The same stripes with `glass: false` looked stuck on. Widen hatching rather than turning its glass off.
+- Advice: when a mark is cut into parts, draw each part as its own plain path: flatten the curves into short lines and clip the polygon, rather than relying on `clipPath` (untested in `ictool`). Remove any part of a cut under 40 px.
+- When a cut opens a hole (a letter's counter), merge the hole into the outline as one path. Kept as a separate subpath, its round-join stroke draws a line across the opening.
 
 ## 5. Appearances
 
@@ -135,7 +138,7 @@ Glance for one second and name what you saw; read the 29 px row before the 1024 
 | 1 | Reads small: the idea is clear at 29, 40 and 60 px in Default and Dark | Drop details; widen lines to 40 px or more; scale the main mark up inside the 80% box |
 | 2 | Silhouette survives: the mark stands apart in all four Clear and Tinted renders | In Mono, make the main element white and the background a darker gray; widen the value range |
 | 3 | Depth order is right: the accent sits in front and shadows fall on the shape behind | Reorder `groups` (the first is the front); move the accent forward |
-| 4 | Glass on large shapes only: thin lines, hatching and small text show no rim or frost | Set `glass: false` on that layer, or merge the detail into the solid behind it |
+| 4 | Glass only where it holds: lines, hatching and text under 40 px show no rim or frost | Set `glass: false` on that layer, or merge the detail into the solid behind it |
 | 5 | No muddy overlap: overlaps keep clean edges, with no gray or brown wash | Lower `translucency` and `blur-material`; reduce the overlap |
 | 6 | Same features in all six appearances: nothing vanishes or swaps | Fix that element's fill in the failing appearance; never hide a layer per appearance |
 | 7 | Edges clear of the rim: the mark keeps a visible margin from the lit tile edge | Scale the groups down, or redraw inside the centre 80% |

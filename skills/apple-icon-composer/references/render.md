@@ -88,6 +88,7 @@ ictool --version                            {"bundle-version": "129", "short-bun
 - Public repositories: macOS minutes are free.
 - Private repositories: macOS minutes are billed at a higher rate than Linux minutes and count against the plan's allowance. Batch changes; don't push every tweak.
 - To keep unreleased art private, run the workflow in a private repository, or in a private scratch repository that holds only the `.icon`.
+- Compare candidates in one run: give each its own `.icon` folder; the workflow renders every bundle it finds. Seen: two candidates took one minute of runner time.
 
 ## Traps
 
@@ -96,6 +97,7 @@ ictool --version                            {"bundle-version": "129", "short-bun
 - **`bash -e` stops the loop at the first failed render.** The workflow runs without `-e` and checks each file.
 - **macOS has bash 3.2**: no `mapfile`, no associative arrays; an empty array under `set -u` is an error.
 - **Sandboxed agents**: `ictool` can fail with exit 255 inside an agent sandbox on a Mac. Run it in a normal shell.
+- **Actions never start in an organisation's private repositories**: every run ends in `startup_failure`, with no jobs and "This run likely failed because of a workflow file issue", even for a valid file. Check another repository's runs (`gh run list -R <org>/<repo>`): if they fail the same way, the organisation's billing or Actions settings are the cause, and only its owner can change them. Meanwhile, with the owner's agreement, render in a private repository where Actions do run (a scratch repository on a personal account, holding only the `.icon` bundles and the workflow), and delete it after.
 - **The artifact expires** (90 days by default). Commit the exported icons, not the artifact.
 - **Downscaling a render blurs the rim.** Render each size instead; the workflow already does.
 

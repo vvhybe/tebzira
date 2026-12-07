@@ -65,3 +65,4 @@ The preview and the contact sheet are HTML files. Screenshot them full page with
 
 - **The sample icon** (the eight-point star in `assets/sample/`), rendered on GitHub's `xcode-27` and `macos-26` runners on 2026-12-07. Those runs established every behaviour in render.md: the `ictool` path and flags, 16-bit output, the rounded tile on transparent corners, both looks, Xcode 26 refusing Icon Composer 2 files, and Xcode's flat fallbacks.
 - **The format**, from 503 `icon.json` files in public repositories; the 454 saved by Icon Composer are the reference.
+- **A web app's home-screen icon**, on 2026-12-07: a stock-replenishment PWA's letter mark, cut into three glass groups, two candidates rendered in one run, scored, and exported to the live app with `web-icons.mjs`. It showed that bold stripes take glass, that a cut-open counter needs one outline, and that an organisation's private repositories may not run Actions at all.

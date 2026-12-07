@@ -84,7 +84,7 @@ Next.js App Router (16.x), as one example:
 - Static files: copy the set to `public/`, return the `icons` array from `app/manifest.ts`, and set `metadata.icons` in the root layout: `icon` for the ICO and SVG, `apple` for `/apple-touch-icon.png` with `sizes: "180x180"`.
 - File conventions instead: `app/apple-icon.png` (PNG or JPG only, no SVG), `app/icon.svg` (emits `sizes="any"`), `app/favicon.ico` (root of `app/` only; emits `sizes="any"`).
 - Next appends a content hash to file-convention URLs, so a changed icon gets a new URL.
-- Use either the file conventions or `metadata.icons` for a given icon, not both.
+- Use either the file conventions or `metadata.icons` for a given icon, not both. Seen (Next 16.5): with `metadata.icons` set to `apple` only, the page got no link for `app/icon.png`, while `app/favicon.ico` still got one.
 
 ## 5. Appearances on the home screen
 
@@ -110,7 +110,7 @@ Next.js App Router (16.x), as one example:
 
 - **Black (sometimes white) corners on the home screen**: the touch icon has transparency (anecdotal, iOS 26 and 27). Point the link at the opaque `apple-touch-icon.png`, never at `icon-192.png`. Check that its four corner pixels are opaque.
 - **The old icon stays after a release**: iOS and Safari on Mac freeze the icon when the app is added. Tell users to remove the app and add it again.
-- **The re-added app still shows the old icon**: a CDN, the browser cache or a service worker served the old file. Rename the file or add a query (`/apple-touch-icon.png?v=2`), and bump the service worker's precache revision.
+- **The re-added app still shows the old icon**: a CDN, the browser cache or a service worker served the old file. Rename the file or add a query (`/apple-touch-icon.png?v=2`), and bump the service worker's precache revision. A worker that serves `/icons/` cache-first keeps the old files at the same address until its cache name changes.
 - **Chrome desktop keeps the old icon**: reportedly it does not refresh an installed app's icon by itself. Reinstall to check the new one.
 - **A soft icon on iPhone**: Safari chose a smaller touch icon. WebKit bug 315573 reports 120 px picked even when 180 was listed. Link only the 180, with `sizes="180x180"`; add no 120, 152 or 167 links.
 - **A small icon on a grey plate in the Mac Dock**: macOS 26 treats icons that are not its squircle or a full-bleed square as legacy. Never ship a hand-rounded rectangle or a circle. Chrome gets the opaque maskable icon; check Safari's "Add to Dock" on a Mac.

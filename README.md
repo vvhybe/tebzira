@@ -47,7 +47,7 @@ These are the agent skills I use in my own work. Each one started as a private s
       <a href="skills/apple-icon-composer/README.md"><img src="docs/apple-icon-composer/banner.png" alt="apple-icon-composer" width="100%"></a>
       <h3><a href="skills/apple-icon-composer/README.md">apple-icon-composer</a></h3>
       <p>Makes iOS and macOS 26 and 27 Liquid Glass app icons from any machine: flat layers in the file Icon Composer writes, rendered in every appearance and both looks by Apple's own renderer on a GitHub-hosted Mac, compiled by Xcode, and exported as a web app's home-screen, maskable and favicon icons.</p>
-      <p><sub>Built on an eight-point star rendered on GitHub's Xcode 26 and 27 runners, and 454 icon files saved by Apple's app.</sub></p>
+      <p><sub>Built on an eight-point star rendered on GitHub's Xcode 26 and 27 runners, 454 icon files saved by Apple's app, and a stock-replenishment web app's home-screen icon.</sub></p>
       <p><code>npx skills add vvhybe/tebzira --skill apple-icon-composer</code></p>
     </td>
   </tr>
