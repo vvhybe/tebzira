@@ -140,7 +140,7 @@ jobs:
             done
 
             # Only a compile proves Xcode accepts the file; a render does not.
-            mkdir -p "$DIR/actool"
+            mkdir -p "$DIR/actool" "$RUNNER_TEMP/actool-$NAME"
             if xcrun actool "$SRC" --compile "$RUNNER_TEMP/actool-$NAME" --app-icon "$NAME" \
                 --output-partial-info-plist "$RUNNER_TEMP/actool-$NAME.plist" --enable-on-demand-resources NO \
                 --platform iphoneos --target-device iphone --target-device ipad --minimum-deployment-target 18.0 \
