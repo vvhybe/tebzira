@@ -1,0 +1,22 @@
+{
+  "app": { "en": "Calculator", "fr": "Calculatrice" },
+  "client": "Marché du Coin",
+  "version": "1.0",
+  "languages": ["en", "fr"],
+  "audience": "phone",
+  "page": null,
+  "messages": { "en": "../../messages/en.json", "fr": "../../messages/fr.json" },
+  "app_url": "http://127.0.0.1:4173/",
+  "serve": "../..",
+  "brand": { "accent": "#1D6B45", "ink": "#15211B", "paper": "#FFFFFF", "logo": null, "fonts": [] },
+  "web": { "enabled": true, "base": "https://example.com/calculator/manual/" },
+  "cover_shot": "add-up-2",
+  "chapters": [
+    { "id": "start", "title": { "en": "First steps", "fr": "Premiers pas" }, "pages": ["first-sum"] },
+    { "id": "everyday", "title": { "en": "Everyday sums", "fr": "Les calculs de tous les jours" }, "pages": ["add-up", "percentage", "split"] },
+    { "id": "fix", "title": { "en": "Fix and reuse", "fr": "Corriger et réutiliser" }, "pages": ["correct", "reuse"] },
+    { "id": "trouble", "kind": "trouble", "title": { "en": "When something goes wrong", "fr": "En cas de problème" }, "pages": ["trouble"] },
+    { "id": "words", "kind": "glossary", "title": { "en": "Words used in this manual", "fr": "Les mots de ce guide" }, "pages": ["glossary"] }
+  ],
+  "terms": []
+}

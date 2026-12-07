@@ -1,0 +1,619 @@
+{
+  "device": {
+    "width": 390,
+    "height": 844,
+    "scale": 3,
+    "mobile": true
+  },
+  "clock": "2026-06-13T08:30:00",
+  "timezone": "Europe/Paris",
+  "shots": [
+    {
+      "id": "first-sum-1",
+      "route": "?lang={lang}",
+      "actions": [
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.one.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.two.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.point.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.five.name"
+          }
+        }
+      ],
+      "highlight": [
+        {
+          "target": {
+            "role": "button",
+            "name": "key.plus.name"
+          },
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "first-sum-2",
+      "route": "?lang={lang}",
+      "actions": [
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.one.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.two.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.point.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.five.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.plus.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.eight.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.point.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.seven.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.five.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.equals.name"
+          }
+        }
+      ],
+      "highlight": []
+    },
+    {
+      "id": "add-up-1",
+      "route": "?lang={lang}",
+      "actions": [
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.one.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.two.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.point.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.five.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.plus.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.eight.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.point.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.seven.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.five.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.plus.name"
+          }
+        }
+      ],
+      "highlight": [
+        {
+          "target": {
+            "role": "button",
+            "name": "key.plus.name"
+          },
+          "n": 3
+        }
+      ]
+    },
+    {
+      "id": "add-up-2",
+      "route": "?lang={lang}",
+      "actions": [
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.one.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.two.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.point.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.five.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.plus.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.eight.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.point.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.seven.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.five.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.plus.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.two.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.three.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.equals.name"
+          }
+        }
+      ],
+      "highlight": []
+    },
+    {
+      "id": "percentage-1",
+      "route": "?lang={lang}",
+      "actions": [
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.one.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.five.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.zero.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.times.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.two.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.zero.name"
+          }
+        }
+      ],
+      "highlight": [
+        {
+          "target": {
+            "role": "button",
+            "name": "key.percent.name"
+          },
+          "n": 4
+        }
+      ]
+    },
+    {
+      "id": "split-1",
+      "route": "?lang={lang}",
+      "actions": [
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.nine.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.six.name"
+          }
+        }
+      ],
+      "highlight": [
+        {
+          "target": {
+            "role": "button",
+            "name": "key.divide.name"
+          },
+          "n": 2
+        }
+      ]
+    },
+    {
+      "id": "correct-1",
+      "route": "?lang={lang}",
+      "actions": [
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.one.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.two.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.point.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.five.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.plus.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.eight.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.point.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.five.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.seven.name"
+          }
+        }
+      ],
+      "highlight": [
+        {
+          "target": {
+            "role": "button",
+            "name": "key.delete.name"
+          },
+          "n": 1
+        }
+      ]
+    },
+    {
+      "id": "trouble-1",
+      "route": "?lang={lang}",
+      "actions": [
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.nine.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.six.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.divide.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.zero.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.equals.name"
+          }
+        }
+      ],
+      "highlight": [
+        {
+          "target": {
+            "role": "button",
+            "name": "key.clear.name"
+          }
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "id": "reuse",
+      "route": "?lang={lang}",
+      "before": [
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.one.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.five.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.zero.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.times.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.two.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.zero.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.percent.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.one.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.two.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.point.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.five.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.plus.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.eight.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.point.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.seven.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.five.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.plus.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.two.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.three.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.equals.name"
+          }
+        },
+        {
+          "tap": {
+            "role": "button",
+            "name": "key.clear.name"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "tap": {
+            "role": "button",
+            "name": "history.open"
+          },
+          "frame": true
+        },
+        {
+          "tap": {
+            "role": "button",
+            "text": "150 × 20 % = 30"
+          },
+          "frame": true
+        }
+      ]
+    }
+  ]
+}
