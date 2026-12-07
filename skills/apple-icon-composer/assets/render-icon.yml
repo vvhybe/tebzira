@@ -1,0 +1,163 @@
+# Renders every Icon Composer bundle (*.icon) in this repository with Apple's own ictool,
+# on a GitHub-hosted Mac. Copy this file to .github/workflows/render-icon.yml.
+#
+# Output: one artifact, icon-renders, with a folder per icon:
+#   review/<look>/<Rendition>.png    1024 px: Default, Dark, TintedLight, TintedDark, ClearLight, ClearDark
+#   review/<look>/macOS.png, watchOS.png   when the icon supports those platforms
+#   export/<look>/<size>.png         Default at 1024, 512, 192, 180, 48, 32, 16
+#   export/<look>/maskable-<size>.png      704 and 264 px; web-icons.mjs crops their centre to 512 and 192,
+#                                    a full-bleed square with the art inside the maskable safe circle
+#   actool/                          Xcode's compile log and its flat fallback PNGs (120, 152)
+#   version.json                     the Icon Composer version that rendered it
+# <look> is 27 and 26 on the xcode-27 image; 26 only on macos-26.
+#
+# Public repositories run macOS jobs for free. Private ones are billed per minute (a run takes 2–3 minutes).
+name: render-icon
+
+on:
+  push:
+    paths:
+      - "**/*.icon/**"
+      - .github/workflows/render-icon.yml
+  workflow_dispatch:
+    inputs:
+      icon:
+        description: One .icon bundle to render (empty renders every .icon in the repository)
+        required: false
+        default: ""
+      maskable_scale:
+        description: Size of the art in the maskable icons, relative to the normal icon (0.8 keeps it inside the safe circle)
+        required: false
+        default: "0.8"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-icon-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    # No -e: ictool's status is not reliable, so each render checks for its file instead.
+    shell: bash --noprofile --norc {0}
+
+jobs:
+  render:
+    # xcode-27 has Xcode 27 (Icon Composer 2): both looks, and the refractivity and specular-placement keys.
+    # macos-26 has Xcode 26 (Icon Composer 1.6): the 26 look only, and it rejects Icon Composer 2 keys.
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Render with Apple's ictool
+        env:
+          ICON: ${{ inputs.icon }}
+          MASKABLE_SCALE: ${{ inputs.maskable_scale || '0.8' }}
+        run: |
+          # macOS ships bash 3.2: no mapfile, no associative arrays.
+          ICTOOL="$(xcode-select -p)/../Applications/Icon Composer.app/Contents/Executables/ictool"
+          # Never use `xcrun --find ictool`: it returns a different tool with the same name.
+          if [ ! -x "$ICTOOL" ]; then echo "::error::ictool not found at $ICTOOL"; exit 1; fi
+          if "$ICTOOL" --help 2>&1 | grep -q -- '--design-generation'; then LOOKS="27 26"; else LOOKS="26"; fi
+          echo "Icon Composer: $("$ICTOOL" --version | tr -d ' \n'); looks: $LOOKS"
+
+          case "$MASKABLE_SCALE" in
+            '' | *[!0-9.]* | *.*.*) echo "::error::maskable_scale must be a number such as 0.8"; exit 1 ;;
+          esac
+
+          LIST="$RUNNER_TEMP/icons.txt"
+          if [ -n "$ICON" ]; then
+            case "$ICON" in
+              /* | *..* | *[!A-Za-z0-9._/\ -]*) echo "::error::icon must be a relative path inside the repository"; exit 1 ;;
+            esac
+            case "$ICON" in *.icon | *.icon/) ;; *) echo "::error::icon must end in .icon"; exit 1 ;; esac
+            if [ ! -f "${ICON%/}/icon.json" ]; then echo "::error::${ICON%/}/icon.json not found"; exit 1; fi
+            printf '%s\n' "${ICON%/}" > "$LIST"
+          else
+            find . -type d -name '*.icon' -not -path './.git/*' -not -path '*/node_modules/*' -prune | sed 's|^\./||' | sort > "$LIST"
+          fi
+          if [ ! -s "$LIST" ]; then echo "::error::no .icon bundle found"; exit 1; fi
+
+          FAIL=0
+          # render <out.png> <bundle> <ictool flags...>: checks the file, not the exit status.
+          render() {
+            out=$1 src=$2
+            shift 2
+            mkdir -p "$(dirname "$out")"
+            rm -f "$out"
+            "$ICTOOL" "$src" --export-image --output-file "$out" "$@" > "$out.log" 2>&1
+            if [ -s "$out" ]; then rm -f "$out.log"; else
+              echo "::error::$out was not written: $(head -c 300 "$out.log")"
+              FAIL=1
+            fi
+          }
+
+          while IFS= read -r SRC; do
+            NAME=$(basename "$SRC" .icon)
+            DIR="renders/$NAME"
+            START=$(date +%s)
+            mkdir -p "$DIR"
+            "$ICTOOL" --version > "$DIR/version.json" 2>&1
+
+            # The maskable variant: every group scaled about the centre, offsets included. It renders at 11/8 of
+            # the final size and web-icons.mjs keeps the centre 8/11, which cuts away the rounded tile and its rim.
+            MASK="$RUNNER_TEMP/$NAME-maskable.icon"
+            rm -rf "$MASK" && cp -R "$SRC" "$MASK"
+            jq --argjson f "$(awk -v s="$MASKABLE_SCALE" 'BEGIN { printf "%.6f", s * 8 / 11 }')" '
+              def scaled: {"scale": ((.scale // 1) * $f), "translation-in-points": ((.["translation-in-points"] // [0, 0]) | map(. * $f))};
+              .groups |= map(
+                .position = ((.position // {}) | scaled)
+                | if has("position-specializations") then .["position-specializations"] |= map(.value |= scaled) else . end)
+            ' "$SRC/icon.json" > "$MASK/icon.json" || { echo "::error::$NAME: could not write the maskable variant"; FAIL=1; }
+
+            PLATFORMS=$(jq -r '.["supported-platforms"] | [(if .squares == "shared" then "iOS", "macOS" else (.squares // [])[] end), (.circles // [])[]] | unique | join(" ")' "$SRC/icon.json")
+
+            for LOOK in $LOOKS; do
+              GEN=""
+              if [ "$LOOKS" != "26" ]; then GEN="--design-generation $LOOK"; fi
+              for R in Default Dark TintedLight TintedDark ClearLight ClearDark; do
+                # shellcheck disable=SC2086
+                render "$DIR/review/$LOOK/$R.png" "$SRC" --platform iOS --rendition "$R" --width 1024 --height 1024 --scale 1 $GEN
+              done
+              for P in $PLATFORMS; do
+                if [ "$P" = macOS ] || [ "$P" = watchOS ]; then
+                  # shellcheck disable=SC2086
+                  render "$DIR/review/$LOOK/$P.png" "$SRC" --platform "$P" --rendition Default --width 1024 --height 1024 --scale 1 $GEN
+                fi
+              done
+              for S in 1024 512 192 180 48 32 16; do
+                # shellcheck disable=SC2086
+                render "$DIR/export/$LOOK/$S.png" "$SRC" --platform iOS --rendition Default --width "$S" --height "$S" --scale 1 $GEN
+              done
+              for S in 704 264; do
+                # shellcheck disable=SC2086
+                render "$DIR/export/$LOOK/maskable-$S.png" "$MASK" --platform iOS --rendition Default --width "$S" --height "$S" --scale 1 $GEN
+              done
+            done
+
+            # Only a compile proves Xcode accepts the file; a render does not.
+            mkdir -p "$DIR/actool"
+            if xcrun actool "$SRC" --compile "$RUNNER_TEMP/actool-$NAME" --app-icon "$NAME" \
+                --output-partial-info-plist "$RUNNER_TEMP/actool-$NAME.plist" --enable-on-demand-resources NO \
+                --platform iphoneos --target-device iphone --target-device ipad --minimum-deployment-target 18.0 \
+                --output-format human-readable-text > "$DIR/actool/log.txt" 2>&1 \
+              && ! grep -q 'error:' "$DIR/actool/log.txt"; then
+              cp "$RUNNER_TEMP/actool-$NAME"/*.png "$DIR/actool/" 2> /dev/null
+            else
+              echo "::error::$NAME: Xcode's actool rejected the icon: $(grep -m1 'error' "$DIR/actool/log.txt")"
+              FAIL=1
+            fi
+            echo "$NAME: rendered in $(( $(date +%s) - START )) s"
+          done < "$LIST"
+          exit "$FAIL"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: icon-renders
+          path: renders
+          if-no-files-found: error
