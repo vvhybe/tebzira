@@ -70,7 +70,7 @@ Read this at stage 9, once the build passes, and again at stage 10. Tags: **Rese
 
 - A clip shows 2 to 4 actions in under 20 seconds, holds 1–2 seconds before each tap and on the result, and has no sound.
 - In the PDF, its frame strip reads left to right, the tap ring sits on the right control in each frame, and the last frame shows the result. The QR code opens the clip in the web edition.
-- In the web edition, the clip waits for a tap to play and has controls. The GIF is offered as a download, not shown.
+- In the web edition, a clip has controls and waits for a tap, unless its QR code opened the page; with reduced motion on, it always waits. The GIF is offered as a download, not shown.
 - Research: GIFs and video freeze or fail in PDF viewers, so the PDF gets a strip and a link; WCAG 2.2.2 asks for a way to pause anything that moves for over 5 seconds.
 
 ### 8. Failures are covered (M)

@@ -13,6 +13,7 @@ Every picture comes from build/: a page citing a picture that capture.mjs has no
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import html
 import json
@@ -46,6 +47,7 @@ STRINGS = {
         "demo_note": "The names and numbers in this guide’s pictures are examples. Your screens show your own data.",
         "gif": "Download the animation (GIF)",
         "frame_alt": "{alt}, picture {k} of {n}",
+        "cover_alt": "The {app} app",
         "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September",
                    "October", "November", "December"],
         "title": "{app}: {kind}",
@@ -62,6 +64,7 @@ STRINGS = {
                      "Vos écrans affichent vos propres données.",
         "gif": "Télécharger l’animation (GIF)",
         "frame_alt": "{alt}, image {k} sur {n}",
+        "cover_alt": "L’application {app}",
         "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
                    "novembre", "décembre"],
         "title": "{app} : {kind}",
@@ -176,10 +179,54 @@ class Ctx:
     def src(self, path: Path) -> str:
         """The URL an HTML page uses for a captured file: relative in the PDF, copied in the web edition."""
         if self.edition == "web":
+            # media/ is flat: name each file by its kind, so shot "reuse-1" and clip reuse's frame 1 stay apart
+            kind = next((k for k, folder in (("shot", "shots"), ("clip", "clips"))
+                         if path.is_relative_to(self.out / folder)), "brand")
             name = path.name if path.suffix != ".png" else path.with_suffix(".webp").name
+            name = f"{kind}-{name}"
             self.copies[path] = name
             return f"media/{name}"
         return Path(os.path.relpath(path, self.html_dir)).as_posix()
+
+
+# A language is a folder name in build/ and an HTML lang: a code like "fr" or "pt-BR", nothing else.
+LANGUAGE_CODE = re.compile(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})*")
+BRAND_TYPES = {"logo": {".svg", ".png", ".jpg", ".jpeg", ".webp"}, "fonts": {".ttf", ".otf", ".woff", ".woff2"}}
+
+
+def _language(lang) -> str:
+    if not isinstance(lang, str) or not LANGUAGE_CODE.fullmatch(lang):
+        raise BuildError(f'"{lang}" is not a language code like "fr" or "pt-BR"')
+    return lang
+
+
+def app_root(folder: Path) -> Path:
+    """The app's repository: the nearest folder holding .git, from the manual's folder up; the manual's folder without one."""
+    for candidate in (folder, *folder.parents):
+        if (candidate / ".git").exists():
+            return candidate
+    return folder
+
+
+def brand_files(manual: dict, folder: Path) -> list[Path]:
+    """The logo and fonts manual.json names, resolved. Each must be a picture or a font file inside the app's
+    repository: the PDF may read them and the web edition publishes them, so nothing else gets through."""
+    brand = manual.get("brand") or {}
+    root = app_root(folder).resolve()
+    named = [("logo", brand["logo"])] if brand.get("logo") else []
+    named += [("fonts", font) for font in brand.get("fonts") or []]
+    files = []
+    for key, value in named:
+        path = (folder / str(value)).resolve()
+        kinds = sorted(BRAND_TYPES[key])
+        if path.suffix.lower() not in BRAND_TYPES[key]:
+            raise BuildError(f'brand.{key}: {value} must be one of {", ".join(kinds)}')
+        if not path.is_relative_to(root):
+            raise BuildError(f"brand.{key}: {value} is outside the app's repository ({root})")
+        if not path.is_file():
+            raise BuildError(f"brand.{key}: no file at {value}")
+        files.append(path)
+    return files
 
 
 def load_manual(manual_path) -> tuple[dict, Path, dict]:
@@ -188,6 +235,8 @@ def load_manual(manual_path) -> tuple[dict, Path, dict]:
         manual = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as e:
         raise BuildError(f"{path}: {e}") from e
+    for lang in manual.get("languages") or []:
+        _language(lang)
     shots_path = path.parent / "shots.json"
     shots = json.loads(shots_path.read_text(encoding="utf-8")) if shots_path.exists() else {}
     return manual, path.parent, shots
@@ -195,7 +244,7 @@ def load_manual(manual_path) -> tuple[dict, Path, dict]:
 
 def context(manual_path, lang: str, edition: str = "pdf") -> Ctx:
     manual, folder, shots = load_manual(manual_path)
-    return Ctx(manual=manual, dir=folder, lang=lang, shots=shots, edition=edition)
+    return Ctx(manual=manual, dir=folder, lang=_language(lang), shots=shots, edition=edition)
 
 
 # ---- pictures -------------------------------------------------------------------------------------
@@ -226,6 +275,18 @@ def _tall(shot_id: str, ctx: Ctx) -> bool:
     return meta["height"] / meta["width"] > 1.6
 
 
+def _marks(ctx: Ctx, width: float, height: float, drawing: str) -> str:
+    """The highlights drawn over a picture. On the web, an inline SVG hidden from screen readers. In the PDF, a
+    background layer: WeasyPrint tags every <svg> as a figure that needs its own alt text, but writes a background
+    as an artifact, so the picture under it is the one figure, with the one alt text."""
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_n(width)} {_n(height)}" '
+           f'preserveAspectRatio="none">{drawing}</svg>')
+    if ctx.edition == "web":
+        return svg.replace("<svg ", '<svg class="marks" aria-hidden="true" ', 1)
+    data = base64.b64encode(svg.encode("utf-8")).decode("ascii")
+    return f'<span class="marks" style="background-image: url(data:image/svg+xml;base64,{data})"></span>'
+
+
 def shot_figure(shot_id: str, ctx: Ctx, alt: str = "") -> str:
     png, meta = _capture(ctx, "shots", shot_id, f'shot "{shot_id}"')
     w, h = meta["width"], meta["height"]
@@ -248,8 +309,7 @@ def shot_figure(shot_id: str, ctx: Ctx, alt: str = "") -> str:
     tall = " tall" if _tall(shot_id, ctx) else ""
     return (f'<figure class="shot{tall}"><span class="frame" style="{_width(ctx, w)}">'
             f'<img src="{html.escape(ctx.src(png))}" alt="{html.escape(alt)}"/>'
-            f'<svg class="marks" viewBox="0 0 {_n(w)} {_n(h)}" preserveAspectRatio="none" aria-hidden="true">'
-            f'{"".join(marks)}</svg></span></figure>')
+            f'{_marks(ctx, w, h, "".join(marks))}</span></figure>')
 
 
 def _qr(url: str, colour: str, title: str) -> str:
@@ -307,8 +367,7 @@ def clip_block(clip_id: str, ctx: Ctx, edition: str, alt: str = "") -> str:
                     f'<{shape} class="tap" {mark} fill="none" stroke="{c["accent"]}" stroke-width="5"/>')
         label = ctx.strings["frame_alt"].format(alt=alt, k=k, n=count) if alt else ""
         frames.append(f'<li><span class="frame"><img src="{html.escape(ctx.src(png))}" alt="{html.escape(label)}"/>'
-                      f'<svg class="marks" viewBox="0 0 {_n(w)} {_n(h)}" preserveAspectRatio="none" aria-hidden="true">'
-                      f'{ring}</svg></span></li>')
+                      f'{_marks(ctx, w, h, ring)}</span></li>')
     # With a web edition, the QR code takes the last cell of the row, so the strip stays one short band.
     qr_mm = 20 if ctx.web_on else 0
     width_mm = (ctx.geometry["text_width"] - gap_mm * (count - 1) - (qr_mm + gap_mm if qr_mm else 0)) / count
@@ -626,7 +685,8 @@ def _cover(ctx: Ctx) -> str:
     if ctx.manual.get("cover_shot"):
         png, meta = _capture(ctx, "shots", ctx.manual["cover_shot"], f'cover_shot "{ctx.manual["cover_shot"]}"')
         device = "phone" if meta["height"] / meta["width"] > 1.3 else "desk"
-        shot = f'<div class="device {device}"><img src="{html.escape(ctx.src(png))}" alt=""/></div>'
+        alt = s["cover_alt"].format(app=ctx.app)
+        shot = f'<div class="device {device}"><img src="{html.escape(ctx.src(png))}" alt="{html.escape(alt)}"/></div>'
     return f"""<section class="cover">
   <header class="cover-top">{logo}<p class="cover-client">{html.escape(ctx.manual["client"])}</p></header>
   <div class="cover-title"><p class="cover-app">{html.escape(ctx.app)}</p><p class="cover-kind">{s["user_manual"]}</p>
@@ -722,14 +782,7 @@ def web_html(ctx: Ctx) -> str:
     langs = "".join(f'<a href="../{lang}/" hreflang="{lang}" lang="{lang}">{LANGUAGE_NAMES.get(lang, lang)}</a>'
                     for lang in others)
     toc = _contents(ctx, pages).replace('<section class="contents">', '<nav class="contents">').replace("</section>", "</nav>")
-    play = """<script>
-// Opened from a QR code in the PDF: play the clip it points to.
-addEventListener('DOMContentLoaded', () => {
-  const clip = location.hash && document.getElementById(location.hash.slice(1));
-  const video = clip && clip.querySelector('video');
-  if (video) video.play().catch(() => {});
-});
-</script>"""
+    play = '<script src="../assets/web.js" defer></script>'  # plays the clip a QR code opened, motion allowing
     return (f'<!DOCTYPE html>\n<html lang="{ctx.lang}">\n{_head(ctx, "../assets/manual.css")}\n<body class="web">\n'
             f'<header class="masthead"><p class="masthead-app">{html.escape(ctx.app)}</p>'
             f'<p class="masthead-kind">{s["user_manual"]}</p>'
@@ -833,6 +886,7 @@ def _web_root(out: Path, languages) -> None:
 def build(manual_path, lang: str, *, pdf: bool = True, web=None, clips: bool = True) -> dict:
     """Builds one language. Returns the paths it wrote: html, pdf, web."""
     ctx = context(manual_path, lang)
+    brand = brand_files(ctx.manual, ctx.dir)
     accent = ctx.colours["accent"]
     if check_accent(accent) < 3:
         raise BuildError(f"brand.accent {accent} has a contrast of {check_accent(accent):.2f}:1 with white; "
@@ -851,7 +905,7 @@ def build(manual_path, lang: str, *, pdf: bool = True, web=None, clips: bool = T
     if pdf:
         name = slug(ctx.app) or "app"
         target = ctx.html_dir / f"{name}-manual-{lang}.pdf"
-        write_pdf(book, target, [ctx.dir, ASSETS])
+        write_pdf(book, target, [ctx.dir, ASSETS, *brand])
         written["pdf"] = str(target)
 
     if web:
@@ -863,6 +917,7 @@ def build(manual_path, lang: str, *, pdf: bool = True, web=None, clips: bool = T
         assets = ctx.out / "web" / "assets"
         assets.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ASSETS / "manual.css", assets / "manual.css")
+        shutil.copy2(ASSETS / "web.js", assets / "web.js")
         shutil.copytree(ASSETS / "fonts", assets / "fonts", dirs_exist_ok=True)
         _web_root(ctx.out / "web", ctx.manual["languages"])
         written["web"] = str(wctx.html_dir / "index.html")

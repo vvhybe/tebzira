@@ -58,7 +58,8 @@ p.result::before { content: "→"; position: absolute; left: 0; color: var(--acc
 
 .frame { display: inline-block; position: relative; vertical-align: top; max-width: 100%; overflow: hidden; }
 .frame img { display: block; width: 100%; height: auto; }
-svg.marks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+svg.marks, span.marks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+span.marks { display: block; background-size: 100% 100%; background-repeat: no-repeat; }
 
 aside.fix { border-left: 2pt solid var(--accent); }
 .fix-when span { color: var(--muted); }

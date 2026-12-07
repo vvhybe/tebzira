@@ -5,6 +5,7 @@ Skipped when markdown-it-py or segno is missing; the PDF tests also need WeasyPr
 """
 import importlib.util
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -44,6 +45,14 @@ def png(path, width, height, colour=(240, 240, 240)):
 
     path.parent.mkdir(parents=True, exist_ok=True)
     Image.new("RGB", (width, height), colour).save(path)
+
+
+def drawn(html_text):
+    """The highlights a figure draws, as SVG text: inline on the web, a background layer in the PDF."""
+    import base64
+
+    layers = [base64.b64decode(b).decode() for b in re.findall(r"data:image/svg\+xml;base64,([A-Za-z0-9+/=]+)", html_text)]
+    return html_text + "".join(layers)
 
 
 def make_manual(tmp: Path, *, web=True, audience="phone", accent="#1D6B45", page=PAGE):
@@ -140,7 +149,7 @@ class RenderTests(unittest.TestCase):
         self.assertIn('<h2 id="first-sum-cannot-divide-by-zero" class="sub">', own)
 
     def test_shot_figure_draws_its_highlight_at_the_captured_box(self):
-        out = build.shot_figure("first-sum-1", self.ctx)
+        out = drawn(build.shot_figure("first-sum-1", self.ctx))
         self.assertIn('viewBox="0 0 390 844"', out)
         self.assertIn('<rect x="20" y="40" width="100" height="50"', out)
         self.assertIn("<circle", out)
@@ -215,10 +224,10 @@ class RenderTests(unittest.TestCase):
 
     def test_a_wide_target_gets_a_pill_and_a_key_a_ring(self):
         meta = self.tmp / "build" / "clips" / "en" / "reuse-1.json"
-        out = build.clip_block("reuse", self.ctx, "pdf")
+        out = drawn(build.clip_block("reuse", self.ctx, "pdf"))
         self.assertIn('<circle class="tap"', out)
         meta.write_text(json.dumps({"width": 390, "height": 844, "scale": 1, "tap": {"x": 270, "y": 20, "w": 96, "h": 30}}))
-        out = build.clip_block("reuse", self.ctx, "pdf")
+        out = drawn(build.clip_block("reuse", self.ctx, "pdf"))
         self.assertIn('<rect class="tap"', out, "a button wider than tall: a pill around it, not a ring through its label")
         self.assertRegex(out, r'<rect class="tap" x="266" y="16" width="104" height="38" rx="19"')
 
@@ -256,6 +265,77 @@ class RenderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outside the manual"):
             fetch("https://example.com/tracker.png")
 
+    def test_a_shot_named_like_a_clip_frame_keeps_its_own_picture_on_the_web(self):
+        shots = json.loads((self.tmp / "shots.json").read_text())
+        shots["shots"].append({"id": "reuse-1", "route": "", "actions": []})
+        (self.tmp / "shots.json").write_text(json.dumps(shots))
+        png(self.tmp / "build" / "shots" / "en" / "reuse-1.png", 374, 420, (200, 0, 0))
+        (self.tmp / "build" / "shots" / "en" / "reuse-1.json").write_text(
+            json.dumps({"width": 374, "height": 420, "scale": 1, "highlights": [], "masks": []}))
+        (self.tmp / "en" / "first-sum.md").write_text(PAGE + "\n![The total](shot:reuse-1)\n")
+        out = build.build(self.manual, "en", pdf=False, web=True, clips=False)
+        page = Path(out["web"]).read_text()
+        shot_src = re.search(r'<img src="(media/[^"]+)" alt="The total"', page).group(1)
+        poster_src = re.search(r'poster="(media/[^"]+)"', page).group(1)  # the clip's first frame
+        self.assertNotEqual(shot_src, poster_src)
+        from PIL import Image
+
+        with Image.open(Path(out["web"]).parent / shot_src) as im:
+            self.assertEqual(im.size, (374, 420), "the shot, not the clip's first frame")
+        with Image.open(Path(out["web"]).parent / poster_src) as im:
+            self.assertEqual(im.size, (390, 844), "the clip's frame, not the shot")
+        self.assertIn('<script src="../assets/web.js" defer></script>', page)
+        self.assertTrue((Path(out["web"]).parents[1] / "assets" / "web.js").exists())
+
+    def test_a_language_that_is_not_a_code_stops_the_build(self):
+        escaped = f"../../escaped-{self.tmp.name}"  # build/<lang> would land beside the manual's folder
+        manual = json.loads(self.manual.read_text())
+        manual["languages"] = [escaped]
+        manual["messages"] = {escaped: "en.json"}
+        self.manual.write_text(json.dumps(manual))
+        with self.assertRaisesRegex(build.BuildError, "language code"):
+            build.build(self.manual, escaped, pdf=False, web=True, clips=False)
+        other = Path(tempfile.mkdtemp())
+        try:
+            with self.assertRaisesRegex(build.BuildError, "language code"):
+                build.context(make_manual(other), "en/../../x")
+        finally:
+            shutil.rmtree(other)
+        outside = self.tmp.parent / f"escaped-{self.tmp.name}"
+        try:
+            self.assertFalse((outside / "manual.html").exists(), "nothing written outside build/")
+            self.assertEqual(build.main([str(self.manual), "--no-pdf"]), 1)
+        finally:
+            shutil.rmtree(outside, ignore_errors=True)
+
+    def test_brand_files_come_from_the_app_and_are_of_their_kind(self):
+        outer = Path(tempfile.mkdtemp())
+        try:
+            app = outer / "app"
+            (app / ".git").mkdir(parents=True)
+            (app / ".env").write_text("SECRET=1")
+            png(app / "public" / "logo.png", 200, 80, (200, 0, 0))
+            png(outer / "secret.png", 10, 10)
+            (app / "docs" / "manual").mkdir(parents=True)
+            manual_path = make_manual(app / "docs" / "manual")
+
+            def with_brand(**brand):
+                manual = json.loads(manual_path.read_text())
+                manual["brand"].update(brand)
+                manual_path.write_text(json.dumps(manual))
+
+            with_brand(logo="../../public/logo.png")
+            self.assertEqual(build.brand_files(*build.load_manual(manual_path)[:2]), [app / "public" / "logo.png"])
+            with_brand(logo=None, fonts=["../../.env"])
+            with self.assertRaisesRegex(build.BuildError, r"brand\.fonts.*\.ttf"):
+                build.build(manual_path, "en", pdf=False, web=True, clips=False)
+            self.assertFalse(list((app / "docs" / "manual" / "build").rglob(".env")))
+            with_brand(logo="../../../secret.png", fonts=[])
+            with self.assertRaisesRegex(build.BuildError, r"brand\.logo.*outside the app"):
+                build.build(manual_path, "en", pdf=False, web=False, clips=False)
+        finally:
+            shutil.rmtree(outer)
+
     def test_back_page_names_the_app_version_when_given(self):
         self.assertIn("Calculator, user manual", build._back(self.ctx))
         self.ctx.manual["version"] = "2.3"
@@ -267,8 +347,43 @@ class RenderTests(unittest.TestCase):
         self.assertIn('id="reuse"', page)
         self.assertIn('<html lang="en">', page)
         media = Path(out["web"]).parent / "media"
-        self.assertTrue((media / "reuse.mp4").exists())
+        self.assertTrue((media / "clip-reuse.mp4").exists())
         self.assertTrue(any(p.suffix == ".webp" for p in media.iterdir()))
+
+
+def pdf_figures(pdf_path):
+    """Every Figure in a tagged PDF's structure tree, as (page number, alt text)."""
+    import ctypes
+
+    import pypdfium2 as pdfium
+    import pypdfium2.raw as raw
+
+    def text(fn, element):
+        n = fn(element, None, 0)
+        if n <= 2:
+            return ""
+        buf = ctypes.create_string_buffer(n)
+        fn(element, buf, n)
+        return buf.raw[:n - 2].decode("utf-16-le")
+
+    found = []
+
+    def walk(element, page_number):
+        if text(raw.FPDF_StructElement_GetType, element) == "Figure":
+            found.append((page_number, text(raw.FPDF_StructElement_GetAltText, element)))
+        for i in range(raw.FPDF_StructElement_CountChildren(element)):
+            child = raw.FPDF_StructElement_GetChildAtIndex(element, i)
+            if child:
+                walk(child, page_number)
+
+    doc = pdfium.PdfDocument(pdf_path)
+    for i in range(len(doc)):
+        page = doc[i]  # open while its tree is read
+        tree = raw.FPDF_StructTree_GetForPage(page.raw)
+        for k in range(raw.FPDF_StructTree_CountChildren(tree)):
+            walk(raw.FPDF_StructTree_GetChildAtIndex(tree, k), i + 1)
+        raw.FPDF_StructTree_Close(tree)
+    return found
 
 
 @unittest.skipUnless(HAS_PDF, "WeasyPrint and pypdfium2: run skills/user-manual/scripts/setup.sh")
@@ -294,6 +409,28 @@ class PdfTests(unittest.TestCase):
 
         self.assertTrue(raw.FPDFCatalog_IsTagged(doc.raw), "the PDF is tagged (PDF/UA)")
         self.assertEqual(doc.get_metadata_dict().get("Title"), "Calculator: User manual")
+
+    def test_a_logo_from_the_app_prints_on_the_cover(self):
+        import pypdfium2 as pdfium
+
+        app = self.tmp / "app"
+        (app / ".git").mkdir(parents=True)
+        png(app / "public" / "logo.png", 400, 160, (220, 0, 0))
+        (app / "docs" / "manual").mkdir(parents=True)
+        manual_path = make_manual(app / "docs" / "manual")
+        manual = json.loads(manual_path.read_text())
+        manual["brand"]["logo"] = "../../public/logo.png"
+        manual_path.write_text(json.dumps(manual))
+        out = build.build(manual_path, "en", pdf=True, web=False, clips=False)
+        cover = pdfium.PdfDocument(out["pdf"])[0].render(scale=1).to_pil().convert("RGB")
+        red = sum(1 for r, g, b in cover.getdata() if r > 180 and g < 60 and b < 60)
+        self.assertGreater(red, 100, "the logo is on the cover")
+
+    def test_every_figure_in_the_pdf_has_alt_text(self):
+        out = build.build(make_manual(self.tmp), "en", pdf=True, web=True, clips=False)
+        figures = pdf_figures(out["pdf"])
+        self.assertGreaterEqual(len(figures), 5, "cover, a shot, three clip frames, the QR codes")
+        self.assertEqual([f for f in figures if not f[1].strip()], [], "PDF/UA: every figure has alt text")
 
     def test_pdf_is_a4_for_desk_audience(self):
         import pypdfium2 as pdfium

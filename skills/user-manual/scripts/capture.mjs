@@ -11,7 +11,7 @@ import { homedir } from 'node:os';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { loadManual, loadShots, checkShots, resolveTarget } from './manifest.mjs';
+import { loadManual, loadShots, checkShots, resolveTarget, LANGUAGE_CODE } from './manifest.mjs';
 
 const SCRIPTS = dirname(fileURLToPath(import.meta.url));
 const HOLD_MS = 1200; // on screen before each tap, and on the result
@@ -22,8 +22,29 @@ export class CaptureError extends Error {}
 
 const cacheDir = () => process.env.USER_MANUAL_CACHE ?? join(homedir(), '.cache', 'user-manual');
 
+// The oldest Playwright the captures are proven on: clips need page.screencast, stills page.clock.
+const PLAYWRIGHT_MIN = [1, 65];
+
+// The version of the package a resolved entry file belongs to, or null.
+function packageVersion(entry) {
+  for (let at = dirname(entry), i = 0; i < 6; i++, at = dirname(at)) {
+    const pkg = join(at, 'package.json');
+    if (!existsSync(pkg)) continue;
+    const { name, version } = JSON.parse(readFileSync(pkg, 'utf8'));
+    if (['playwright', '@playwright/test', 'playwright-core'].includes(name)) return version ?? null;
+  }
+  return null;
+}
+
+const recentEnough = (version) => {
+  const [major, minor] = String(version ?? '').split('.').map(Number);
+  return major > PLAYWRIGHT_MIN[0] || (major === PLAYWRIGHT_MIN[0] && minor >= PLAYWRIGHT_MIN[1]);
+};
+
 // Playwright from, in order: $USER_MANUAL_PLAYWRIGHT, the app's own node_modules, the skill's cache.
+// A copy older than PLAYWRIGHT_MIN is passed over: it would fail halfway through a clip.
 export async function resolvePlaywright(appDir) {
+  const old = [];
   const tries = [];
   if (process.env.USER_MANUAL_PLAYWRIGHT) tries.push([createRequire(import.meta.url), resolve(process.env.USER_MANUAL_PLAYWRIGHT)]);
   for (const from of [join(appDir, 'package.json'), join(cacheDir(), 'node', 'package.json')]) {
@@ -37,10 +58,17 @@ export async function resolvePlaywright(appDir) {
     } catch {
       continue;
     }
+    const version = packageVersion(path);
+    if (!recentEnough(version)) {
+      old.push(`${version ?? 'unknown version'} at ${dirname(path)}`);
+      continue;
+    }
     const mod = await import(pathToFileURL(path).href);
     const pw = mod.chromium ? mod : mod.default;
     if (pw?.chromium) return pw;
   }
+  const min = PLAYWRIGHT_MIN.join('.');
+  if (old.length) throw new CaptureError(`Playwright ${min} or later is needed; found only ${[...new Set(old)].join(', ')}. Run ${join(SCRIPTS, 'setup.sh')}`);
   throw new CaptureError(`Playwright not found: run ${join(SCRIPTS, 'setup.sh')}`);
 }
 
@@ -294,6 +322,7 @@ export async function capture(file, { lang, only, out } = {}) {
   const { errors } = checkShots(shots, L);
   if (errors.length) throw new CaptureError(errors.join('\n'));
   const langs = lang ? [lang] : L.manual.languages;
+  for (const l of langs) if (typeof l !== 'string' || !LANGUAGE_CODE.test(l)) throw new CaptureError(`"${l}" is not a language code like "fr" or "pt-BR"`);
   for (const l of langs) if (!L.messages[l]) throw new CaptureError(`language "${l}" has no message catalogue`);
   const stills = (shots.shots ?? []).filter((s) => !only || s.id === only);
   const clips = (shots.clips ?? []).filter((c) => !only || c.id === only);

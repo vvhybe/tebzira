@@ -26,6 +26,7 @@ The look is the client's app, not the skill's. Take it from the code:
 | `brand.fonts` | The app's own font files, when its licence allows embedding (OFL, or a licence the client holds). Otherwise Inter, which ships with the skill |
 
 - The accent must reach 3:1 against white, or highlights vanish: the build refuses an accent below that and says so. Research: WCAG 1.4.11 asks for 3:1 for graphics needed to understand the content.
+- The logo and fonts are paths from `manual.json`, and may sit anywhere in the app's repository (`../../public/logo.svg`). A logo is `.svg`, `.png`, `.jpg` or `.webp`; a font is `.ttf`, `.otf`, `.woff` or `.woff2`. The validator and the build refuse anything else, and anything outside the repository: the PDF reads these files and the web edition publishes them. From the owner instead? Put it in `docs/manual/brand/`.
 - Muted text, rules and note tints are mixed from ink, paper and accent, so they always belong to the palette.
 - Advice: never invent brand colours. If the app has no clear accent, ask the owner, and show the cover in two candidates.
 
@@ -62,7 +63,7 @@ The look is the client's app, not the skill's. Take it from the code:
 ## 6. The web edition
 
 - Built from the same HTML, phone first: one column, pictures at their place in the steps, the same key caps and notes.
-- Clips are videos with controls and a poster, never autoplayed; the GIF is a download link. Research: WCAG 2.2.2 asks for a way to pause anything that moves for over 5 seconds, and `prefers-reduced-motion` is respected by not playing until asked.
+- Clips are videos with controls and a poster; the GIF is a download link. A clip plays on its own only when its QR code opened the page, and not even then when the phone asks for reduced motion: it waits for a tap. Research: WCAG 2.2.2 asks for a way to pause anything that moves for over 5 seconds, and the controls give it.
 - A QR code lands on its clip, outlined in the accent.
 - Pictures are WebP; the page works from any static host, offline once loaded.
 

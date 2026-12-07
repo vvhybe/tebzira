@@ -4,7 +4,7 @@
 //   shots.json   how each picture is taken from the running app
 // Usage: node manifest.mjs <manual.json>   (prints problems; exits 1 on any error)
 import { readFileSync, existsSync, statSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, extname, join, relative, resolve, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const LANGUAGES_WITH_RULES = ['en', 'fr'];
@@ -14,6 +14,28 @@ const PAGE_SIZES = ['A4', 'A5', 'letter'];
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 const COLOUR = /^#[0-9a-f]{6}$/i;
 const REF = /!\[[^\]]*\]\((shot|clip):([^)\s]+)\)/g;
+// A language is a folder name in build/ and an HTML lang: a code like "fr" or "pt-BR", nothing else.
+export const LANGUAGE_CODE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
+const BRAND_TYPES = { logo: ['.svg', '.png', '.jpg', '.jpeg', '.webp'], fonts: ['.ttf', '.otf', '.woff', '.woff2'] };
+
+// The app's repository: the nearest folder holding .git, from the manual's folder up; the manual's folder without one.
+export function appRoot(dir) {
+  for (let at = resolve(dir); ; at = dirname(at)) {
+    if (existsSync(join(at, '.git'))) return at;
+    if (dirname(at) === at) return resolve(dir);
+  }
+}
+
+// A logo or font file: of its kind and inside the app's repository, because the PDF reads it and
+// the web edition publishes it. Returns the problem, or null.
+function brandFileProblem(key, value, dir, root) {
+  const at = resolve(dir, String(value));
+  const inside = relative(root, at);
+  if (!BRAND_TYPES[key].includes(extname(at).toLowerCase())) return `brand.${key}: ${value} must be one of ${BRAND_TYPES[key].join(', ')}`;
+  if (inside.startsWith('..') || isAbsolute(inside)) return `brand.${key}: ${value} is outside the app's repository (${root})`;
+  if (!existsSync(at) || !statSync(at).isFile()) return `brand.${key}: no file at ${value}`;
+  return null;
+}
 
 const isText = (v) => typeof v === 'string' && v.trim() !== '';
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -78,6 +100,10 @@ export function checkManual({ manual: m, dir, messages }) {
   const langs = Array.isArray(m.languages) ? m.languages : [];
   if (langs.length === 0) errors.push('languages must list at least one language');
   for (const lang of langs) {
+    if (typeof lang !== 'string' || !LANGUAGE_CODE.test(lang)) {
+      errors.push(`"${lang}" is not a language code like "fr" or "pt-BR"`);
+      continue;
+    }
     if (!isObject(m.messages) || !isText(m.messages[lang])) errors.push(`language "${lang}" has no message catalogue`);
     else if (!messages[lang]) errors.push(`language "${lang}": no message catalogue at ${m.messages[lang]}`);
     if (!LANGUAGES_WITH_RULES.includes(lang)) warnings.push(`language "${lang}" has no writing rules; its pages are not linted`);
@@ -94,9 +120,11 @@ export function checkManual({ manual: m, dir, messages }) {
   for (const key of ['accent', 'ink', 'paper']) {
     if (!COLOUR.test(brand[key] ?? '')) errors.push(`brand.${key} must be a colour like "#C2410C"`);
   }
-  if (brand.logo != null && !existsSync(resolve(dir, String(brand.logo)))) errors.push(`brand.logo: no file at ${brand.logo}`);
-  for (const font of Array.isArray(brand.fonts) ? brand.fonts : []) {
-    if (!existsSync(resolve(dir, String(font)))) errors.push(`brand.fonts: no file at ${font}`);
+  const root = appRoot(dir);
+  const named = [...(brand.logo != null ? [['logo', brand.logo]] : []), ...(Array.isArray(brand.fonts) ? brand.fonts : []).map((f) => ['fonts', f])];
+  for (const [key, value] of named) {
+    const problem = brandFileProblem(key, value, dir, root);
+    if (problem) errors.push(problem);
   }
 
   const web = isObject(m.web) ? m.web : { enabled: false };

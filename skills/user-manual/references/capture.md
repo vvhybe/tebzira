@@ -107,7 +107,7 @@ One file beside `manual.json`. A minimal one:
 node <skill>/scripts/capture.mjs docs/manual/manual.json [--lang fr] [--only split-1] [--out docs/manual/build]
 ```
 
-- It uses the app's own Playwright when the app has one (`playwright` or `@playwright/test`), otherwise the copy `setup.sh` installs in `~/.cache/user-manual/node`. `USER_MANUAL_PLAYWRIGHT` overrides both.
+- It uses the app's own Playwright when the app has one (`playwright` or `@playwright/test`) at 1.65 or later, otherwise the copy `setup.sh` installs in `~/.cache/user-manual/node`. `USER_MANUAL_PLAYWRIGHT` overrides both. An older copy is passed over, because clips need `page.screencast`; with no recent copy anywhere, capture names the versions it found and asks for `setup.sh`.
 - With `serve` set in manual.json, it serves that folder itself at `app_url`; otherwise the app must already answer at `app_url`.
 - Outputs: `build/shots/<lang>/<id>.png` and `.json` (size, scale, highlight and mask boxes); `build/clips/<lang>/<id>.webm`, its frames `<id>-<k>.png` and `.json`, and `<id>.json` (frames, duration).
 

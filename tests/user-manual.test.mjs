@@ -52,8 +52,9 @@ function baseShots() {
 const page = '# Add two numbers\n\nType the first number.\n\n1. Tap **1**.\n\n![The keypad](shot:first-sum-1)\n';
 
 // Writes a whole manual folder; `tweak` edits the objects before they are written.
-function makeManual(tweak = () => {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'um-'));
+function makeManual(tweak = () => {}, at = null) {
+  const dir = at ?? mkdtempSync(join(tmpdir(), 'um-'));
+  if (at) mkdirSync(at, { recursive: true });
   const m = baseManual();
   const s = baseShots();
   const pages = { en: { 'first-sum': page }, fr: { 'first-sum': page } };
@@ -172,6 +173,46 @@ test('a clip may set the scene before it records, without frame marks', () => {
   has(allErrors(({ s }) => { s.clips[0].before = four; }), 'clip reuse: before must be a list');
   has(allErrors(({ s }) => { s.clips[0].before = [{ jump: 1 }]; }), 'clip reuse: before 1 must be one of');
   has(allErrors(({ s }) => { s.clips[0].before = [{ ...four, frame: true }]; }), 'clip reuse: frame marks go in actions; before is not recorded');
+});
+
+test('a language must be a code like "fr" or "pt-BR"', () => {
+  const errors = allErrors(({ m }) => {
+    m.languages = ['en', '../../escaped'];
+    m.messages['../../escaped'] = 'messages/en.json';
+  });
+  has(errors, '"../../escaped" is not a language code');
+});
+
+// An app's repository with its manual in docs/manual, and a file outside it.
+function inApp(brand) {
+  const outer = mkdtempSync(join(tmpdir(), 'um-app-'));
+  const app = join(outer, 'app');
+  mkdirSync(join(app, '.git'), { recursive: true });
+  mkdirSync(join(app, 'public'));
+  writeFileSync(join(app, 'public', 'logo.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  writeFileSync(join(app, 'public', 'Brand-Bold.woff2'), 'font');
+  writeFileSync(join(app, '.env'), 'SECRET=1');
+  writeFileSync(join(outer, 'secret.png'), 'png');
+  const { file, shots } = makeManual(({ m }) => Object.assign(m.brand, brand), join(app, 'docs', 'manual'));
+  try {
+    const L = loadManual(file);
+    return [...checkManual(L).errors, ...checkShots(shots, L).errors].filter((e) => e.startsWith('brand'));
+  } finally {
+    rmSync(outer, { recursive: true, force: true });
+  }
+}
+
+test("brand files may come from anywhere in the app's repository", () => {
+  assert.deepEqual(inApp({ logo: '../../public/logo.svg', fonts: ['../../public/Brand-Bold.woff2'] }), []);
+});
+
+test("a brand file outside the app's repository is an error", () => {
+  has(inApp({ logo: '../../../secret.png' }), 'brand.logo: ../../../secret.png is outside the app');
+});
+
+test('brand files must be a picture and font files', () => {
+  has(inApp({ fonts: ['../../.env'] }), 'brand.fonts: ../../.env must be one of');
+  has(inApp({ logo: '../../.env' }), 'brand.logo: ../../.env must be one of');
 });
 
 test('a time zone must be a real one', () => {
@@ -365,11 +406,100 @@ test('a placeholder in the catalogue matches its filled form', () => {
   assert.deepEqual(found, [{ page: 'en/first-sum.md', label: 'calculations' }]);
 });
 
+test('a value that is only a placeholder does not let any label pass', () => {
+  const found = labelProblems(({ cats, pages }) => {
+    cats.en.greet = '{name}';
+    pages.en['first-sum'] = `${page}\nTap **Histroy**.\n`;
+  });
+  assert.deepEqual(found, [{ page: 'en/first-sum.md', label: 'Histroy' }]);
+});
+
+test('placeholders joined by a space or a sign do not let any label pass', () => {
+  const found = labelProblems(({ cats, pages }) => {
+    cats.en.amount = '{value} {currency}';
+    cats.en.ratio = '{a}/{b}';
+    pages.en['first-sum'] = `${page}\nRead **Totally wrong** and **this/that**.\n`;
+  });
+  assert.deepEqual(found.map((p) => p.label), ['Totally wrong', 'this/that']);
+});
+
 test('a no-break space matches a plain one', () => {
   assert.deepEqual(labelProblems(({ cats, pages }) => {
     cats.fr.history.total = 'Total :';
     pages.fr['first-sum'] = `${page}\nLisez **Total :**.\n`;
   }), []);
+});
+
+// ---- capture.mjs, without a browser ----
+const { capture, resolvePlaywright, CaptureError } = await import(join(skill, 'scripts', 'capture.mjs'));
+
+test('capture refuses a language that is not a code', async () => {
+  const { dir, file } = makeManual(({ m }) => { m.messages['../x'] = 'messages/en.json'; });
+  try {
+    await assert.rejects(capture(file, { lang: '../x' }), (e) => e instanceof CaptureError && /not a language code/.test(e.message));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// A folder whose node_modules holds a stand-in Playwright of the given version.
+function fakePlaywright(version) {
+  const dir = mkdtempSync(join(tmpdir(), 'um-pw-'));
+  const pkg = join(dir, 'node_modules', 'playwright');
+  mkdirSync(pkg, { recursive: true });
+  writeFileSync(join(dir, 'package.json'), '{ "private": true }');
+  writeFileSync(join(pkg, 'package.json'), JSON.stringify({ name: 'playwright', version, main: 'index.js' }));
+  writeFileSync(join(pkg, 'index.js'), `exports.chromium = { version: ${JSON.stringify(version)} };`);
+  return dir;
+}
+
+test("an app's Playwright older than 1.65 is passed over for the skill's own", async () => {
+  const app = fakePlaywright('1.40.0');
+  const cache = mkdtempSync(join(tmpdir(), 'um-cache-'));
+  const own = fakePlaywright('1.65.2');
+  const before = process.env.USER_MANUAL_CACHE;
+  try {
+    process.env.USER_MANUAL_CACHE = cache;
+    await assert.rejects(resolvePlaywright(app), (e) => e instanceof CaptureError && /1\.40\.0/.test(e.message) && /1\.65/.test(e.message));
+    rmSync(cache, { recursive: true, force: true });
+    process.env.USER_MANUAL_CACHE = own;
+    // the cache layout is <cache>/node/node_modules/playwright
+    mkdirSync(join(own, 'node'));
+    writeFileSync(join(own, 'node', 'package.json'), '{ "private": true }');
+    const { renameSync } = await import('node:fs');
+    renameSync(join(own, 'node_modules'), join(own, 'node', 'node_modules'));
+    assert.equal((await resolvePlaywright(app)).chromium.version, '1.65.2');
+  } finally {
+    if (before === undefined) delete process.env.USER_MANUAL_CACHE;
+    else process.env.USER_MANUAL_CACHE = before;
+    for (const d of [app, cache, own]) rmSync(d, { recursive: true, force: true });
+  }
+});
+
+// ---- assets/web.js: the web edition's one script ----
+const { runInNewContext } = await import('node:vm');
+
+// Runs web.js as a phone would after scanning the QR code for #reuse; returns whether the clip played.
+function openFromQr({ reducedMotion }) {
+  let played = false;
+  let ready = null;
+  const video = { play: () => { played = true; return Promise.resolve(); } };
+  runInNewContext(readFileSync(join(skill, 'assets', 'web.js'), 'utf8'), {
+    addEventListener: (name, fn) => { if (name === 'DOMContentLoaded') ready = fn; },
+    location: { hash: '#reuse' },
+    document: { getElementById: (id) => (id === 'reuse' ? { querySelector: () => video } : null) },
+    matchMedia: (query) => ({ matches: reducedMotion && query.includes('prefers-reduced-motion: reduce') }),
+  });
+  ready?.();
+  return played;
+}
+
+test('a clip opened from its QR code plays', () => {
+  assert.equal(openFromQr({ reducedMotion: false }), true);
+});
+
+test('a clip opened from its QR code waits for a tap when the phone asks for less motion', () => {
+  assert.equal(openFromQr({ reducedMotion: true }), false);
 });
 
 // ---- build.sh (Task 7) ----

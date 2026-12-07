@@ -31,8 +31,11 @@ function vocabulary(flat, terms) {
     const text = same(value);
     exact.add(text);
     if (PLACEHOLDER.test(text)) {
-      const parts = text.split(new RegExp(PLACEHOLDER, 'g')).map(escape);
-      patterns.push(new RegExp(`^${parts.join('.+')}$`, 'u'));
+      const parts = text.split(new RegExp(PLACEHOLDER, 'g'));
+      // "{name}" or "{value} {currency}" would match anything: a value earns a pattern
+      // only when its fixed text has words of its own.
+      if ((parts.join('').match(/\p{L}/gu) ?? []).length < 2) continue;
+      patterns.push(new RegExp(`^${parts.map(escape).join('.+')}$`, 'u'));
     }
   }
   return (label) => exact.has(same(label)) || patterns.some((re) => re.test(same(label)));
