@@ -88,6 +88,34 @@
         "reliability",
         "agent-skills"
       ]
+    },
+    {
+      "name": "apple-icon-composer",
+      "description": "Designs Apple Liquid Glass app icons (iOS and macOS 26 and 27) from any machine: flat layers in an Icon Composer .icon bundle checked against files Apple’s app saved, rendered in every appearance and both looks by Apple’s own ictool on a GitHub-hosted Mac, compiled by actool, and exported as a web app’s touch, manifest, maskable and favicon icons.",
+      "version": "1.0.0",
+      "source": "./",
+      "skills": [
+        "./skills/apple-icon-composer"
+      ],
+      "author": {
+        "name": "vvhybe",
+        "url": "https://github.com/vvhybe"
+      },
+      "homepage": "https://github.com/vvhybe/tebzira",
+      "repository": "https://github.com/vvhybe/tebzira",
+      "license": "MIT",
+      "category": "design",
+      "keywords": [
+        "app-icon",
+        "ios",
+        "liquid-glass",
+        "icon-composer",
+        "macos",
+        "pwa",
+        "favicon",
+        "github-actions",
+        "agent-skills"
+      ]
     }
   ]
 }

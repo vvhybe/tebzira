@@ -23,6 +23,8 @@ jobs:
         run: node scripts/validate.mjs
       - name: slop-scan regression tests
         run: node --test tests/slop-scan.test.mjs
+      - name: apple-icon-composer tests (checker, PNG, exports)
+        run: node --test tests/apple-icon-composer.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
