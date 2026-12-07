@@ -7,7 +7,7 @@
 //
 // Screenshot it full page and look at it before calling the icon done. If the browser tool refuses
 // file:// URLs, serve the folder (python3 -m http.server) and open it over http.
-import { writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, resolve, relative, dirname, basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -81,6 +81,7 @@ function main(argv) {
   }
   try {
     const html = sheetHtml({ renders: resolve(renders), out: resolve(out), web: opt('--web') && resolve(opt('--web')), before: opt('--before') && resolve(opt('--before')) });
+    mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, html);
     console.log(`wrote ${out}`);
     return 0;

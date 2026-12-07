@@ -6,8 +6,8 @@
 //   node preview.mjs <Name.icon> --out <preview.html>
 //
 // Then screenshot the page (for example: npx playwright screenshot --full-page file://<abs path> preview.png).
-import { writeFileSync, existsSync } from 'node:fs';
-import { resolve, basename } from 'node:path';
+import { writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { resolve, basename, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { flatSvg, groupSummary, TILE_RADIUS, CANVAS } from './flat.mjs';
 
@@ -76,6 +76,7 @@ function main(argv) {
     console.error(`${bundle}: no icon.json (run check-icon.mjs first)`);
     return 1;
   }
+  mkdirSync(dirname(resolve(out)), { recursive: true });
   writeFileSync(out, previewHtml(resolve(bundle)));
   console.log(`wrote ${out}`);
   return 0;
