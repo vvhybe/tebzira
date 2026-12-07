@@ -151,8 +151,14 @@ test('an action must be one of tap, type, wait or goto', () => {
   has(allErrors(({ s }) => { s.shots[0].actions.push({ swipe: 'left' }); }), 'shot first-sum-1: action 2 must be one of tap, type, wait, goto');
 });
 
-test('a clip needs two to four frames', () => {
-  has(allErrors(({ s }) => { s.clips[0].actions[1].frame = false; }), 'clip reuse: needs 2 to 4 frames, has 1');
+test('a clip marks two or three frames, and the result frame is added', () => {
+  has(allErrors(({ s }) => { s.clips[0].actions[1].frame = false; }), 'clip reuse: needs 2 or 3 frame marks (the result frame is added), has 1');
+  assert.deepEqual(allErrors(({ s }) => { s.clips[0].actions.push({ wait: 100, frame: true }); }), []);
+});
+
+test('a time zone must be a real one', () => {
+  has(allErrors(({ s }) => { s.timezone = 'Mars/Base'; }), 'timezone "Mars/Base" is not a time zone like "Europe/Paris"');
+  assert.deepEqual(allErrors(({ s }) => { s.timezone = 'Europe/Paris'; }), []);
 });
 
 test('a target needs role and name, role and text, or testId', () => {

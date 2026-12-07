@@ -149,6 +149,13 @@ export function checkShots(shots, { manual: m, messages }) {
   }
   if (d.scale !== undefined && !(typeof d.scale === 'number' && d.scale >= 1 && d.scale <= 4)) errors.push('device.scale must be between 1 and 4');
   if (shots.clock != null && Number.isNaN(Date.parse(shots.clock))) errors.push(`clock "${shots.clock}" is not a date`);
+  if (shots.timezone !== undefined) {
+    try {
+      new Intl.DateTimeFormat('en', { timeZone: shots.timezone });
+    } catch {
+      errors.push(`timezone "${shots.timezone}" is not a time zone like "Europe/Paris"`);
+    }
+  }
 
   const langs = (Array.isArray(m.languages) ? m.languages : []).filter((l) => messages[l]);
   const target = (where, t) => {
@@ -201,8 +208,10 @@ export function checkShots(shots, { manual: m, messages }) {
       }
 
       if (kind === 'clip') {
-        const frames = Array.isArray(actions) ? actions.filter((a) => isObject(a) && a.frame === true).length : 0;
-        if (frames < 2 || frames > 4) errors.push(`${where}: needs 2 to 4 frames, has ${frames}`);
+        // A frame is taken just before each marked action, then one more on the result:
+        // 2 or 3 marks make the 3 or 4 frames the printed strip shows.
+        const marks = Array.isArray(actions) ? actions.filter((a) => isObject(a) && a.frame === true).length : 0;
+        if (marks < 2 || marks > 3) errors.push(`${where}: needs 2 or 3 frame marks (the result frame is added), has ${marks}`);
         continue;
       }
       if (Array.isArray(actions) && actions.some((a) => isObject(a) && a.frame)) warnings.push(`${where}: frame marks only matter in clips`);

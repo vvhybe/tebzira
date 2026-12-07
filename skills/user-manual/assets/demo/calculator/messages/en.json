@@ -1,26 +1,89 @@
 {
-  "app": { "title": "Calculator" },
+  "app": {
+    "title": "Calculator",
+    "keypad": "Keypad"
+  },
   "key": {
-    "zero": { "label": "0", "name": "0" },
-    "one": { "label": "1", "name": "1" },
-    "two": { "label": "2", "name": "2" },
-    "three": { "label": "3", "name": "3" },
-    "four": { "label": "4", "name": "4" },
-    "five": { "label": "5", "name": "5" },
-    "six": { "label": "6", "name": "6" },
-    "seven": { "label": "7", "name": "7" },
-    "eight": { "label": "8", "name": "8" },
-    "nine": { "label": "9", "name": "9" },
-    "point": { "label": ".", "name": "Decimal point" },
-    "plus": { "label": "+", "name": "Plus" },
-    "minus": { "label": "−", "name": "Minus" },
-    "times": { "label": "×", "name": "Times" },
-    "divide": { "label": "÷", "name": "Divide" },
-    "percent": { "label": "%", "name": "Percent" },
-    "sign": { "label": "±", "name": "Change sign" },
-    "equals": { "label": "=", "name": "Equals" },
-    "clear": { "label": "AC", "name": "Clear" },
-    "delete": { "label": "⌫", "name": "Delete" }
+    "zero": {
+      "label": "0",
+      "name": "0"
+    },
+    "one": {
+      "label": "1",
+      "name": "1"
+    },
+    "two": {
+      "label": "2",
+      "name": "2"
+    },
+    "three": {
+      "label": "3",
+      "name": "3"
+    },
+    "four": {
+      "label": "4",
+      "name": "4"
+    },
+    "five": {
+      "label": "5",
+      "name": "5"
+    },
+    "six": {
+      "label": "6",
+      "name": "6"
+    },
+    "seven": {
+      "label": "7",
+      "name": "7"
+    },
+    "eight": {
+      "label": "8",
+      "name": "8"
+    },
+    "nine": {
+      "label": "9",
+      "name": "9"
+    },
+    "point": {
+      "label": ".",
+      "name": "Decimal point"
+    },
+    "plus": {
+      "label": "+",
+      "name": "Plus"
+    },
+    "minus": {
+      "label": "−",
+      "name": "Minus"
+    },
+    "times": {
+      "label": "×",
+      "name": "Times"
+    },
+    "divide": {
+      "label": "÷",
+      "name": "Divide"
+    },
+    "percent": {
+      "label": "%",
+      "name": "Percent"
+    },
+    "sign": {
+      "label": "±",
+      "name": "Change sign"
+    },
+    "equals": {
+      "label": "=",
+      "name": "Equals"
+    },
+    "clear": {
+      "label": "AC",
+      "name": "Clear"
+    },
+    "delete": {
+      "label": "⌫",
+      "name": "Delete"
+    }
   },
   "history": {
     "open": "History",
@@ -29,5 +92,7 @@
     "hint": "Tap a result to use it again",
     "close": "Close"
   },
-  "error": { "divideByZero": "Cannot divide by zero" }
+  "error": {
+    "divideByZero": "Cannot divide by zero"
+  }
 }
