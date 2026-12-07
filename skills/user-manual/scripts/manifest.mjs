@@ -1,0 +1,291 @@
+#!/usr/bin/env node
+// Reads and checks the two files a manual is built from:
+//   manual.json  what the manual says, in which languages, for whom
+//   shots.json   how each picture is taken from the running app
+// Usage: node manifest.mjs <manual.json>   (prints problems; exits 1 on any error)
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const LANGUAGES_WITH_RULES = ['en', 'fr'];
+const KINDS = ['job', 'trouble', 'glossary'];
+const ACTIONS = ['tap', 'type', 'wait', 'goto'];
+const PAGE_SIZES = ['A4', 'A5', 'letter'];
+const ID = /^[a-z0-9][a-z0-9-]*$/;
+const COLOUR = /^#[0-9a-f]{6}$/i;
+const REF = /!\[[^\]]*\]\((shot|clip):([^)\s]+)\)/g;
+
+const isText = (v) => typeof v === 'string' && v.trim() !== '';
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+function readJson(file) {
+  let text;
+  try {
+    text = readFileSync(file, 'utf8');
+  } catch (e) {
+    throw new Error(`${file}: cannot be read (${e.code ?? e.message})`);
+  }
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    throw new Error(`${file} is not valid JSON: ${e.message}`);
+  }
+}
+
+// { a: { b: 'x' } } -> { 'a.b': 'x' }: catalogue keys as the manifests name them.
+export function flatten(obj, prefix = '', out = {}) {
+  for (const [k, v] of Object.entries(obj)) {
+    const key = prefix ? `${prefix}.${k}` : k;
+    if (isObject(v)) flatten(v, key, out);
+    else out[key] = v;
+  }
+  return out;
+}
+
+export function loadManual(path) {
+  const file = resolve(path);
+  const dir = dirname(file);
+  const manual = readJson(file);
+  const messages = {};
+  for (const [lang, rel] of Object.entries(isObject(manual.messages) ? manual.messages : {})) {
+    const at = resolve(dir, String(rel));
+    if (existsSync(at)) messages[lang] = flatten(readJson(at));
+  }
+  return { manual, dir, messages };
+}
+
+export function loadShots(dir) {
+  return readJson(join(dir, 'shots.json'));
+}
+
+// Every page of the manual, in reading order.
+export function pageList(manual) {
+  const chapters = Array.isArray(manual.chapters) ? manual.chapters : [];
+  return chapters.flatMap((c) => (Array.isArray(c.pages) ? c.pages.map((id) => ({ chapter: c, id })) : []));
+}
+
+export function checkManual({ manual: m, dir, messages }) {
+  const errors = [];
+  const warnings = [];
+  for (const key of ['app', 'client', 'app_url']) if (!isText(m[key])) errors.push(`${key} is required`);
+  if (isText(m.app_url) && !/^https?:\/\//.test(m.app_url)) errors.push('app_url must start with http:// or https://');
+
+  const langs = Array.isArray(m.languages) ? m.languages : [];
+  if (langs.length === 0) errors.push('languages must list at least one language');
+  for (const lang of langs) {
+    if (!isObject(m.messages) || !isText(m.messages[lang])) errors.push(`language "${lang}" has no message catalogue`);
+    else if (!messages[lang]) errors.push(`language "${lang}": no message catalogue at ${m.messages[lang]}`);
+    if (!LANGUAGES_WITH_RULES.includes(lang)) warnings.push(`language "${lang}" has no writing rules; its pages are not linted`);
+  }
+
+  if (!['phone', 'desk'].includes(m.audience)) errors.push('audience must be "phone" or "desk"');
+  if (m.page != null && !PAGE_SIZES.includes(m.page)) errors.push('page must be null, "A4", "A5" or "letter"');
+  if (m.serve != null) {
+    const at = resolve(dir, String(m.serve));
+    if (!existsSync(at) || !statSync(at).isDirectory()) errors.push(`serve: no folder at ${m.serve}`);
+  }
+
+  const brand = isObject(m.brand) ? m.brand : {};
+  for (const key of ['accent', 'ink', 'paper']) {
+    if (!COLOUR.test(brand[key] ?? '')) errors.push(`brand.${key} must be a colour like "#C2410C"`);
+  }
+  if (brand.logo != null && !existsSync(resolve(dir, String(brand.logo)))) errors.push(`brand.logo: no file at ${brand.logo}`);
+  for (const font of Array.isArray(brand.fonts) ? brand.fonts : []) {
+    if (!existsSync(resolve(dir, String(font)))) errors.push(`brand.fonts: no file at ${font}`);
+  }
+
+  const web = isObject(m.web) ? m.web : { enabled: false };
+  if (web.enabled === true) {
+    if (!isText(web.base)) errors.push('web.enabled needs web.base');
+    else {
+      if (!/^https?:\/\//.test(web.base)) errors.push('web.base must start with http:// or https://');
+      if (!web.base.endsWith('/')) errors.push('web.base must end with "/"');
+    }
+  } else if (web.enabled !== false) errors.push('web.enabled must be true or false');
+
+  const chapters = Array.isArray(m.chapters) ? m.chapters : [];
+  if (chapters.length === 0) errors.push('chapters must list at least one chapter');
+  const chapterIds = new Set();
+  const pageIds = new Set();
+  for (const c of chapters) {
+    if (!isText(c.id) || !ID.test(c.id)) {
+      errors.push(`chapter id "${c.id}" must use a-z, 0-9 and -`);
+      continue;
+    }
+    if (chapterIds.has(c.id)) errors.push(`duplicate chapter id "${c.id}"`);
+    chapterIds.add(c.id);
+    if (c.kind !== undefined && !KINDS.includes(c.kind)) errors.push(`chapter ${c.id}: kind must be "job", "trouble" or "glossary"`);
+    for (const lang of langs) if (!isText(c.title?.[lang])) errors.push(`chapter ${c.id}: no title in "${lang}"`);
+    if (!Array.isArray(c.pages) || c.pages.length === 0) {
+      errors.push(`chapter ${c.id}: pages must list at least one page`);
+      continue;
+    }
+    for (const id of c.pages) {
+      if (!isText(id) || !ID.test(id)) {
+        errors.push(`chapter ${c.id}: page id "${id}" must use a-z, 0-9 and -`);
+        continue;
+      }
+      if (pageIds.has(id)) errors.push(`page "${id}" is listed twice`);
+      pageIds.add(id);
+      for (const lang of langs) {
+        if (!existsSync(join(dir, lang, `${id}.md`))) errors.push(`${lang}/${id}.md: page file is missing`);
+      }
+    }
+  }
+  if (chapters.length && !chapters.some((c) => c.kind === 'trouble')) {
+    warnings.push('no chapter has kind "trouble": staff who meet an error have nowhere to look it up');
+  }
+
+  if (m.terms !== undefined && !(Array.isArray(m.terms) && m.terms.every(isText))) errors.push('terms must be a list of strings');
+  return { errors, warnings };
+}
+
+export function checkShots(shots, { manual: m, messages }) {
+  const errors = [];
+  const warnings = [];
+  const d = isObject(shots.device) ? shots.device : {};
+  if (!(Number.isInteger(d.width) && d.width > 0 && Number.isInteger(d.height) && d.height > 0)) {
+    errors.push('device needs a whole-number width and height');
+  }
+  if (d.scale !== undefined && !(typeof d.scale === 'number' && d.scale >= 1 && d.scale <= 4)) errors.push('device.scale must be between 1 and 4');
+  if (shots.clock != null && Number.isNaN(Date.parse(shots.clock))) errors.push(`clock "${shots.clock}" is not a date`);
+
+  const langs = (Array.isArray(m.languages) ? m.languages : []).filter((l) => messages[l]);
+  const target = (where, t) => {
+    if (isObject(t) && 'testId' in t) {
+      if (!isText(t.testId)) errors.push(`${where}: testId must be text`);
+      return;
+    }
+    if (!isObject(t) || !isText(t.role) || !(isText(t.name) || isText(t.text))) {
+      errors.push(`${where}: a target needs {role, name}, {role, text} or {testId}`);
+      return;
+    }
+    if (!isText(t.name) || langs.length === 0) return;
+    const missing = langs.filter((l) => typeof messages[l][t.name] !== 'string');
+    if (missing.length === langs.length) errors.push(`${where}: unknown message key "${t.name}"`);
+    else if (missing.length) errors.push(`${where}: unknown message key "${t.name}" (${missing.join(', ')})`);
+  };
+
+  const seen = new Set();
+  for (const [kind, list] of [['shot', shots.shots], ['clip', shots.clips]]) {
+    if (list === undefined) continue;
+    if (!Array.isArray(list)) {
+      errors.push(`${kind}s must be a list`);
+      continue;
+    }
+    for (const s of list) {
+      if (!isText(s.id) || !ID.test(s.id)) {
+        errors.push(`${kind} id "${s.id}" must use a-z, 0-9 and -`);
+        continue;
+      }
+      const where = `${kind} ${s.id}`;
+      if (seen.has(s.id)) errors.push(`duplicate shot id "${s.id}"`);
+      seen.add(s.id);
+      if (typeof s.route !== 'string') errors.push(`${where}: route is required ("" for the start page)`);
+
+      const actions = s.actions ?? [];
+      if (!Array.isArray(actions)) errors.push(`${where}: actions must be a list`);
+      else {
+        actions.forEach((a, i) => {
+          const verbs = isObject(a) ? Object.keys(a).filter((k) => k !== 'frame') : [];
+          if (verbs.length !== 1 || !ACTIONS.includes(verbs[0])) {
+            errors.push(`${where}: action ${i + 1} must be one of ${ACTIONS.join(', ')}`);
+            return;
+          }
+          const [verb] = verbs;
+          if (verb === 'tap') target(where, a.tap);
+          if (verb === 'type' && typeof a.type !== 'string') errors.push(`${where}: action ${i + 1} types text, given as a string`);
+          if (verb === 'wait' && !(Number.isFinite(a.wait) && a.wait >= 0 && a.wait <= 10000)) errors.push(`${where}: action ${i + 1} waits 0 to 10000 ms`);
+          if (verb === 'goto' && typeof a.goto !== 'string') errors.push(`${where}: action ${i + 1} goes to a route, given as a string`);
+        });
+      }
+
+      if (kind === 'clip') {
+        const frames = Array.isArray(actions) ? actions.filter((a) => isObject(a) && a.frame === true).length : 0;
+        if (frames < 2 || frames > 4) errors.push(`${where}: needs 2 to 4 frames, has ${frames}`);
+        continue;
+      }
+      if (Array.isArray(actions) && actions.some((a) => isObject(a) && a.frame)) warnings.push(`${where}: frame marks only matter in clips`);
+      const marks = new Set();
+      for (const h of s.highlight ?? []) {
+        target(where, h?.target);
+        if (h?.n === undefined) continue;
+        if (!(Number.isInteger(h.n) && h.n > 0)) errors.push(`${where}: highlight number must be a whole number from 1`);
+        else if (marks.has(h.n)) errors.push(`${where}: highlight number ${h.n} is used twice`);
+        marks.add(h.n);
+      }
+      if (s.crop != null) {
+        target(where, s.crop.target);
+        if (s.crop.pad !== undefined && !(Number.isFinite(s.crop.pad) && s.crop.pad >= 0)) errors.push(`${where}: crop.pad must be 0 or more`);
+      }
+      for (const t of s.mask ?? []) target(where, t);
+    }
+  }
+  return { errors, warnings };
+}
+
+// The pictures a page cites: ![alt](shot:<id>) and ![alt](clip:<id>), in order.
+export function pageRefs(markdown) {
+  const refs = { shots: [], clips: [] };
+  for (const [, kind, id] of markdown.matchAll(REF)) refs[`${kind}s`].push(id);
+  return refs;
+}
+
+export function checkRefs({ manual: m, dir }, shots) {
+  const errors = [];
+  const ids = {
+    shot: new Set((shots.shots ?? []).map((s) => s.id)),
+    clip: new Set((shots.clips ?? []).map((c) => c.id)),
+  };
+  for (const lang of Array.isArray(m.languages) ? m.languages : []) {
+    for (const { id } of pageList(m)) {
+      const file = join(dir, lang, `${id}.md`);
+      if (!existsSync(file)) continue;
+      const refs = pageRefs(readFileSync(file, 'utf8'));
+      for (const kind of ['shot', 'clip']) {
+        for (const ref of refs[`${kind}s`]) {
+          if (!ids[kind].has(ref)) errors.push(`${lang}/${id}.md: unknown ${kind} "${ref}"`);
+        }
+      }
+    }
+  }
+  if (m.cover_shot != null && !ids.shot.has(m.cover_shot)) errors.push(`cover_shot: unknown shot "${m.cover_shot}"`);
+  return errors;
+}
+
+// A target as Playwright looks it up in one language: a catalogue key becomes that language's text.
+export function resolveTarget(t, flatMessages) {
+  if ('testId' in t) return { testId: t.testId };
+  if (isText(t.text)) return { role: t.role, name: t.text };
+  const name = flatMessages[t.name];
+  if (typeof name !== 'string') throw new Error(`unknown message key "${t.name}"`);
+  return { role: t.role, name };
+}
+
+// Every check, as the build runs them before taking a single picture.
+export function checkAll(path) {
+  const L = loadManual(path);
+  const shots = loadShots(L.dir);
+  const a = checkManual(L);
+  const b = checkShots(shots, L);
+  return { L, shots, errors: [...a.errors, ...b.errors, ...checkRefs(L, shots)], warnings: [...a.warnings, ...b.warnings] };
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const file = process.argv[2];
+  if (!file) {
+    console.error('usage: node manifest.mjs <manual.json>');
+    process.exit(2);
+  }
+  try {
+    const { L, shots, errors, warnings } = checkAll(file);
+    for (const w of warnings) console.warn(`warning: ${w}`);
+    for (const e of errors) console.error(`error: ${e}`);
+    if (errors.length) process.exit(1);
+    const pages = pageList(L.manual).length;
+    console.log(`ok: ${pages} pages in ${L.manual.languages.join(', ')}; ${(shots.shots ?? []).length} shots, ${(shots.clips ?? []).length} clips`);
+  } catch (e) {
+    console.error(`error: ${e.message}`);
+    process.exit(1);
+  }
+}

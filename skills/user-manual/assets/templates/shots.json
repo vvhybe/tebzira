@@ -1,0 +1,25 @@
+{
+  "device": { "width": 390, "height": 844, "scale": 3, "mobile": true },
+  "clock": "2026-01-15T09:30:00",
+  "shots": [
+    {
+      "id": "first-job-1",
+      "route": "?lang={lang}",
+      "actions": [{ "tap": { "role": "button", "name": "catalogue.key.of.the.button" } }],
+      "highlight": [{ "target": { "role": "button", "name": "catalogue.key.of.the.next.button" }, "n": 1 }],
+      "crop": null,
+      "mask": []
+    }
+  ],
+  "clips": [
+    {
+      "id": "first-job",
+      "route": "?lang={lang}",
+      "actions": [
+        { "tap": { "role": "button", "name": "catalogue.key.of.the.button" }, "frame": true },
+        { "tap": { "role": "button", "name": "catalogue.key.of.the.next.button" }, "frame": true },
+        { "wait": 300, "frame": true }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+// Tests for skills/user-manual/scripts (the Node half). Run: node --test tests/user-manual.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const skill = join(here, '..', 'skills', 'user-manual');
+const manifest = await import(join(skill, 'scripts', 'manifest.mjs'));
+const { loadManual, flatten, checkManual, checkShots, pageRefs, checkRefs, resolveTarget } = manifest;
+
+const catalogues = {
+  en: { app: { title: 'Calculator' }, key: { one: { label: '1', name: 'One' }, equals: { label: '=', name: 'Equals' } }, history: { open: 'History' } },
+  fr: { app: { title: 'Calculatrice' }, key: { one: { label: '1', name: 'Un' }, equals: { label: '=', name: 'Égal' } }, history: { open: 'Historique' } },
+};
+
+function baseManual() {
+  return {
+    app: 'Calculator', client: 'Demo', languages: ['en', 'fr'], audience: 'phone', page: null,
+    messages: { en: 'messages/en.json', fr: 'messages/fr.json' },
+    app_url: 'http://127.0.0.1:4173/', serve: null,
+    brand: { accent: '#C2410C', ink: '#1C1917', paper: '#FFFFFF', logo: null, fonts: [] },
+    web: { enabled: true, base: 'https://example.com/manual/' },
+    cover_shot: 'first-sum-1',
+    chapters: [{ id: 'start', title: { en: 'First steps', fr: 'Premiers pas' }, pages: ['first-sum'] }],
+    terms: ['+', '='],
+  };
+}
+
+function baseShots() {
+  return {
+    device: { width: 390, height: 844, scale: 3, mobile: true },
+    clock: '2026-01-15T09:30:00',
+    shots: [{
+      id: 'first-sum-1', route: '?lang={lang}',
+      actions: [{ tap: { role: 'button', name: 'key.one.name' } }],
+      highlight: [{ target: { role: 'button', name: 'key.equals.name' }, n: 1 }],
+      crop: null,
+    }],
+    clips: [{
+      id: 'reuse', route: '?lang={lang}',
+      actions: [
+        { tap: { role: 'button', name: 'key.one.name' }, frame: true },
+        { tap: { role: 'button', name: 'history.open' }, frame: true },
+      ],
+    }],
+  };
+}
+
+const page = '# Add two numbers\n\nType the first number.\n\n1. Tap **1**.\n\n![The keypad](shot:first-sum-1)\n';
+
+// Writes a whole manual folder; `tweak` edits the objects before they are written.
+function makeManual(tweak = () => {}) {
+  const dir = mkdtempSync(join(tmpdir(), 'um-'));
+  const m = baseManual();
+  const s = baseShots();
+  const pages = { en: { 'first-sum': page }, fr: { 'first-sum': page } };
+  const cats = structuredClone(catalogues);
+  tweak({ m, s, pages, cats });
+  mkdirSync(join(dir, 'messages'));
+  for (const [lang, cat] of Object.entries(cats)) writeFileSync(join(dir, 'messages', `${lang}.json`), JSON.stringify(cat));
+  for (const [lang, files] of Object.entries(pages)) {
+    mkdirSync(join(dir, lang));
+    for (const [id, md] of Object.entries(files)) writeFileSync(join(dir, lang, `${id}.md`), md);
+  }
+  writeFileSync(join(dir, 'manual.json'), JSON.stringify(m));
+  writeFileSync(join(dir, 'shots.json'), JSON.stringify(s));
+  return { dir, file: join(dir, 'manual.json'), shots: s };
+}
+
+// Every check over one manual folder, as the CLI runs them.
+function allErrors(tweak) {
+  const { dir, file, shots } = makeManual(tweak);
+  try {
+    const L = loadManual(file);
+    return [...checkManual(L).errors, ...checkShots(shots, L).errors, ...checkRefs(L, shots)];
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+const has = (errors, text) => assert.ok(errors.some((e) => e.includes(text)), `expected "${text}" in:\n  ${errors.join('\n  ')}`);
+
+test('the base fixture is valid', () => {
+  assert.deepEqual(allErrors(), []);
+});
+
+test('flatten turns nested keys into dotted ones', () => {
+  assert.deepEqual(flatten({ a: { b: 'x', c: { d: 'y' } }, e: 'z' }), { 'a.b': 'x', 'a.c.d': 'y', e: 'z' });
+});
+
+test('a language without a catalogue is an error', () => {
+  has(allErrors(({ m }) => { m.languages.push('de'); }), 'language "de" has no message catalogue');
+});
+
+test('a page citing an unknown shot is an error', () => {
+  has(allErrors(({ pages }) => { pages.en['first-sum'] = page.replace('shot:first-sum-1', 'shot:nope'); }), 'en/first-sum.md: unknown shot "nope"');
+});
+
+test('a page citing an unknown clip is an error', () => {
+  has(allErrors(({ pages }) => { pages.fr['first-sum'] = `${page}\n![Reuse](clip:nada)\n`; }), 'fr/first-sum.md: unknown clip "nada"');
+});
+
+test('a target naming an unknown catalogue key is an error', () => {
+  has(allErrors(({ s }) => { s.shots[0].actions[0].tap.name = 'key.nine.nam'; }), 'shot first-sum-1: unknown message key "key.nine.nam"');
+});
+
+test('a key missing from one language only is an error naming that language', () => {
+  has(allErrors(({ cats }) => { delete cats.fr.history.open; }), 'clip reuse: unknown message key "history.open" (fr)');
+});
+
+test('duplicate shot ids are an error', () => {
+  has(allErrors(({ s }) => { s.shots.push(structuredClone(s.shots[0])); }), 'duplicate shot id "first-sum-1"');
+});
+
+test('a clip and a shot may not share an id', () => {
+  has(allErrors(({ s }) => { s.clips[0].id = 'first-sum-1'; }), 'duplicate shot id "first-sum-1"');
+});
+
+test('a missing page file is an error', () => {
+  has(allErrors(({ pages }) => { delete pages.fr['first-sum']; }), 'fr/first-sum.md: page file is missing');
+});
+
+test('web.enabled without web.base is an error', () => {
+  has(allErrors(({ m }) => { m.web = { enabled: true }; }), 'web.enabled needs web.base');
+});
+
+test('web.base must end with a slash', () => {
+  has(allErrors(({ m }) => { m.web.base = 'https://example.com/manual'; }), 'web.base must end with "/"');
+});
+
+test('audience must be phone or desk', () => {
+  has(allErrors(({ m }) => { m.audience = 'tablet'; }), 'audience must be "phone" or "desk"');
+});
+
+test('a chapter kind must be job, trouble or glossary', () => {
+  has(allErrors(({ m }) => { m.chapters[0].kind = 'faq'; }), 'chapter start: kind must be "job", "trouble" or "glossary"');
+});
+
+test('a chapter title is needed in every language', () => {
+  has(allErrors(({ m }) => { delete m.chapters[0].title.fr; }), 'chapter start: no title in "fr"');
+});
+
+test('an unknown cover shot is an error', () => {
+  has(allErrors(({ m }) => { m.cover_shot = 'cover'; }), 'cover_shot: unknown shot "cover"');
+});
+
+test('an action must be one of tap, type, wait or goto', () => {
+  has(allErrors(({ s }) => { s.shots[0].actions.push({ swipe: 'left' }); }), 'shot first-sum-1: action 2 must be one of tap, type, wait, goto');
+});
+
+test('a clip needs two to four frames', () => {
+  has(allErrors(({ s }) => { s.clips[0].actions[1].frame = false; }), 'clip reuse: needs 2 to 4 frames, has 1');
+});
+
+test('a target needs role and name, role and text, or testId', () => {
+  has(allErrors(({ s }) => { s.shots[0].highlight[0].target = { name: 'key.equals.name' }; }), 'shot first-sum-1: a target needs {role, name}, {role, text} or {testId}');
+});
+
+test('pageRefs finds shots and clips in order', () => {
+  const md = '![a](shot:one)\ntext ![b](clip:two) and ![c](shot:three)\n![d](picture.png)';
+  assert.deepEqual(pageRefs(md), { shots: ['one', 'three'], clips: ['two'] });
+});
+
+test('resolveTarget maps key names per language', () => {
+  const { dir, file } = makeManual();
+  try {
+    const L = loadManual(file);
+    const target = { role: 'button', name: 'key.equals.name' };
+    assert.deepEqual(resolveTarget(target, L.messages.en), { role: 'button', name: 'Equals' });
+    assert.deepEqual(resolveTarget(target, L.messages.fr), { role: 'button', name: 'Égal' });
+    assert.deepEqual(resolveTarget({ role: 'link', text: 'Help' }, L.messages.fr), { role: 'link', name: 'Help' });
+    assert.deepEqual(resolveTarget({ testId: 'display' }, L.messages.fr), { testId: 'display' });
+    assert.throws(() => resolveTarget({ role: 'button', name: 'key.nope' }, L.messages.fr), /unknown message key "key.nope"/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a manual.json that is not JSON names the file', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'um-'));
+  writeFileSync(join(dir, 'manual.json'), '{ "app": ');
+  assert.throws(() => loadManual(join(dir, 'manual.json')), /manual\.json is not valid JSON/);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('the shot template passes the shape checks', () => {
+  const read = (f) => JSON.parse(readFileSync(join(skill, 'assets', 'templates', f), 'utf8'));
+  const m = read('manual.json');
+  assert.deepEqual(checkShots(read('shots.json'), { manual: m, messages: {} }).errors, []);
+  assert.deepEqual(m.chapters.map((c) => c.kind ?? 'job'), ['job', 'trouble', 'glossary']);
+});

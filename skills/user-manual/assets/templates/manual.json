@@ -1,0 +1,19 @@
+{
+  "app": "App name, as staff say it",
+  "client": "Client name",
+  "languages": ["en", "fr"],
+  "audience": "phone",
+  "page": null,
+  "messages": { "en": "path/to/messages/en.json", "fr": "path/to/messages/fr.json" },
+  "app_url": "http://127.0.0.1:4173/",
+  "serve": null,
+  "brand": { "accent": "#C2410C", "ink": "#1C1917", "paper": "#FFFFFF", "logo": null, "fonts": [] },
+  "web": { "enabled": true, "base": "https://app.example.com/manual/" },
+  "cover_shot": "first-job-1",
+  "chapters": [
+    { "id": "start", "title": { "en": "First steps", "fr": "Premiers pas" }, "pages": ["first-job"] },
+    { "id": "trouble", "kind": "trouble", "title": { "en": "When something goes wrong", "fr": "En cas de problème" }, "pages": ["trouble"] },
+    { "id": "words", "kind": "glossary", "title": { "en": "Words used in the app", "fr": "Les mots de l’application" }, "pages": ["glossary"] }
+  ],
+  "terms": []
+}
