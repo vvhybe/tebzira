@@ -192,3 +192,101 @@ test('the shot template passes the shape checks', () => {
   assert.deepEqual(checkShots(read('shots.json'), { manual: m, messages: {} }).errors, []);
   assert.deepEqual(m.chapters.map((c) => c.kind ?? 'job'), ['job', 'trouble', 'glossary']);
 });
+
+// ---- lint.mjs (Task 3) ----
+const { lintPage, fixTypography } = await import(join(skill, 'scripts', 'lint.mjs'));
+const rules = (md, lang = 'en', kind = 'job') => lintPage(md, { lang, kind });
+const ruleIds = (md, lang, kind) => rules(md, lang, kind).map((p) => p.rule);
+const jobEn = (title, body = 'Use this when a sale has more than one item.') => `# ${title}\n\n${body}\n\n1. Tap **1**.\n2. Tap **Equals**.\n   → The total shows.\n`;
+const jobFr = (title, body = 'Faites-le quand une vente a plusieurs articles.') => `# ${title}\n\n${body}\n\n1. Touchez **1**.\n2. Touchez **Égal**.\n   → Le total s’affiche.\n`;
+const words = (n) => Array.from({ length: n }, (_, i) => `word${i}`).join(' ');
+
+test('a clean english job page has no problems', () => {
+  assert.deepEqual(rules(jobEn('Add two numbers')), []);
+});
+
+test('a clean french job page has no problems', () => {
+  assert.deepEqual(rules(jobFr('Additionner deux nombres'), 'fr'), []);
+});
+
+test('en noun title is flagged', () => {
+  assert.ok(ruleIds(jobEn('The history screen')).includes('title-noun'));
+  assert.ok(ruleIds(jobEn('History')).includes('title-noun'));
+});
+
+test('fr infinitive title passes', () => {
+  assert.ok(!ruleIds(jobFr('Réutiliser un résultat'), 'fr').includes('title-noun'));
+  assert.ok(!ruleIds(jobFr('Se connecter'), 'fr').includes('title-noun'));
+  assert.ok(!ruleIds(jobFr('S’inscrire'), 'fr').includes('title-noun'));
+  assert.ok(ruleIds(jobFr('L’historique'), 'fr').includes('title-noun'));
+});
+
+test('title rules apply to jobs only', () => {
+  assert.ok(!ruleIds('# When something goes wrong\n\n## Cannot divide by zero\n\nTap **AC**.\n', 'en', 'trouble').includes('title-noun'));
+});
+
+test('fr cliquez is banned', () => {
+  assert.ok(ruleIds(jobFr('Effacer un calcul', 'Cliquez ensuite sur la touche.'), 'fr').includes('banned-word'));
+});
+
+test('fr "on" is banned but "bonjour" is not', () => {
+  assert.ok(ruleIds(jobFr('Effacer un calcul', 'On efface tout le calcul.'), 'fr').includes('banned-word'));
+  assert.ok(ruleIds(jobFr('Effacer un calcul', 'Si l’on se trompe, recommencez.'), 'fr').includes('banned-word'));
+  assert.ok(!ruleIds(jobFr('Effacer un calcul', 'Bonjour, voici la touche.'), 'fr').includes('banned-word'));
+});
+
+test('en "simply" is banned', () => {
+  assert.ok(ruleIds(jobEn('Clear a sum', 'Simply start again.')).includes('banned-word'));
+});
+
+test('a label in bold is never a banned word', () => {
+  assert.ok(!ruleIds(jobFr('Effacer un calcul', 'Touchez **On** pour allumer.'), 'fr').includes('banned-word'));
+});
+
+test('a 21-word sentence is an error, a 16-word step is a warning', () => {
+  const long = rules(jobEn('Add two numbers', `${words(20)} end.`));
+  assert.ok(long.some((p) => p.rule === 'sentence-length' && p.level === 'error' && p.line === 3));
+  const step = rules(`# Add two numbers\n\nFor a sale.\n\n1. ${words(15)} end.\n`);
+  assert.ok(step.some((p) => p.rule === 'step-length' && p.level === 'warning' && p.line === 5));
+  assert.ok(!step.some((p) => p.rule === 'sentence-length'));
+});
+
+test('lengths ignore bold labels and result lines', () => {
+  const md = `# Add two numbers\n\nFor a sale.\n\n1. Tap **${words(30)}** now.\n   → ${words(30)}.\n`;
+  assert.deepEqual(rules(md).filter((p) => p.rule.endsWith('-length')), []);
+});
+
+test('fixTypography adds the narrow no-break space', () => {
+  assert.equal(fixTypography('Résultat : 4 !', 'fr'), 'Résultat : 4 !');
+  assert.equal(fixTypography('Le bouton « Effacer » ; ensuite ?', 'fr'), 'Le bouton « Effacer » ; ensuite ?');
+  assert.equal(fixTypography('Résultat : 4 !', 'en'), 'Résultat : 4 !');
+});
+
+test('fixTypography leaves labels, pictures, links and times alone', () => {
+  const md = 'Touchez **Total:** à 12:53 ![Le clavier](shot:first-sum-1) [aide](https://example.com/?a=1).';
+  assert.equal(fixTypography(md, 'fr'), md);
+  assert.equal(fixTypography('C\'est l\'heure.', 'fr'), 'C’est l’heure.');
+});
+
+test('fr-typography flags a plain space before a colon', () => {
+  assert.ok(ruleIds(jobFr('Effacer un calcul', 'Le total : 42.'), 'fr').includes('fr-typography'));
+  assert.ok(!ruleIds(jobFr('Effacer un calcul', 'Le total : 42.'), 'fr').includes('fr-typography'));
+});
+
+test('alt-missing on ![](shot:x)', () => {
+  assert.ok(ruleIds(`${jobEn('Add two numbers')}\n![](shot:x)\n`).includes('alt-missing'));
+});
+
+test('job without numbered steps fails no-steps', () => {
+  assert.ok(ruleIds('# Add two numbers\n\nType both numbers and the total shows.\n').includes('no-steps'));
+});
+
+test('a job needs a line before its first step', () => {
+  assert.ok(ruleIds('# Add two numbers\n\n1. Tap **1**.\n').includes('no-intro'));
+});
+
+test('more than nine steps is a warning', () => {
+  const steps = Array.from({ length: 10 }, (_, i) => `${i + 1}. Tap **${i}**.`).join('\n');
+  const found = rules(`# Add many numbers\n\nFor a long sale.\n\n${steps}\n`).find((p) => p.rule === 'too-many-steps');
+  assert.equal(found?.level, 'warning');
+});
