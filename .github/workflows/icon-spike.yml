@@ -12,12 +12,16 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash --noprofile --norc {0}
+
 jobs:
   spike:
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-26, xcode-27]
+        runner: [macos-26]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 25
     steps:
