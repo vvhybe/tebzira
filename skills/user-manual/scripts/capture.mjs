@@ -237,6 +237,9 @@ class Session {
     try {
       await page.goto(this.url(clip.route), { waitUntil: 'load' });
       await this.settle(page);
+      // The scene is set off camera: the recording starts where the job starts.
+      for (const a of clip.before ?? []) await this.act(page, a, where);
+      await this.settle(page);
       await page.screencast.start({ path: join(dir, `${clip.id}.webm`), size: { width: this.device.width, height: this.device.height } });
       await page.screencast.showActions({
         cursor: this.device.mobile ? 'none' : 'pointer',

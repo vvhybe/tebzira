@@ -172,6 +172,25 @@ test('a crop keeps its highlight inside, and a mask is a solid paper fill', brow
   }
 });
 
+test('a clip sets its scene off camera, then records only the job', browser, async () => {
+  const clip = {
+    id: 'reuse',
+    route: '?lang={lang}',
+    before: [tap('four'), tap('plus'), tap('four'), tap('equals'), tap('clear')],
+    actions: [{ tap: { role: 'button', name: 'history.open' }, frame: true }, { tap: { role: 'button', text: '4 + 4 = 8' }, frame: true }],
+  };
+  const dir = await demoManual({ shots: [], clips: [clip] });
+  try {
+    const r = run(dir, '--lang', 'en');
+    assert.equal(r.status, 0, r.stderr);
+    const meta = JSON.parse(readFileSync(join(dir, 'build', 'clips', 'en', 'reuse.json'), 'utf8'));
+    assert.equal(meta.frames, 3);
+    assert.ok(meta.duration_ms < 7000, `two taps and the result, got ${meta.duration_ms} ms`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('captures a clip: a video and its frames, the last one on the result', browser, async () => {
   const clip = {
     id: 'reuse',

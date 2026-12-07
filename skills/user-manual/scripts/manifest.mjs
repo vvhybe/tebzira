@@ -68,6 +68,7 @@ export function checkManual({ manual: m, dir, messages }) {
   const errors = [];
   const warnings = [];
   for (const key of ['client', 'app_url']) if (!isText(m[key])) errors.push(`${key} is required`);
+  if (m.version != null && !isText(m.version)) errors.push('version must be text, like "1.4"');
   // The app's name as staff see it: one string, or one per language when the app translates it.
   if (isObject(m.app)) {
     for (const lang of Array.isArray(m.languages) ? m.languages : []) if (!isText(m.app[lang])) errors.push(`app: no name in "${lang}"`);
@@ -194,24 +195,33 @@ export function checkShots(shots, { manual: m, messages }) {
       seen.add(s.id);
       if (typeof s.route !== 'string') errors.push(`${where}: route is required ("" for the start page)`);
 
-      const actions = s.actions ?? [];
-      if (!Array.isArray(actions)) errors.push(`${where}: actions must be a list`);
-      else {
-        actions.forEach((a, i) => {
+      const steps = (list, name, label) => {
+        list.forEach((a, i) => {
           const verbs = isObject(a) ? Object.keys(a).filter((k) => k !== 'frame') : [];
           if (verbs.length !== 1 || !ACTIONS.includes(verbs[0])) {
-            errors.push(`${where}: action ${i + 1} must be one of ${ACTIONS.join(', ')}`);
+            errors.push(`${where}: ${label} ${i + 1} must be one of ${ACTIONS.join(', ')}`);
             return;
           }
           const [verb] = verbs;
           if (verb === 'tap') target(where, a.tap);
-          if (verb === 'type' && typeof a.type !== 'string') errors.push(`${where}: action ${i + 1} types text, given as a string`);
-          if (verb === 'wait' && !(Number.isFinite(a.wait) && a.wait >= 0 && a.wait <= 10000)) errors.push(`${where}: action ${i + 1} waits 0 to 10000 ms`);
-          if (verb === 'goto' && typeof a.goto !== 'string') errors.push(`${where}: action ${i + 1} goes to a route, given as a string`);
+          if (verb === 'type' && typeof a.type !== 'string') errors.push(`${where}: ${label} ${i + 1} types text, given as a string`);
+          if (verb === 'wait' && !(Number.isFinite(a.wait) && a.wait >= 0 && a.wait <= 10000)) errors.push(`${where}: ${label} ${i + 1} waits 0 to 10000 ms`);
+          if (verb === 'goto' && typeof a.goto !== 'string') errors.push(`${where}: ${label} ${i + 1} goes to a route, given as a string`);
         });
-      }
+      };
+      const actions = s.actions ?? [];
+      if (!Array.isArray(actions)) errors.push(`${where}: actions must be a list`);
+      else steps(actions, 'actions', 'action');
 
       if (kind === 'clip') {
+        // "before" sets the scene off camera, so the clip shows only the job (2 to 4 actions).
+        if (s.before !== undefined) {
+          if (!Array.isArray(s.before)) errors.push(`${where}: before must be a list`);
+          else {
+            steps(s.before, 'before', 'before');
+            if (s.before.some((a) => isObject(a) && a.frame)) errors.push(`${where}: frame marks go in actions; before is not recorded`);
+          }
+        }
         // A frame is taken just before each marked action, then one more on the result:
         // 2 or 3 marks make the 3 or 4 frames the printed strip shows.
         const marks = Array.isArray(actions) ? actions.filter((a) => isObject(a) && a.frame === true).length : 0;

@@ -75,7 +75,7 @@ PAGES = {
     "A4": ((210, 297), (22, 24, 22, 20)),
     "letter": ((215.9, 279.4), (22, 24, 22, 20)),
 }
-TALL_SHARE = 0.69  # a full phone screen takes this share of the text block's height (120 mm on A5)
+TALL_SHARE = 0.575  # a full phone screen takes this share of the text block's height (100 mm on A5), beside the steps
 WEB_PX_PER_CSS = 0.62  # a phone screenshot is shown at 62% of its real size in the web edition
 
 
@@ -220,6 +220,12 @@ def _width(ctx: Ctx, css_px: float) -> str:
     return f"width: {min(css_px * ctx.mm_per_px, ctx.geometry['text_width']):.1f}mm"
 
 
+def _tall(shot_id: str, ctx: Ctx) -> bool:
+    """A full phone screen, rather than a crop or a desk screen."""
+    meta = _capture(ctx, "shots", shot_id, f'shot "{shot_id}"')[1]
+    return meta["height"] / meta["width"] > 1.6
+
+
 def shot_figure(shot_id: str, ctx: Ctx, alt: str = "") -> str:
     png, meta = _capture(ctx, "shots", shot_id, f'shot "{shot_id}"')
     w, h = meta["width"], meta["height"]
@@ -239,7 +245,7 @@ def shot_figure(shot_id: str, ctx: Ctx, alt: str = "") -> str:
                          f'stroke="{c["paper"]}" stroke-width="2.5"/>'
                          f'<text x="{_n(cx)}" y="{_n(cy + 5)}" fill="{c["on-accent"]}" font-family="Inter" '
                          f'font-weight="600" font-size="14.5" text-anchor="middle">{mark["n"]}</text>')
-    tall = " tall" if h / w > 1.6 else ""
+    tall = " tall" if _tall(shot_id, ctx) else ""
     return (f'<figure class="shot{tall}"><span class="frame" style="{_width(ctx, w)}">'
             f'<img src="{html.escape(ctx.src(png))}" alt="{html.escape(alt)}"/>'
             f'<svg class="marks" viewBox="0 0 {_n(w)} {_n(h)}" preserveAspectRatio="none" aria-hidden="true">'
@@ -288,22 +294,36 @@ def clip_block(clip_id: str, ctx: Ctx, edition: str, alt: str = "") -> str:
         if meta.get("tap"):
             t = meta["tap"]
             c = ctx.colours
-            dot = f'cx="{_n(t["x"] + t["w"] / 2)}" cy="{_n(t["y"] + t["h"] / 2)}" r="{_n(max(min(t["w"], t["h"]) / 2, 18) + 2)}"'
-            ring = (f'<circle {dot} fill="{c["accent"]}" fill-opacity="0.16" stroke="{c["paper"]}" stroke-width="10"/>'
-                    f'<circle class="tap" {dot} fill="none" stroke="{c["accent"]}" stroke-width="5"/>')
+            if t["w"] / t["h"] > 1.6:
+                # A button wider than tall, like a labelled button or a list row: a pill around it, so the mark
+                # never runs through its label.
+                pad = 4
+                shape, mark = "rect", (f'x="{_n(t["x"] - pad)}" y="{_n(t["y"] - pad)}" width="{_n(t["w"] + 2 * pad)}" '
+                                       f'height="{_n(t["h"] + 2 * pad)}" rx="{_n(t["h"] / 2 + pad)}"')
+            else:
+                shape, mark = "circle", (f'cx="{_n(t["x"] + t["w"] / 2)}" cy="{_n(t["y"] + t["h"] / 2)}" '
+                                         f'r="{_n(max(min(t["w"], t["h"]) / 2, 18) + 2)}"')
+            ring = (f'<{shape} {mark} fill="{c["accent"]}" fill-opacity="0.16" stroke="{c["paper"]}" stroke-width="10"/>'
+                    f'<{shape} class="tap" {mark} fill="none" stroke="{c["accent"]}" stroke-width="5"/>')
         label = ctx.strings["frame_alt"].format(alt=alt, k=k, n=count) if alt else ""
         frames.append(f'<li><span class="frame"><img src="{html.escape(ctx.src(png))}" alt="{html.escape(label)}"/>'
                       f'<svg class="marks" viewBox="0 0 {_n(w)} {_n(h)}" preserveAspectRatio="none" aria-hidden="true">'
                       f'{ring}</svg></span></li>')
-    width_mm = (ctx.geometry["text_width"] - gap_mm * (count - 1)) / count
+    # With a web edition, the QR code takes the last cell of the row, so the strip stays one short band.
+    qr_mm = 20 if ctx.web_on else 0
+    width_mm = (ctx.geometry["text_width"] - gap_mm * (count - 1) - (qr_mm + gap_mm if qr_mm else 0)) / count
     style = f"width: {min(width_mm, 46):.1f}mm"
     frames = [f.replace("<li>", f'<li style="{style}">', 1) for f in frames]
-    qr = ""
+    # The row's width is set, not measured: WeasyPrint leaves the gaps out when it sizes a flex row in a flex row.
+    row_mm = min(width_mm, 46) * count + gap_mm * (count - 1)
+    row, link = f'<ol class="frames" style="width: {row_mm:.1f}mm">{"".join(frames)}</ol>', ""
     if ctx.web_on:
         url = f'{ctx.manual["web"]["base"]}{ctx.lang}/#{clip_id}'
-        qr = (f'<div class="qr-row">{_qr(url, ctx.colours["ink"], ctx.strings["scan"])}'
-              f'<p>{ctx.strings["scan"]}<br/><span class="link">{html.escape(_short(url))}</span></p></div>')
-    return f'<figure class="strip" id="clip-{html.escape(clip_id)}"><ol class="frames">{"".join(frames)}</ol>{qr}</figure>'
+        row += (f'<div class="qr-cell" style="width: {qr_mm}mm">{_qr(url, ctx.colours["ink"], ctx.strings["scan"])}'
+                f'<p>{ctx.strings["scan"]}</p></div>')
+        link = f'<p class="strip-link">{html.escape(_short(url))}</p>'
+    return (f'<figure class="strip" id="clip-{html.escape(clip_id)}"><div class="strip-row">{row}</div>'
+            f'{link}</figure>')
 
 
 # ---- pages ----------------------------------------------------------------------------------------
@@ -411,6 +431,36 @@ def _md():
 
     md.core.ruler.push("manual", manual_rule)
 
+    def beside_rule(state):
+        """On paper, a full phone screen stands beside its steps from the first one: its numbered badge says
+        which step it shows, and the job keeps to one page. The web edition keeps the author's order."""
+        ctx = state.env["ctx"]
+        if ctx.edition != "pdf":
+            return
+        toks = state.tokens
+
+        def tall_picture(k):
+            if not (k + 2 < len(toks) and toks[k].type == "paragraph_open" and toks[k].hidden):
+                return False
+            images = [c for c in toks[k + 1].children or [] if c.type == "image"]
+            kind, _, ref = (images[0].attrGet("src") or "").partition(":") if len(images) == 1 else ("", "", "")
+            return kind == "shot" and bool(ref) and _tall(ref, ctx)
+
+        i = 0
+        while i < len(toks):
+            if toks[i].type == "ordered_list_open" and toks[i].level == 0:
+                close = next(j for j in range(i + 1, len(toks))
+                             if toks[j].type == "ordered_list_close" and toks[j].level == 0)
+                k = next((j for j in [*range(i + 1, close), close + 1] if tall_picture(j)), None)
+                if k is not None:
+                    picture = toks[k:k + 3]
+                    del toks[k:k + 3]
+                    toks[i:i] = picture
+                    i += 3
+            i += 1
+
+    md.core.ruler.push("beside", beside_rule)
+
     def image(self, tokens, idx, options, env):
         tok = tokens[idx]
         src = unquote(tok.attrGet("src") or "")
@@ -461,6 +511,15 @@ def _md():
                     f'<strong>{md.renderInline(message, env)}</strong></p>\n')
         return f'<aside class="note note-{kind.lower()}"><p class="note-label">{words["alerts"][kind]}</p>\n'
 
+    def strong_open(self, tokens, idx, options, env):
+        # A label of one or two signs (+, =, ⌫, AC) is a key: drawn as a key cap, it never reads as punctuation.
+        inner = tokens[idx + 1] if idx + 2 < len(tokens) else None
+        if (inner is not None and inner.type == "text" and tokens[idx + 2].type == "strong_close"
+                and 0 < len(inner.content.strip()) <= 2):
+            return '<strong class="key">'
+        return "<strong>"
+
+    md.add_render_rule("strong_open", strong_open)
     md.add_render_rule("image", image)
     md.add_render_rule("ordered_list_open", ordered_list_open)
     md.add_render_rule("bullet_list_open", bullet_list_open)
@@ -606,10 +665,11 @@ def _back(ctx: Ctx) -> str:
         url = f'{ctx.manual["web"]["base"]}{ctx.lang}/'
         qr = (f'<div class="qr-row">{_qr(url, ctx.colours["ink"], s["on_your_phone"])}'
               f'<p>{s["on_your_phone"]}<br/><span class="link">{html.escape(_short(url))}</span></p></div>')
+    app = f'{ctx.app} {ctx.manual["version"]}' if ctx.manual.get("version") else ctx.app
     return f"""<section class="back">
   {qr}
   <p class="demo-note">{s["demo_note"]}</p>
-  <p class="colophon">{html.escape(ctx.app)}, {s["user_manual"][0].lower() + s["user_manual"][1:]}<br/>
+  <p class="colophon">{html.escape(app)}, {s["user_manual"][0].lower() + s["user_manual"][1:]}<br/>
   {html.escape(ctx.manual["client"])}, {_date(ctx)}</p>
 </section>"""
 

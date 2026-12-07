@@ -26,6 +26,18 @@ html {
 }
 body { margin: 0; }
 strong { font-weight: 600; }
+/* A key named by its sign, as on the keypad in the pictures. */
+strong.key {
+  display: inline-block;
+  min-width: 1.45em;
+  padding: 0 0.3em;
+  border: 1px solid var(--rule);
+  border-radius: 0.34em;
+  background: var(--paper);
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+}
 a { color: inherit; text-decoration: none; }
 
 /* ---- the steps: shared by print and web ---- */
@@ -57,6 +69,8 @@ aside > :last-child { margin-bottom: 0; }
 table { border-collapse: collapse; width: 100%; }
 th { text-align: left; font-weight: 600; border-bottom: 0.8pt solid var(--ink); vertical-align: bottom; }
 td { border-bottom: 0.4pt solid var(--rule); vertical-align: top; }
+/* A glossary term is a few words: it keeps to one line, and the meaning wraps beside it. */
+.glossary td:first-child { white-space: nowrap; padding-right: 6mm; }
 
 .qr-row { display: flex; align-items: center; }
 .qr-row p { margin: 0; color: var(--muted); }
@@ -99,7 +113,9 @@ svg.qr { flex: none; }
 }
 .book .toc-sub a { padding-left: 4mm; font-size: 8.8pt; color: var(--muted); }
 
-.book .page { break-before: page; }
+.book .page { break-before: page; display: flow-root; }
+/* Nothing follows the last block of a job but a new page: its margin would only push it off this one. */
+.book .page > :last-child { margin-bottom: 0; }
 .book .chapter { string-set: chapter content(text); }
 .book .chapter:not(.title) { margin: 0 0 1.6mm; font-size: 8.8pt; font-weight: 600; color: var(--accent); }
 .book .title { margin: 0 0 3mm; font-size: 18pt; line-height: 1.12; font-weight: 600; letter-spacing: -0.018em; }
@@ -115,18 +131,28 @@ svg.qr { flex: none; }
 .book figure { margin: 4mm 0 5mm; break-inside: avoid; }
 .book figure.shot { text-align: center; }
 .book .frame { border: 0.5pt solid var(--rule); border-radius: 2.2mm; }
+.book strong.key { border-width: 0.6pt; }
 .book .shot.tall .frame { border-radius: 3.6mm; }
-.shot.tall img { max-height: 120mm; }
+/* A full phone screen stands beside the steps it shows, the way the phone sits beside the page in the reader's hand. */
+.book .shot.tall { float: right; margin: 0.6mm 0 4mm 6mm; }
+.shot.tall img { max-height: 100mm; }
 
-.book figure.strip { margin: 5mm 0 6mm; }
+.book figure.strip { clear: both; margin: 5mm 0 6mm; }
 .book ol.frames { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 3mm; }
 .book ol.frames li { flex: none; }
 .book ol.frames .frame { width: 100%; border-radius: 2mm; }
+.book .strip-row { display: flex; justify-content: center; align-items: flex-end; gap: 3mm; }
+.book .strip-row ol.frames { flex: none; }
+.book .qr-cell { flex: none; }
+.book .qr-cell svg.qr { display: block; }
+.book .qr-cell p { margin: 1.6mm 0 0; font-size: 7.4pt; line-height: 1.3; color: var(--muted); }
+.book .strip-link { margin: 1.8mm 0 0; text-align: right; font-size: 7.6pt; font-weight: 500; }
 .book .qr-row { gap: 3.5mm; margin-top: 4mm; }
 .book svg.qr { width: 17mm; height: 17mm; }
 .book .qr-row p { font-size: 8.6pt; line-height: 1.35; }
 
 .book aside { margin: 4mm 0 5mm; break-inside: avoid; }
+.book aside.note { display: flow-root; }
 .book aside.fix { padding: 0.6mm 0 0.6mm 4mm; }
 .book .fix-when { margin: 0 0 1.2mm; }
 .book aside.note { padding: 3mm 4mm; border-radius: 2mm; }

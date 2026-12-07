@@ -109,13 +109,21 @@ class RenderTests(unittest.TestCase):
         self.assertIn('<aside class="fix">', out)
         self.assertIn("If you see", out)
         self.assertIn("Cannot divide by zero", out)
-        self.assertIn("<strong>AC</strong>", out)
+        self.assertIn('<strong class="key">AC</strong>', out)
         self.assertNotIn("[!IF]", out)
 
     def test_other_alerts_become_notes(self):
         out = build.render_page("# Fix it\n\n> [!TIP]\n> Keep the receipt.\n", self.ctx)
         self.assertIn('<aside class="note note-tip">', out)
         self.assertIn("Keep the receipt.", out)
+
+    def test_a_label_of_one_or_two_signs_reads_as_a_key(self):
+        out = build.render_page("# Add two numbers\n\nWhen a sale has two items.\n\n1. Touch **+**, **AC**, then **History**.\n", self.ctx)
+        self.assertIn('<strong class="key">+</strong>', out)
+        self.assertIn('<strong class="key">AC</strong>', out)
+        self.assertIn("<strong>History</strong>", out)
+        css = (SCRIPTS.parent / "assets" / "manual.css").read_text()
+        self.assertRegex(css, r"strong\.key\s*\{[^}]*white-space:\s*nowrap")
 
     def test_script_tag_in_markdown_is_escaped(self):
         out = build.render_page("# Add two numbers\n\nHello <script>alert(1)</script> <img src=x onerror=alert(1)>\n", self.ctx)
@@ -142,8 +150,32 @@ class RenderTests(unittest.TestCase):
         self.assertIn('class="shot tall"', build.shot_figure("first-sum-1", self.ctx))
         self.assertIn('class="shot"', build.shot_figure("keys", self.ctx))
         css = (SCRIPTS.parent / "assets" / "manual.css").read_text()
-        self.assertRegex(css, r"\.shot\.tall img\s*\{[^}]*max-height:\s*120mm")
-        self.assertIn(".shot.tall img { max-height: 120mm; }", build.page_css(self.ctx))
+        self.assertRegex(css, r"\.shot\.tall img\s*\{[^}]*max-height:\s*100mm")
+        self.assertIn(".shot.tall img { max-height: 100mm; }", build.page_css(self.ctx))
+
+    def test_a_full_screen_prints_beside_the_steps(self):
+        css = (SCRIPTS.parent / "assets" / "manual.css").read_text()
+        self.assertRegex(css, r"\.book \.shot\.tall\s*\{[^}]*float:\s*right")
+        self.assertRegex(css, r"\.book aside\.note\s*\{[^}]*display:\s*flow-root", "a boxed note never runs under a picture")
+        self.assertRegex(css, r"\.book \.page > :last-child\s*\{[^}]*margin-bottom:\s*0",
+                         "the last block of a job keeps no margin that could push it onto a page of its own")
+
+    def test_print_starts_a_full_screen_at_the_top_of_its_steps(self):
+        page = ("# Add two numbers\n\nUse this when a sale has two items.\n\n1. Tap **1**.\n2. Tap **Equals**.\n\n"
+                "   ![The keypad, Equals marked](shot:first-sum-1)\n\n3. Read the total.\n\n> [!TIP]\n> Done.\n")
+        out = build.render_page(page, self.ctx)
+        self.assertLess(out.index('class="shot tall"'), out.index('<ol class="steps">'), "beside the steps from step 1")
+        self.assertEqual(out.count('class="shot tall"'), 1)
+        after = page.replace("\n\n   ![The keypad, Equals marked](shot:first-sum-1)", "").replace(
+            "\n\n> [!TIP]", "\n\n![The keypad, Equals marked](shot:first-sum-1)\n\n> [!TIP]")
+        out = build.render_page(after, self.ctx)
+        self.assertLess(out.index('class="shot tall"'), out.index('<ol class="steps">'), "a picture right after the steps")
+        cropped = page.replace("shot:first-sum-1", "shot:keys")
+        out = build.render_page(cropped, self.ctx)
+        self.assertGreater(out.index('class="shot"'), out.index('<ol class="steps">'), "a crop stays at its step")
+        self.ctx.edition = "web"
+        out = build.render_page(page, self.ctx)
+        self.assertGreater(out.index('class="shot tall"'), out.index('<ol class="steps">'), "the web edition keeps the order")
 
     def test_every_shot_prints_at_one_scale(self):
         full = build.shot_figure("first-sum-1", self.ctx)
@@ -170,8 +202,31 @@ class RenderTests(unittest.TestCase):
             self.assertNotIn("qr", pdf_only)
             self.assertNotIn("example.com", pdf_only)
             self.assertNotIn("example.com", build.book_html(ctx))
+            width = lambda s: float(s.split('<li style="width: ')[1].split("mm")[0])
+            self.assertLess(width(with_web) + 6, width(pdf_only), "the QR code takes a cell of the frame row")
         finally:
             shutil.rmtree(other)
+
+    def test_frame_row_is_as_wide_as_its_frames_and_gaps(self):
+        out = build.clip_block("reuse", self.ctx, "pdf")
+        frame = float(out.split('<li style="width: ')[1].split("mm")[0])
+        row = float(out.split('<ol class="frames" style="width: ')[1].split("mm")[0])
+        self.assertAlmostEqual(row, 3 * frame + 2 * 3, places=0)
+
+    def test_a_wide_target_gets_a_pill_and_a_key_a_ring(self):
+        meta = self.tmp / "build" / "clips" / "en" / "reuse-1.json"
+        out = build.clip_block("reuse", self.ctx, "pdf")
+        self.assertIn('<circle class="tap"', out)
+        meta.write_text(json.dumps({"width": 390, "height": 844, "scale": 1, "tap": {"x": 270, "y": 20, "w": 96, "h": 30}}))
+        out = build.clip_block("reuse", self.ctx, "pdf")
+        self.assertIn('<rect class="tap"', out, "a button wider than tall: a pill around it, not a ring through its label")
+        self.assertRegex(out, r'<rect class="tap" x="266" y="16" width="104" height="38" rx="19"')
+
+    def test_qr_code_sits_in_the_frame_row(self):
+        out = build.clip_block("reuse", self.ctx, "pdf")
+        row = out.split('<div class="strip-row">')[1]
+        self.assertLess(row.index("</ol>"), row.index('class="qr-cell"'), "after the last frame")
+        self.assertIn('class="strip-link"', out.split('class="qr-cell"')[1], "the typeable link under the row")
 
     def test_web_clip_is_a_video_with_a_gif_link(self):
         ctx = build.context(self.manual, "en", edition="web")
@@ -200,6 +255,11 @@ class RenderTests(unittest.TestCase):
             fetch("file:///etc/passwd")
         with self.assertRaisesRegex(ValueError, "outside the manual"):
             fetch("https://example.com/tracker.png")
+
+    def test_back_page_names_the_app_version_when_given(self):
+        self.assertIn("Calculator, user manual", build._back(self.ctx))
+        self.ctx.manual["version"] = "2.3"
+        self.assertIn("Calculator 2.3, user manual", build._back(self.ctx))
 
     def test_web_edition_writes_its_page_and_media(self):
         out = build.build(self.manual, "en", pdf=False, web=True, clips=False)

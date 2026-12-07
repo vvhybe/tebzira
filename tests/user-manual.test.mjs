@@ -136,6 +136,11 @@ test('the app name may be one string or one per language', () => {
   has(allErrors(({ m }) => { m.app = { en: 'Calculator' }; }), 'app: no name in "fr"');
 });
 
+test('version is optional text', () => {
+  assert.deepEqual(allErrors(({ m }) => { m.version = '1.0'; }), []);
+  has(allErrors(({ m }) => { m.version = 1; }), 'version must be text, like "1.4"');
+});
+
 test('audience must be phone or desk', () => {
   has(allErrors(({ m }) => { m.audience = 'tablet'; }), 'audience must be "phone" or "desk"');
 });
@@ -159,6 +164,14 @@ test('an action must be one of tap, type, wait or goto', () => {
 test('a clip marks two or three frames, and the result frame is added', () => {
   has(allErrors(({ s }) => { s.clips[0].actions[1].frame = false; }), 'clip reuse: needs 2 or 3 frame marks (the result frame is added), has 1');
   assert.deepEqual(allErrors(({ s }) => { s.clips[0].actions.push({ wait: 100, frame: true }); }), []);
+});
+
+test('a clip may set the scene before it records, without frame marks', () => {
+  const four = { tap: { role: 'button', name: 'key.one.name' } };
+  assert.deepEqual(allErrors(({ s }) => { s.clips[0].before = [four, { wait: 100 }]; }), []);
+  has(allErrors(({ s }) => { s.clips[0].before = four; }), 'clip reuse: before must be a list');
+  has(allErrors(({ s }) => { s.clips[0].before = [{ jump: 1 }]; }), 'clip reuse: before 1 must be one of');
+  has(allErrors(({ s }) => { s.clips[0].before = [{ ...four, frame: true }]; }), 'clip reuse: frame marks go in actions; before is not recorded');
 });
 
 test('a time zone must be a real one', () => {

@@ -1,6 +1,7 @@
 {
   "app": "App name, as staff say it",
   "client": "Client name",
+  "version": "1.0",
   "languages": ["en", "fr"],
   "audience": "phone",
   "page": null,
