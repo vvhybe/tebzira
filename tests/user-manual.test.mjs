@@ -279,6 +279,11 @@ test('fixTypography leaves labels, pictures, links and times alone', () => {
   assert.equal(fixTypography('C\'est l\'heure.', 'fr'), 'C’est l’heure.');
 });
 
+test('alert markers are not French punctuation', () => {
+  assert.equal(fixTypography('> [!TIP]\n> Gardez le ticket.', 'fr'), '> [!TIP]\n> Gardez le ticket.');
+  assert.equal(fixTypography('> [!IF] « Erreur »', 'fr'), '> [!IF] «\u00A0Erreur\u00A0»');
+});
+
 test('fr-typography flags a plain space before a colon', () => {
   assert.ok(ruleIds(jobFr('Effacer un calcul', 'Le total : 42.'), 'fr').includes('fr-typography'));
   assert.ok(!ruleIds(jobFr('Effacer un calcul', 'Le total : 42.'), 'fr').includes('fr-typography'));
@@ -352,4 +357,33 @@ test('a no-break space matches a plain one', () => {
     cats.fr.history.total = 'Total :';
     pages.fr['first-sum'] = `${page}\nLisez **Total :**.\n`;
   }), []);
+});
+
+// ---- build.sh (Task 7) ----
+const { spawnSync } = await import('node:child_process');
+const buildSh = join(skill, 'scripts', 'build.sh');
+
+test('the shell scripts parse', () => {
+  for (const script of ['build.sh', 'setup.sh']) {
+    const r = spawnSync('bash', ['-n', join(skill, 'scripts', script)], { encoding: 'utf8' });
+    assert.equal(r.status, 0, `${script}: ${r.stderr}`);
+  }
+});
+
+test('build.sh without a manual prints its usage and exits 2', () => {
+  const r = spawnSync('bash', [buildSh], { encoding: 'utf8' });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /usage: build\.sh <manual\.json>/);
+  assert.match(spawnSync('bash', [buildSh, 'x.json', '--fast'], { encoding: 'utf8' }).stderr, /unknown option: --fast/);
+});
+
+test('build.sh names the stage that failed', () => {
+  const { dir, file } = makeManual(({ pages }) => { pages.en['first-sum'] = page.replace('shot:first-sum-1', 'shot:nope'); });
+  try {
+    const r = spawnSync('bash', [buildSh, file, '--no-capture', '--no-clips'], { encoding: 'utf8' });
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /stopped at: (1\/9 setup|2\/9 manifests)/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

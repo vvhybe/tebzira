@@ -33,8 +33,8 @@ const BANNED = {
 const DETERMINERS = new Set(['the', 'a', 'an', 'your', 'my', 'this', 'these', 'those', 'our', 'its', 'their', 'some']);
 
 // Parts of a line that are not the writer's prose: code, UI labels in bold, link and picture
-// targets, the "![" of a picture, HTML, entities and bare URLs.
-const PROTECTED = /(`[^`]*`|\*\*[^*]+\*\*|\]\([^)]*\)|!\[|<[^>]+>|&[a-z]+;|&#\d+;|https?:\/\/\S+)/g;
+// targets, the "![" of a picture, alert markers like [!TIP], HTML, entities and bare URLs.
+const PROTECTED = /(`[^`]*`|\*\*[^*]+\*\*|\]\([^)]*\)|!\[|\[![A-Za-z]+\]|<[^>]+>|&[a-z]+;|&#\d+;|https?:\/\/\S+)/g;
 const mask = (line) => line.replace(PROTECTED, MASK);
 
 function frenchSpacing(s) {
