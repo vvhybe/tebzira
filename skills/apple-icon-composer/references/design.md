@@ -80,7 +80,7 @@ The sample (`assets/sample/Sample.icon`), filled in:
 ## 4. Drawing rules
 
 - Apple: the canvas is 1024×1024 px for iPhone, iPad and Mac, and 1088×1088 px for Apple Watch, square and unmasked. Draw every layer on the full canvas (`viewBox="0 0 1024 1024"`) at its final position, so it drops in with no offset. Use PNG (1024 px or more) only for mesh gradients or raster art.
-- Apple publishes no numeric grid, corner radius or safe area: they exist only as drawings in its Figma, Sketch and Photoshop/Illustrator templates. Its one rule: "Keep primary content centered to avoid truncation."
+- Apple publishes no numeric grid, corner radius or safe area: they exist only as drawings in its Figma, Sketch and Photoshop/Illustrator templates. The HIG adds only: "Keep primary content centered to avoid truncation."
 - Advice: keep the main mark inside the centre 80% (102 to 922 on both axes at 1024), and check the flat preview at 29, 40 and 60 px before you render. The sample star spans 144 to 880.
 - Use one flat, opaque colour per shape, with "clearly defined edges" (Apple). Draw no gradient as lighting, and no shadow, blur, glow, bevel, highlight, feathered edge or mask. Apple: pre-masked layers make "edges look jagged."
 - Draw few, bold, rounded, filled shapes, not outlines. Apple: "rounder corners makes it easier for the light to seamlessly travel on the edges"; avoid "extremely thin line weights and sharp corners."
@@ -113,7 +113,7 @@ The sample (`assets/sample/Sample.icon`), filled in:
 - Press, beta 1 only: the gyro edge light is gone and highlights sit fixed at top and bottom. Do not design for tilt.
 - Seen, 26 look: more translucent and glossier, a brighter lit rim around the tile, a softer frosted foreground; the roundel shows a visible glass rim.
 - Seen, 27 look: sharper and more opaque, with crisper edges and highlights; the roundel reads as a solid disc. With `refractivity` (`Sample27.icon`), the front group visibly bends the background.
-- Icon Composer 2 keys (`refractivity`, `"specular": "inside"` or `"outside"`, the `features` list) render only in the 27 look. Apple: below 27, Inside and Outside show as plain on, and refraction has "no visible effect." They need Xcode 27: Xcode 26's `actool` stops on them.
+- Icon Composer 2 keys (`refractivity`, `"specular": "inside"` or `"outside"`, the `features` list) render only in the 27 look. Apple: below 27, Inside and Outside show as plain on, and refraction has "no visible effect." They need Xcode 27. Seen: Xcode 26.6 cannot open such a file at all (Icon Composer 1.6 says "Could not open", and its `actool` crashes).
 - Advice: start with Icon Composer 1 keys, which build on Xcode 26 and 27. Add Icon Composer 2 keys only when the 27 render needs them and the app builds with Xcode 27. Apple: ship "when your icon looks great in both design generations."
 - Bake one look when you need a flat PNG (web, store page, docs): 27 by default, for phones on iOS 27; 26 when the audience is still on iOS 26. When unsure, bake 27 once the 26 render also passes the checklist.
 

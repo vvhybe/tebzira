@@ -13,11 +13,8 @@ import { pathToFileURL } from 'node:url';
 
 const APPEARANCES = ['light', 'dark', 'tinted'];
 const IDIOMS = ['square', 'iOS', 'macOS', 'watchOS'];
-const BLEND_MODES = [
-  'normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn',
-  'soft-light', 'hard-light', 'difference', 'exclusion', 'hue', 'saturation', 'color', 'luminosity',
-  'plus-darker', 'plus-lighter',
-];
+// The ten blend modes Icon Composer's reader accepts; any other name makes it refuse the file.
+const BLEND_MODES = ['normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'soft-light', 'hard-light', 'plus-darker', 'plus-lighter'];
 const NAMED_FILLS = ['automatic', 'none', 'system-light', 'system-dark'];
 const SHADOW_KINDS = ['neutral', 'layer-color', 'none'];
 const SPECULAR_PLACES = ['inside', 'outside'];
@@ -82,7 +79,7 @@ export function checkIconJson(doc) {
     if (kinds.length !== 1) return err(path, 'fill object needs exactly one of "solid", "automatic-gradient", "linear-gradient"');
     const kind = kinds[0];
     if (kind === 'linear-gradient') {
-      if (!Array.isArray(v[kind]) || v[kind].length < 2) err(`${path}.linear-gradient`, 'must be an array of two colours');
+      if (!Array.isArray(v[kind]) || v[kind].length !== 2) err(`${path}.linear-gradient`, 'must be an array of exactly two colours');
       else v[kind].forEach((c, i) => color(`${path}.linear-gradient[${i}]`, c));
     } else color(`${path}.${kind}`, v[kind]);
     if ('orientation' in v) {
@@ -137,7 +134,7 @@ export function checkIconJson(doc) {
   };
 
   const blendMode = (path, v) => {
-    if (!BLEND_MODES.includes(v)) err(path, `"${v}" is not a blend mode (${BLEND_MODES.slice(0, 6).join(', ')}, …)`);
+    if (!BLEND_MODES.includes(v)) err(path, `"${v}" is not a blend mode Icon Composer reads (${BLEND_MODES.join(', ')})`);
   };
 
   const bool = (path, v) => {
@@ -199,7 +196,7 @@ export function checkIconJson(doc) {
   if (!isObj(doc)) return { errors: ['icon.json: must be a JSON object'], warnings, notes, images: [] };
   keys('', doc, TOP_KEYS);
 
-  if (!('fill' in doc) && !('fill-specializations' in doc)) warn('fill', 'no background fill; Icon Composer then uses "automatic"');
+  if (!('fill' in doc) && !('fill-specializations' in doc)) warn('fill', 'no background fill: Icon Composer draws white in light and tinted, the system dark background in dark. Set one');
 
   const sp = doc['supported-platforms'];
   if (sp === undefined) err('supported-platforms', 'is required, e.g. { "circles": ["watchOS"], "squares": "shared" }');
@@ -215,14 +212,17 @@ export function checkIconJson(doc) {
     for (const k of Object.keys(sp)) if (!['squares', 'circles'].includes(k)) warn(`supported-platforms.${k}`, 'unknown key');
   }
 
-  if ('color-space-for-untagged-svg-colors' in doc && !['display-p3', 'srgb'].includes(doc['color-space-for-untagged-svg-colors'])) {
-    err('color-space-for-untagged-svg-colors', 'must be "display-p3" or "srgb"');
+  if ('color-space-for-untagged-svg-colors' in doc && doc['color-space-for-untagged-svg-colors'] !== 'display-p3') {
+    err('color-space-for-untagged-svg-colors', 'must be "display-p3" (the only value Icon Composer writes; leave the key out for sRGB)');
   }
 
   const features = doc.features;
   if (features !== undefined) {
     if (!Array.isArray(features) || !features.every((f) => typeof f === 'string')) err('features', 'must be an array of strings');
-    else for (const f of features) if (!KNOWN_FEATURES.includes(f)) warn('features', `"${f}" is not a feature Icon Composer 2 is known to write`);
+    else {
+      usesV2 = true;
+      for (const f of features) if (!KNOWN_FEATURES.includes(f)) err('features', `"${f}" is not a feature Icon Composer knows (${KNOWN_FEATURES.join(', ')}); the reader refuses unknown features`);
+    }
   }
 
   const images = [];
@@ -250,10 +250,10 @@ export function checkIconJson(doc) {
   }
 
   if (usesV2) {
-    notes.push('Uses Icon Composer 2 keys (refractivity, or specular "inside"/"outside"): render on the xcode-27 runner; Xcode 26 actool rejects the file.');
+    notes.push('Uses Icon Composer 2 keys (features, refractivity, or specular "inside"/"outside"): it needs Xcode 27. Render on the xcode-27 runner; Xcode 26 cannot open the file.');
     const fs = Array.isArray(features) ? features : [];
-    if (JSON.stringify(doc).includes('"refractivity"') && !fs.includes('refractivity')) {
-      notes.push('Refractivity is set but "refractivity" is not in "features": Icon Composer leaves it out only when refraction is off.');
+    if (/"refractivity(-specializations)?":(\[[^\]]*)?\{[^}]*"enabled":true/.test(JSON.stringify(doc)) && !fs.includes('refractivity')) {
+      warnings.push('features: refraction is turned on, so add "refractivity" to "features" as Icon Composer does');
     }
     if (/"specular(-specializations)?"\s*:\s*(\[[^\]]*"(inside|outside)"|"(inside|outside)")/.test(JSON.stringify(doc)) && !fs.includes('specular-location')) {
       warnings.push('features: specular "inside"/"outside" is used, so add "specular-location" to "features" as Icon Composer does');
@@ -301,6 +301,7 @@ export function checkBundle(dir) {
       result.errors.push(`${path}: Assets/${name} does not exist`);
       continue;
     }
+    if (used.has(name)) continue;
     used.add(name);
     const file = join(assets, name);
     if (ext === '.svg') result.warnings.push(...checkSvg(file, name));

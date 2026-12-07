@@ -8,8 +8,8 @@
     "node": ">=18"
   },
   "scripts": {
-    "check": "node scripts/validate.mjs && node --test tests/slop-scan.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py'",
+    "check": "node scripts/validate.mjs && node --test tests/slop-scan.test.mjs tests/apple-icon-composer.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py'",
     "validate": "node scripts/validate.mjs",
-    "test": "node --test tests/slop-scan.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py'"
+    "test": "node --test tests/slop-scan.test.mjs tests/apple-icon-composer.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py'"
   }
 }

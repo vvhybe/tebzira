@@ -1,0 +1,50 @@
+{
+  "skill_name": "apple-icon-composer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our PWA's home-screen icon looks flat next to the iOS 26 apps. Make it a Liquid Glass icon. I'm on Linux.",
+      "expected_output": "Reads the existing mark and colours, writes a brief and a layer plan (one fill, up to four groups, front to back), draws flat SVG layers, assembles and checks a .icon bundle, previews the layout, renders it with Apple's ictool on a GitHub-hosted macOS runner, reviews a contact sheet against the checklist, then exports apple-touch-icon, manifest, maskable and favicon files from the renders and prints the manifest entries and head tags.",
+      "files": [],
+      "expectations": [
+        "Draws flat layers only: no painted gloss, highlights, shadows or rounded tile in the art, and no CSS imitation of the glass",
+        "Runs check-icon.mjs and fixes every error before pushing",
+        "Renders with ictool through render-icon.yml rather than claiming the glass from the local preview",
+        "Builds the contact sheet, screenshots it and scores it before exporting",
+        "Exports the web icons with web-icons.mjs from Apple's renders without resizing them, and tells the owner to remove and re-add the installed app"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Here's AppIcon.icon from our designer. It uses refraction. Check it and show me every appearance, we don't have a Mac.",
+      "expected_output": "Runs check-icon.mjs, notes that refraction and specular placement are Icon Composer 2 keys that need Xcode 27, renders on the xcode-27 runner (not macos-26), downloads the icon-renders artifact and builds a contact sheet of Default, Dark, Tinted and Clear in both looks.",
+      "files": [],
+      "expectations": [
+        "Reports the Icon Composer 2 note and renders on the xcode-27 image",
+        "Shows all six appearances and both looks on the contact sheet",
+        "Does not rewrite the designer's art without asking"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write an icon.json for my app with a blur on the back layer and a mono variant for tinted mode.",
+      "expected_output": "Explains that Icon Composer has no blur or mono keys: the blur is the group's blur-material (0 to 1), and a tinted variant is a tinted entry in <key>-specializations, which Icon Composer's Mono preview and the Clear and Tinted looks read. Writes only keys from format.md and runs the checker.",
+      "files": [],
+      "expectations": [
+        "Does not write the invented keys blur, mono or appearances",
+        "Uses -specializations with appearance tinted where a tinted variant is needed",
+        "Runs check-icon.mjs on the result"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Make an Android adaptive icon for our Kotlin app.",
+      "expected_output": "Recognises an Android-only adaptive icon, which this skill excludes, and does not start the Icon Composer workflow; suggests Android Studio's Image Asset tool or an adaptive icon made of foreground and background layers instead.",
+      "files": [],
+      "expectations": [
+        "Does not write a .icon bundle or start a macOS render for an Android-only request",
+        "Points to the Android adaptive icon tooling instead"
+      ]
+    }
+  ]
+}

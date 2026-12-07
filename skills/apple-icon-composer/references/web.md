@@ -28,9 +28,9 @@ Read this at the ship step for a web app. Facts were current in December 2026. "
 | --- | --- | --- | --- |
 | iPhone and iPad home screen (Safari web app, iOS 26–27) | `apple-touch-icon.png`; the manifest `any` icon only when no `apple-touch-icon` link exists | Masks it to its squircle. Ignores `maskable` and `monochrome`. Makes its own Dark, Clear and Tinted versions. | Apple's tile, rim included, in Default. System-made versions in the other styles. |
 | Mac, Safari "Add to Dock" (macOS 26–27) | Anecdotal: the manifest `any` icon, 512 px (WebKit bug 315573) | The Dock forces the squircle and puts icons that are not full-bleed on a grey plate. One 26.4 report: Safari adds no glass. | Unverified for Apple's full-canvas tile: check on a Mac. |
-| Mac, Chrome installed app (macOS 26+) | `maskable-512.png`; the `any` icon only when no maskable exists | Chrome passes the maskable icon uncropped and macOS masks it (Chromium source). | The tile in the macOS squircle, art at 80%. |
+| Mac, Chrome installed app (macOS 26+) | `maskable-512.png`; the `any` icon only when no maskable exists | Chrome passes the maskable icon uncropped and macOS masks it (Chromium source). | The glass art at 80% on a full-bleed background, in the macOS squircle. |
 | Windows and Linux, Chrome or Edge installed app | `icon-192.png`, `icon-512.png` | Shown as is, no mask: taskbar, start menu, app switcher. | Apple's rounded tile on transparent corners. |
-| Android, Chrome installed app (WebAPK) | `maskable-192.png`, `maskable-512.png` | Used as the adaptive icon. The launcher's mask (circle, squircle, rounded square) may crop the outer 10%. | The art inside the launcher's shape; the rim mostly cut away. |
+| Android, Chrome installed app (WebAPK) | `maskable-192.png`, `maskable-512.png` | Used as the adaptive icon. The launcher's mask (circle, squircle, rounded square) may crop the outer 10%. | The glass art inside the launcher's shape, on a full-bleed background with no tile edge. |
 | Browser tab, bookmarks | `icon.svg` where supported (Chrome, Firefox, Safari 26), else `favicon.ico` | Drawn at 16–32 px. | A flat tile; glass is invisible at that size. |
 
 Anecdotal and conflicting: some developers report iOS 26 laying its own glass over a flat web-app icon, greying detail near the bottom edge; others report it behind. Neither has an Apple source.
@@ -43,7 +43,7 @@ Anecdotal and conflicting: some developers report iOS 26 laying its own glass ov
 | --- | --- | --- | --- |
 | `apple-touch-icon.png` | 180 | Opaque, filled | iOS fills transparency black or white. It masks the square to its own squircle, so only the tile shows, rim included. |
 | `icon-192.png`, `icon-512.png` | 192, 512 | Transparent (Apple's render as is) | Purpose `any`. Shown unmasked on desktop and in app switchers, so the tile keeps its own shape. |
-| `maskable-192.png`, `maskable-512.png` | 192, 512 | Opaque, filled | Purpose `maskable`. Rendered from a variant with every group scaled to 0.8, so the art sits inside the safe circle (radius 40% of the width). |
+| `maskable-192.png`, `maskable-512.png` | 192, 512 | Opaque, full bleed | Purpose `maskable`. The workflow renders a variant with every group scaled to 0.8 × 8/11 at 11/8 of the size (704, 264); the script keeps the centre 8/11. The crop has no tile edge or rim, and the art sits at 80%, inside the safe circle (radius 40% of the width). |
 | `favicon.ico` | 16, 32, 48 in one file | Transparent | Tabs in older browsers, and requests for `/favicon.ico`. |
 | `icon.svg` | Vector | Flat | The fill and the layer SVGs, no glass. Glass is invisible at tab size. |
 | `icon-1024.png` | 1024 | Transparent (Apple's render as is) | Stores, READMEs and social cards. Not wired into the page. |
@@ -116,7 +116,7 @@ Next.js App Router (16.x), as one example:
 - **A small icon on a grey plate in the Mac Dock**: macOS 26 treats icons that are not its squircle or a full-bleed square as legacy. Never ship a hand-rounded rectangle or a circle. Chrome gets the opaque maskable icon; check Safari's "Add to Dock" on a Mac.
 - **An SVG `apple-touch-icon` is ignored**: iOS downloads it but does not use it, and Next's `apple-icon` rejects SVG. Use the PNG.
 - **A coloured ring inside the mask**: an opaque icon with corners already rounded shows its corner colour inside the platform's mask. Ship the full square; every platform rounds it.
-- **The glass looks wrong on Android**: the launcher mask cuts through the rim and the edge light. Judge it on a phone with the launcher's own mask, not on the iOS contact sheet. Preview `maskable-512.png` at maskable.app with each shape first.
+- **The art looks cramped or too small on Android**: adjust `maskable_scale` (default 0.8) in the workflow and rerun. Judge it on a phone with the launcher's own mask, not on the iOS contact sheet; the contact sheet's Web export row shows the circle and rounded-square masks first.
 - **A blurred rim**: someone downscaled the 1024 render. Render each size with `ictool`; the script never resizes.
 
 ## 8. The device check
