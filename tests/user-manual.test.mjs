@@ -131,6 +131,11 @@ test('web.base must end with a slash', () => {
   has(allErrors(({ m }) => { m.web.base = 'https://example.com/manual'; }), 'web.base must end with "/"');
 });
 
+test('the app name may be one string or one per language', () => {
+  assert.deepEqual(allErrors(({ m }) => { m.app = { en: 'Calculator', fr: 'Calculatrice' }; }), []);
+  has(allErrors(({ m }) => { m.app = { en: 'Calculator' }; }), 'app: no name in "fr"');
+});
+
 test('audience must be phone or desk', () => {
   has(allErrors(({ m }) => { m.audience = 'tablet'; }), 'audience must be "phone" or "desk"');
 });

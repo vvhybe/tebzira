@@ -1,0 +1,248 @@
+"""Tests for skills/user-manual/scripts/build.py.
+
+Run with the skill's own Python: ~/.cache/user-manual/venv/bin/python -m unittest tests/test_user_manual_build.py -v
+Skipped when markdown-it-py or segno is missing; the PDF tests also need WeasyPrint and pypdfium2.
+"""
+import importlib.util
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "skills" / "user-manual" / "scripts"
+
+
+def has(*modules):
+    return all(importlib.util.find_spec(m) is not None for m in modules)
+
+
+HAS_DEPS = has("markdown_it", "segno", "PIL")
+HAS_PDF = HAS_DEPS and has("weasyprint", "pypdfium2")
+if HAS_DEPS:
+    sys.path.insert(0, str(SCRIPTS))
+    import build  # noqa: E402
+
+PAGE = """# Add two numbers
+
+Use this when a sale has two items.
+
+1. Tap **1**.
+   → The display shows 1.
+2. Tap **Equals**.
+
+![The keypad, Equals marked](shot:first-sum-1)
+
+![Adding up](clip:reuse)
+"""
+
+
+def png(path, width, height, colour=(240, 240, 240)):
+    from PIL import Image
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", (width, height), colour).save(path)
+
+
+def make_manual(tmp: Path, *, web=True, audience="phone", accent="#1D6B45", page=PAGE):
+    manual = {
+        "app": {"en": "Calculator", "fr": "Calculatrice"}, "client": "Demo", "languages": ["en"],
+        "audience": audience, "page": None, "messages": {"en": "en.json"}, "app_url": "http://127.0.0.1:4173/",
+        "serve": None, "brand": {"accent": accent, "ink": "#15211B", "paper": "#FFFFFF", "logo": None, "fonts": []},
+        "web": {"enabled": web, "base": "https://example.com/manual/"} if web else {"enabled": False},
+        "cover_shot": "first-sum-1",
+        "chapters": [{"id": "start", "title": {"en": "First steps"}, "pages": ["first-sum"]}],
+        "terms": [],
+    }
+    (tmp / "manual.json").write_text(json.dumps(manual))
+    (tmp / "shots.json").write_text(json.dumps({
+        "device": {"width": 390, "height": 844, "scale": 1, "mobile": True},
+        "shots": [{"id": "first-sum-1", "route": "", "actions": []}, {"id": "keys", "route": "", "actions": []}],
+        "clips": [{"id": "reuse", "route": "", "actions": []}],
+    }))
+    (tmp / "en").mkdir()
+    (tmp / "en" / "first-sum.md").write_text(page)
+    shots = tmp / "build" / "shots" / "en"
+    png(shots / "first-sum-1.png", 390, 844)
+    (shots / "first-sum-1.json").write_text(json.dumps(
+        {"width": 390, "height": 844, "scale": 1, "highlights": [{"n": 1, "x": 20, "y": 40, "w": 100, "h": 50}], "masks": []}))
+    png(shots / "keys.png", 374, 420)
+    (shots / "keys.json").write_text(json.dumps({"width": 374, "height": 420, "scale": 1, "highlights": [], "masks": []}))
+    clips = tmp / "build" / "clips" / "en"
+    for k in (1, 2, 3):
+        png(clips / f"reuse-{k}.png", 390, 844)
+        tap = {"x": 300, "y": 700, "w": 80, "h": 60} if k < 3 else None
+        (clips / f"reuse-{k}.json").write_text(json.dumps({"width": 390, "height": 844, "scale": 1, "tap": tap}))
+    (clips / "reuse.json").write_text(json.dumps({"frames": 3, "duration_ms": 6000, "video": "reuse.webm"}))
+    for name in ("reuse.webm", "reuse.gif", "reuse.mp4"):
+        (clips / name).write_bytes(b"x")
+    return tmp / "manual.json"
+
+
+@unittest.skipUnless(HAS_DEPS, "markdown-it-py, segno and Pillow: run skills/user-manual/scripts/setup.sh")
+class RenderTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.manual = make_manual(self.tmp)
+        self.ctx = build.context(self.manual, "en")
+        self.ctx.page = "en/first-sum.md"
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_result_line_becomes_p_result(self):
+        out = build.render_page("# Add two numbers\n\nFor a sale.\n\n1. Tap **1**.\n   → The display shows 1.\n", self.ctx)
+        self.assertIn('<p class="result">The display shows 1.</p>', out)
+        self.assertNotIn("→", out)
+        loose = build.render_page("# Add two numbers\n\nFor a sale.\n\n1. Tap **1**.\n\n   → It shows 1.\n\n2. Tap **2**.\n", self.ctx)
+        self.assertIn('<p class="result">It shows 1.</p>', loose)
+
+    def test_steps_carry_their_numbers(self):
+        out = build.render_page("# Add two numbers\n\nFor a sale.\n\n3. Tap **1**.\n4. Tap **2**.\n", self.ctx)
+        self.assertIn('<ol class="steps" start="3">', out)
+        self.assertIn('<span class="n" aria-hidden="true">4</span>', out)
+
+    def test_if_alert_becomes_aside_fix_with_the_message(self):
+        out = build.render_page('# Fix it\n\n> [!IF] "Cannot divide by zero"\n> Tap **AC** and start again.\n', self.ctx)
+        self.assertIn('<aside class="fix">', out)
+        self.assertIn("If you see", out)
+        self.assertIn("Cannot divide by zero", out)
+        self.assertIn("<strong>AC</strong>", out)
+        self.assertNotIn("[!IF]", out)
+
+    def test_other_alerts_become_notes(self):
+        out = build.render_page("# Fix it\n\n> [!TIP]\n> Keep the receipt.\n", self.ctx)
+        self.assertIn('<aside class="note note-tip">', out)
+        self.assertIn("Keep the receipt.", out)
+
+    def test_script_tag_in_markdown_is_escaped(self):
+        out = build.render_page("# Add two numbers\n\nHello <script>alert(1)</script> <img src=x onerror=alert(1)>\n", self.ctx)
+        self.assertNotIn("<script", out)
+        self.assertNotIn("<img src=x", out)
+        self.assertIn("&lt;script&gt;", out)
+
+    def test_page_headings_sit_under_the_chapter(self):
+        out = build.render_page("# Fix it\n\n## Cannot divide by zero\n\nTap **AC**.\n", self.ctx)
+        self.assertIn('<h2 class="title">', out)
+        self.assertRegex(out, r'<h3 id="first-sum-cannot-divide-by-zero" class="sub">')
+        own = build.render_page("# Fix it\n\n## Cannot divide by zero\n", self.ctx, is_chapter=True)
+        self.assertIn('<h1 class="title chapter">', own)
+        self.assertIn('<h2 id="first-sum-cannot-divide-by-zero" class="sub">', own)
+
+    def test_shot_figure_draws_its_highlight_at_the_captured_box(self):
+        out = build.shot_figure("first-sum-1", self.ctx)
+        self.assertIn('viewBox="0 0 390 844"', out)
+        self.assertIn('<rect x="20" y="40" width="100" height="50"', out)
+        self.assertIn("<circle", out)
+        self.assertIn(">1</text>", out)
+
+    def test_tall_phone_shot_gets_class_tall(self):
+        self.assertIn('class="shot tall"', build.shot_figure("first-sum-1", self.ctx))
+        self.assertIn('class="shot"', build.shot_figure("keys", self.ctx))
+        css = (SCRIPTS.parent / "assets" / "manual.css").read_text()
+        self.assertRegex(css, r"\.shot\.tall img\s*\{[^}]*max-height:\s*120mm")
+        self.assertIn(".shot.tall img { max-height: 120mm; }", build.page_css(self.ctx))
+
+    def test_every_shot_prints_at_one_scale(self):
+        full = build.shot_figure("first-sum-1", self.ctx)
+        crop = build.shot_figure("keys", self.ctx)
+        width = lambda s: float(s.split("width: ")[1].split("mm")[0])
+        self.assertAlmostEqual(width(full) / 390, width(crop) / 374, places=3)
+
+    def test_unknown_picture_or_missing_capture_stops_the_build(self):
+        with self.assertRaisesRegex(build.BuildError, r'en/first-sum.md: shot "nope" has no picture'):
+            build.shot_figure("nope", self.ctx)
+        with self.assertRaisesRegex(build.BuildError, r"en/first-sum.md: picture \"photo.png\""):
+            build.render_page("# Add two numbers\n\nFor a sale.\n\n![A photo](photo.png)\n", self.ctx)
+
+    def test_clip_block_has_a_qr_only_when_web_is_enabled(self):
+        with_web = build.clip_block("reuse", self.ctx, "pdf")
+        self.assertIn('class="strip"', with_web)
+        self.assertIn('class="qr"', with_web)
+        self.assertIn("example.com/manual/en/#reuse", with_web)
+        self.assertEqual(with_web.count("<img"), 3)
+        other = Path(tempfile.mkdtemp())
+        try:
+            ctx = build.context(make_manual(other, web=False), "en")
+            pdf_only = build.clip_block("reuse", ctx, "pdf")
+            self.assertNotIn("qr", pdf_only)
+            self.assertNotIn("example.com", pdf_only)
+            self.assertNotIn("example.com", build.book_html(ctx))
+        finally:
+            shutil.rmtree(other)
+
+    def test_web_clip_is_a_video_with_a_gif_link(self):
+        ctx = build.context(self.manual, "en", edition="web")
+        out = build.clip_block("reuse", ctx, "web")
+        self.assertIn('id="reuse"', out)
+        self.assertIn("<video controls muted playsinline loop", out)
+        self.assertIn('type="video/mp4"', out)
+        self.assertLess(out.index('type="video/mp4"'), out.index('type="video/webm"'), "MP4 first, WebM as the fallback")
+        self.assertIn(".gif", out)
+
+    def test_accent_below_3_to_1_fails(self):
+        self.assertLess(build.check_accent("#FACC15"), 3)
+        self.assertGreaterEqual(build.check_accent("#C2410C"), 3)
+        other = Path(tempfile.mkdtemp())
+        try:
+            with self.assertRaisesRegex(build.BuildError, "contrast"):
+                build.build(make_manual(other, accent="#FACC15"), "en", pdf=False, web=False)
+        finally:
+            shutil.rmtree(other)
+
+    @unittest.skipUnless(has("weasyprint"), "WeasyPrint")
+    def test_fetcher_refuses_files_outside_the_manual(self):
+        fetcher = build.safe_fetcher([self.tmp])
+        fetch = getattr(fetcher, "fetch", fetcher)
+        with self.assertRaisesRegex(ValueError, "outside the manual"):
+            fetch("file:///etc/passwd")
+        with self.assertRaisesRegex(ValueError, "outside the manual"):
+            fetch("https://example.com/tracker.png")
+
+    def test_web_edition_writes_its_page_and_media(self):
+        out = build.build(self.manual, "en", pdf=False, web=True, clips=False)
+        page = Path(out["web"]).read_text()
+        self.assertIn('id="reuse"', page)
+        self.assertIn('<html lang="en">', page)
+        media = Path(out["web"]).parent / "media"
+        self.assertTrue((media / "reuse.mp4").exists())
+        self.assertTrue(any(p.suffix == ".webp" for p in media.iterdir()))
+
+
+@unittest.skipUnless(HAS_PDF, "WeasyPrint and pypdfium2: run skills/user-manual/scripts/setup.sh")
+class PdfTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_pdf_is_a5_for_phone_audience_and_has_the_cover_first(self):
+        import pypdfium2 as pdfium
+
+        out = build.build(make_manual(self.tmp), "en", pdf=True, web=False, clips=False)
+        self.assertTrue(out["pdf"].endswith("calculator-manual-en.pdf"))
+        doc = pdfium.PdfDocument(out["pdf"])
+        width, height = doc[0].get_size()
+        self.assertAlmostEqual(width, 419.5, delta=0.6)
+        self.assertAlmostEqual(height, 595.3, delta=0.6)
+        self.assertIn("Calculator", doc[0].get_textpage().get_text_range())
+        self.assertGreaterEqual(len(doc), 4)  # cover, contents, a job, the back page
+        import pypdfium2.raw as raw
+
+        self.assertTrue(raw.FPDFCatalog_IsTagged(doc.raw), "the PDF is tagged (PDF/UA)")
+        self.assertEqual(doc.get_metadata_dict().get("Title"), "Calculator: User manual")
+
+    def test_pdf_is_a4_for_desk_audience(self):
+        import pypdfium2 as pdfium
+
+        out = build.build(make_manual(self.tmp, audience="desk"), "en", pdf=True, web=False, clips=False)
+        width, height = pdfium.PdfDocument(out["pdf"])[0].get_size()
+        self.assertAlmostEqual(width, 595.3, delta=0.6)
+        self.assertAlmostEqual(height, 841.9, delta=0.6)
+
+
+if __name__ == "__main__":
+    unittest.main()

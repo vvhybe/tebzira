@@ -67,7 +67,11 @@ export function pageList(manual) {
 export function checkManual({ manual: m, dir, messages }) {
   const errors = [];
   const warnings = [];
-  for (const key of ['app', 'client', 'app_url']) if (!isText(m[key])) errors.push(`${key} is required`);
+  for (const key of ['client', 'app_url']) if (!isText(m[key])) errors.push(`${key} is required`);
+  // The app's name as staff see it: one string, or one per language when the app translates it.
+  if (isObject(m.app)) {
+    for (const lang of Array.isArray(m.languages) ? m.languages : []) if (!isText(m.app[lang])) errors.push(`app: no name in "${lang}"`);
+  } else if (!isText(m.app)) errors.push('app is required');
   if (isText(m.app_url) && !/^https?:\/\//.test(m.app_url)) errors.push('app_url must start with http:// or https://');
 
   const langs = Array.isArray(m.languages) ? m.languages : [];
