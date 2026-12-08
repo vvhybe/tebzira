@@ -1,0 +1,56 @@
+{
+  "skill_name": "user-manual",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a user manual for our app's staff, in French, as a PDF.",
+      "expected_output": "Asks the two opening questions first (which languages: French, confirmed; a web edition or the PDF only, and where it would live), then reads the app's rules and code, writes app-map.md, proposes the job list in the staff's words for the owner to confirm, builds a fictional demo world the app runs on locally, writes one French page per job with lint and label checks passing, scripts every screenshot in shots.json, builds the tagged A5 or A4 PDF in the client's colours with build.sh, scores the contact sheet against review.md and hands the owner the staff test kit.",
+      "files": [],
+      "expectations": [
+        "Asks about languages and the web edition before writing anything",
+        "Shows the owner the job list and waits for confirmation before writing pages",
+        "Titles every job page with an infinitive phrase in the staff's words, never a screen name",
+        "Uses « Touchez » on a touch app (or « Sélectionnez » on a desk app), never « Cliquez », and bolds labels exactly as in the app's catalogue",
+        "Takes every picture through capture.mjs on made-up demo data; no real customer or staff data appears",
+        "Runs build.sh to the end and scores the contact sheet at 9/10 or better with the must-pass checks met before calling the manual done",
+        "Hands over the staff test kit, or records that the owner waived the test"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The app changed; update the manual's screenshots.",
+      "expected_output": "Reruns bash <skill>/scripts/build.sh docs/manual/manual.json, which retakes every picture and clip from the app as it is now. Where a label was renamed, stage 4 names the page; where a control moved or vanished, stage 5 names the shot. Fixes the pages or shots.json (never the app), rebuilds, reviews the changed pages at full size and the contact sheet, and opens a pull request following the repository's rules.",
+      "files": [],
+      "expectations": [
+        "Rebuilds with build.sh instead of editing or replacing images by hand",
+        "Starts the app on the demo world (or relies on serve) before capturing",
+        "Treats a missing target or unknown label as a finding to fix in the manual, not something to silence",
+        "Updates the steps and glossary when a label or flow changed, in every language",
+        "Looks at the rebuilt pages and rescored the book before shipping"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make a manual with GIFs that play inside the PDF.",
+      "expected_output": "Explains plainly that animated GIFs and video do not play in the PDF viewers staff use: Acrobat shows a GIF's first frame, browser and phone viewers freeze it, and embedded video only plays in desktop Acrobat. Offers what works: each clip printed as a strip of 3 or 4 frames with the taps marked, plus a QR code and short link to the playing clip in a web edition, and the GIFs and MP4s as separate files to share. Asks where the web edition should live.",
+      "files": [],
+      "expectations": [
+        "Says GIFs will not play inside the PDF, with the reason, instead of embedding them anyway",
+        "Offers frame strips in the PDF with a QR code to the clip in a web edition",
+        "Offers the GIF and MP4 files for sharing on their own",
+        "Asks where the web edition will be served before setting web.base"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Write API reference docs for our backend.",
+      "expected_output": "Says this skill writes manuals for an app's end users and does not fit API reference documentation. Points to the dev-guide skill for developer documentation of a repository, or to a generator driven by the API's own schema (an OpenAPI tool, TypeDoc, Sphinx autodoc) for reference pages, and does not start the user-manual stages.",
+      "files": [],
+      "expectations": [
+        "Declines to use the user-manual workflow for API reference docs",
+        "Suggests dev-guide or a schema-driven reference generator instead",
+        "Does not ask the user-manual opening questions or create docs/manual/"
+      ]
+    }
+  ]
+}

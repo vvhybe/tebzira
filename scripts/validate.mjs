@@ -62,7 +62,8 @@ for (const name of readdirSync(skillsDir)) {
   for (const file of walk(dir).filter((f) => extname(f) === '.md' && !f.includes('/assets/templates/'))) {
     const md = readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
     for (const [, target] of md.matchAll(/\]\(([^)\s]+)\)/g)) {
-      if (/^(https?:|mailto:|#)/.test(target)) continue;
+      // any scheme (https:, mailto:, a manual's shot: and clip: pictures) is not a file
+      if (/^([a-z][a-z0-9+.-]*:|#)/i.test(target)) continue;
       const path = target.split('#')[0];
       if (!path) continue;
       links++;

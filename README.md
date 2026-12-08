@@ -7,7 +7,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0b0b0b?style=flat" alt="MIT license"></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent%20Skills-compatible-0b0b0b?style=flat" alt="Agent Skills compatible"></a>
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-0b0b0b?style=flat" alt="Claude Code plugin"></a>
-  <a href="#the-recipes"><img src="https://img.shields.io/badge/recipes-4-c0392b?style=flat" alt="4 recipes"></a>
+  <a href="#the-recipes"><img src="https://img.shields.io/badge/recipes-5-c0392b?style=flat" alt="5 recipes"></a>
 </p>
 
 # tebzira
@@ -52,9 +52,16 @@ These are the agent skills I use in my own work. Each one started as a private s
     </td>
   </tr>
   <tr>
-    <td colspan="2" valign="top">
+    <td width="50%" valign="top">
+      <a href="skills/user-manual/README.md"><img src="docs/user-manual/banner.png" alt="user-manual" width="100%"></a>
+      <h3><a href="skills/user-manual/README.md">user-manual</a></h3>
+      <p>Writes the manual a client's staff need for the app you built them: one page per job of their day, in their words, steps with the screen's result after each, real screenshots on made-up data, and clips that print as frame strips with a QR code. Typeset as a PDF in the client's colours, with a web edition for phones if you want one.</p>
+      <p><sub>Built on research into minimalism and plain language, and a demo calculator in English and French whose whole manual ships with it.</sub></p>
+      <p><code>npx skills add vvhybe/tebzira --skill user-manual</code></p>
+    </td>
+    <td width="50%" valign="top">
       <h3>Take the whole blend</h3>
-      <p>Each recipe works alone. Together they cover what a small team ships for a client: the website, the app's back office and its icon, and the book the next developer learns from.</p>
+      <p>Each recipe works alone. Together they cover what a small team ships for a client: the website, the app's back office, its icon and its staff manual, and the book the next developer learns from.</p>
       <p><code>npx skills add vvhybe/tebzira</code></p>
       <p><sub>Pick from the list, or <a href="#install">install them as Claude Code plugins</a>.</sub></p>
     </td>
@@ -89,6 +96,7 @@ npx skills add vvhybe/tebzira --skill site-of-the-day   # or name one
 /plugin install dev-guide@tebzira
 /plugin install dashboard-upgrade@tebzira
 /plugin install apple-icon-composer@tebzira
+/plugin install user-manual@tebzira
 ```
 
 </details>
@@ -102,6 +110,7 @@ ln -s ~/src/tebzira/skills/site-of-the-day ~/.claude/skills/site-of-the-day
 ln -s ~/src/tebzira/skills/dev-guide ~/.claude/skills/dev-guide
 ln -s ~/src/tebzira/skills/dashboard-upgrade ~/.claude/skills/dashboard-upgrade
 ln -s ~/src/tebzira/skills/apple-icon-composer ~/.claude/skills/apple-icon-composer
+ln -s ~/src/tebzira/skills/user-manual ~/.claude/skills/user-manual
 ```
 
 </details>
@@ -113,7 +122,8 @@ skills/
 ├── site-of-the-day/      SKILL.md, references, scripts, assets, evals, and its README
 ├── dev-guide/            SKILL.md, references, scripts, assets, evals, and its README
 ├── dashboard-upgrade/    SKILL.md, references, scripts, assets, evals, and its README
-└── apple-icon-composer/  SKILL.md, references, scripts, assets, evals, and its README
+├── apple-icon-composer/  SKILL.md, references, scripts, assets, evals, and its README
+└── user-manual/          SKILL.md, references, scripts, assets, evals, and its README
 docs/                     each skill's banner, showcase and case studies
 tests/                    regression tests for the scripts, run in CI
 scripts/validate.mjs      checks every skill: frontmatter, size, links, scripts parse

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15211b">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="calc" aria-labelledby="title">
+    <header class="bar">
+      <h1 id="title" data-text="app.title">Calculator</h1>
+      <button class="history-open" type="button" data-name="history.open" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4 4v3.5h3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-text="history.open">History</span>
+      </button>
+    </header>
+
+    <section class="screen" aria-live="polite">
+      <p class="pending" data-testid="pending"></p>
+      <output class="display" data-testid="display">0</output>
+      <p class="error" data-testid="error" role="alert" hidden></p>
+    </section>
+
+    <div class="keys" role="group" data-name="app.keypad">
+      <button data-key="AC" data-id="clear" class="fn"></button>
+      <button data-key="⌫" data-id="delete" class="fn"></button>
+      <button data-key="%" data-id="percent" class="fn"></button>
+      <button data-key="÷" data-id="divide" class="op"></button>
+      <button data-key="7" data-id="seven"></button>
+      <button data-key="8" data-id="eight"></button>
+      <button data-key="9" data-id="nine"></button>
+      <button data-key="×" data-id="times" class="op"></button>
+      <button data-key="4" data-id="four"></button>
+      <button data-key="5" data-id="five"></button>
+      <button data-key="6" data-id="six"></button>
+      <button data-key="−" data-id="minus" class="op"></button>
+      <button data-key="1" data-id="one"></button>
+      <button data-key="2" data-id="two"></button>
+      <button data-key="3" data-id="three"></button>
+      <button data-key="+" data-id="plus" class="op"></button>
+      <button data-key="±" data-id="sign" class="fn"></button>
+      <button data-key="0" data-id="zero"></button>
+      <button data-key="." data-id="point"></button>
+      <button data-key="=" data-id="equals" class="eq"></button>
+    </div>
+  </main>
+
+  <div class="sheet" data-testid="history" role="dialog" aria-modal="true" aria-labelledby="history-title" hidden>
+    <div class="sheet-card">
+      <header class="sheet-bar">
+        <h2 id="history-title" data-text="history.title">History</h2>
+        <button class="sheet-close" type="button" data-text="history.close">Close</button>
+      </header>
+      <p class="sheet-hint" data-text="history.hint"></p>
+      <ol class="sheet-list"></ol>
+      <p class="sheet-empty" data-text="history.empty"></p>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+/* A user manual for the staff who use an app, in print (.book) and on a phone (.web).
+   build.py writes the brand's colours and the page geometry after this file (page_css). The one
+   loud thing is the cover; inside, the step numbers carry the accent and everything else is quiet. */
+
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Bold.ttf"); font-weight: 700; }
+
+:root {
+  --accent: #1D6B45;
+  --ink: #15211B;
+  --paper: #FFFFFF;
+  --on-accent: #FFFFFF;
+  --muted: #5F6863;
+  --rule: #DADDDB;
+  --tint: #EEF4F1;
+  --font: "Inter", sans-serif;
+}
+
+html {
+  color: var(--ink);
+  font-family: var(--font);
+  /* A tailed l and a serifed I: "Il" and "1l" stay apart in labels and numbers. */
+  font-feature-settings: "cv05", "cv08";
+}
+body { margin: 0; }
+strong { font-weight: 600; }
+/* A key named by its sign, as on the keypad in the pictures. */
+strong.key {
+  display: inline-block;
+  min-width: 1.45em;
+  padding: 0 0.3em;
+  border: 1px solid var(--rule);
+  border-radius: 0.34em;
+  background: var(--paper);
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ---- the steps: shared by print and web ---- */
+
+ol.steps { list-style: none; margin: 0; padding: 0; }
+ol.steps > li { position: relative; }
+ol.steps > li > .n {
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+p.result { position: relative; color: var(--muted); }
+p.result::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+
+.frame { display: inline-block; position: relative; vertical-align: top; max-width: 100%; overflow: hidden; }
+.frame img { display: block; width: 100%; height: auto; }
+svg.marks, span.marks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+span.marks { display: block; background-size: 100% 100%; background-repeat: no-repeat; }
+
+aside.fix { border-left: 2pt solid var(--accent); }
+.fix-when span { color: var(--muted); }
+aside.note { background: var(--tint); }
+.note-label { font-weight: 600; color: var(--accent); }
+aside > :last-child { margin-bottom: 0; }
+
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; font-weight: 600; border-bottom: 0.8pt solid var(--ink); vertical-align: bottom; }
+td { border-bottom: 0.4pt solid var(--rule); vertical-align: top; }
+/* A glossary term is a few words: it keeps to one line, and the meaning wraps beside it. */
+.glossary td:first-child { white-space: nowrap; padding-right: 6mm; }
+
+.qr-row { display: flex; align-items: center; }
+.qr-row p { margin: 0; color: var(--muted); }
+.qr-row .link { color: var(--ink); font-weight: 500; }
+svg.qr { flex: none; }
+
+/* ---- print ---- */
+
+.book { font-size: 9.6pt; line-height: 1.45; hyphens: manual; text-align: left; }
+.book p { margin: 0 0 2.4mm; orphans: 2; widows: 2; }
+.book ul { margin: 0 0 2.4mm; padding-left: 4.5mm; }
+
+/* The cover: the brand's colour, the app's name, and the app itself rising from the bottom edge. */
+.book .cover { page: cover; position: relative; overflow: hidden; background: var(--accent); color: var(--on-accent); }
+.cover-top { position: absolute; top: 14mm; left: 14mm; right: 14mm; }
+.cover-logo { display: block; height: 9mm; margin-bottom: 3mm; }
+.cover-client { margin: 0; font-size: 10.5pt; font-weight: 600; }
+.cover-title { position: absolute; top: 38mm; left: 14mm; right: 14mm; }
+.book .cover-app { margin: 0 0 2.5mm; font-size: 34pt; line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; }
+.book .cover-kind { margin: 0; font-size: 15pt; font-weight: 500; letter-spacing: -0.01em; }
+.book .cover-date { margin: 4.5mm 0 0; font-size: 10.5pt; }
+.device { position: absolute; left: 50%; background: var(--ink); border: 2.6mm solid var(--ink); }
+.device img { display: block; width: 100%; }
+.device.phone { width: 62mm; margin-left: -31mm; bottom: -40mm; border-radius: 10mm; }
+.device.phone img { border-radius: 7.6mm; }
+.device.desk { width: 76%; margin-left: -38%; bottom: -30mm; border-width: 1.6mm; border-radius: 3mm; }
+.device.desk img { border-radius: 1.6mm; }
+
+.book .contents { page: plain; break-after: page; }
+.contents-title { margin: 4mm 0 9mm; font-size: 18pt; font-weight: 600; letter-spacing: -0.018em; line-height: 1.1; }
+.toc { list-style: none; margin: 0; padding: 0; }
+.toc-chapter { margin: 7mm 0 1.5mm; font-size: 8.8pt; font-weight: 600; color: var(--accent); }
+.toc-chapter:first-child { margin-top: 0; }
+.book .toc-chapter.toc-page a { color: var(--accent); border-bottom: 0; padding: 0; }
+.book .toc a { display: block; padding: 1.5mm 0; border-bottom: 0.4pt solid var(--rule); }
+.book .toc a::after {
+  content: leader(" ") target-counter(attr(href), page);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.book .toc-sub a { padding-left: 4mm; font-size: 8.8pt; color: var(--muted); }
+
+.book .page { break-before: page; display: flow-root; }
+/* Nothing follows the last block of a job but a new page: its margin would only push it off this one. */
+.book .page > :last-child { margin-bottom: 0; }
+.book .chapter { string-set: chapter content(text); }
+.book .chapter:not(.title) { margin: 0 0 1.6mm; font-size: 8.8pt; font-weight: 600; color: var(--accent); }
+.book .title { margin: 0 0 3mm; font-size: 18pt; line-height: 1.12; font-weight: 600; letter-spacing: -0.018em; }
+.book p.intro { margin: 0 0 6mm; font-size: 10.6pt; line-height: 1.42; }
+.book .sub { margin: 7mm 0 2mm; font-size: 11.5pt; line-height: 1.25; font-weight: 600; break-after: avoid; }
+
+.book ol.steps { margin: 0 0 4mm; }
+.book ol.steps > li { padding-left: 9.5mm; margin: 0 0 3.8mm; break-inside: avoid; }
+.book ol.steps > li > .n { top: -1.2mm; font-size: 17pt; }
+.book ol.steps > li > p { margin: 0 0 1.4mm; }
+.book p.result { margin: 1.2mm 0 0; padding-left: 4.4mm; }
+
+.book figure { margin: 4mm 0 5mm; break-inside: avoid; }
+.book figure.shot { text-align: center; }
+.book .frame { border: 0.5pt solid var(--rule); border-radius: 2.2mm; }
+.book strong.key { border-width: 0.6pt; }
+.book .shot.tall .frame { border-radius: 3.6mm; }
+/* A full phone screen stands beside the steps it shows, the way the phone sits beside the page in the reader's hand. */
+.book .shot.tall { float: right; margin: 0.6mm 0 4mm 6mm; }
+.shot.tall img { max-height: 100mm; }
+
+.book figure.strip { clear: both; margin: 5mm 0 6mm; }
+.book ol.frames { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 3mm; }
+.book ol.frames li { flex: none; }
+.book ol.frames .frame { width: 100%; border-radius: 2mm; }
+.book .strip-row { display: flex; justify-content: center; align-items: flex-end; gap: 3mm; }
+.book .strip-row ol.frames { flex: none; }
+.book .qr-cell { flex: none; }
+.book .qr-cell svg.qr { display: block; }
+.book .qr-cell p { margin: 1.6mm 0 0; font-size: 7.4pt; line-height: 1.3; color: var(--muted); }
+.book .strip-link { margin: 1.8mm 0 0; text-align: right; font-size: 7.6pt; font-weight: 500; }
+.book .qr-row { gap: 3.5mm; margin-top: 4mm; }
+.book svg.qr { width: 17mm; height: 17mm; }
+.book .qr-row p { font-size: 8.6pt; line-height: 1.35; }
+
+.book aside { margin: 4mm 0 5mm; break-inside: avoid; }
+.book aside.note { display: flow-root; }
+.book aside.fix { padding: 0.6mm 0 0.6mm 4mm; }
+.book .fix-when { margin: 0 0 1.2mm; }
+.book aside.note { padding: 3mm 4mm; border-radius: 2mm; }
+.book .note-label { margin: 0 0 1mm; }
+
+.book table { margin: 3mm 0 5mm; font-size: 9.2pt; }
+.book th { padding: 1.6mm 3mm 1.6mm 0; }
+.book td { padding: 1.8mm 3mm 1.8mm 0; }
+
+.book .back { page: back; break-before: page; display: flex; flex-direction: column; justify-content: flex-end; }
+.book .back .qr-row { margin: 0 0 8mm; }
+.book .back svg.qr { width: 22mm; height: 22mm; }
+.demo-note { max-width: 92mm; font-size: 9pt; color: var(--muted); }
+.book .colophon { margin: 4mm 0 0; font-size: 8.4pt; color: var(--muted); }
+
+/* ---- web: one page, read on a phone ---- */
+
+@media screen {
+  html { background: var(--paper); }
+  .web { font-size: 17px; line-height: 1.55; -webkit-text-size-adjust: 100%; }
+  .web p { margin: 0 0 14px; }
+  .web .masthead { position: relative; padding: 32px 20px 26px; background: var(--accent); color: var(--on-accent); }
+  .masthead-app { margin: 0; font-size: 32px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; }
+  .masthead-kind { margin: 4px 0 0; font-size: 17px; font-weight: 500; }
+  .web .langs { position: absolute; top: 18px; right: 20px; }
+  .web .langs a { display: inline-block; padding: 6px 12px; border: 1px solid currentColor; border-radius: 999px; font-size: 15px; }
+  .web .contents, .web main, .web .colophon { max-width: 38rem; margin: 0 auto; padding: 0 20px; }
+  .web .contents { padding-top: 28px; padding-bottom: 8px; }
+  .web .contents-title { margin: 0 0 12px; font-size: 22px; }
+  .web .toc-chapter { margin: 20px 0 4px; font-size: 15px; }
+  .web .toc a { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .web .toc-sub a { padding-left: 16px; font-size: 15px; color: var(--muted); }
+  .web .page { padding: 44px 0 12px; scroll-margin-top: 8px; }
+  .web .chapter:not(.title) { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--accent); }
+  .web .title { margin: 0 0 10px; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+  .web p.intro { margin: 0 0 24px; font-size: 19px; line-height: 1.45; }
+  .web .sub { margin: 32px 0 8px; font-size: 20px; line-height: 1.25; font-weight: 600; scroll-margin-top: 8px; }
+  .web ol.steps > li { padding-left: 44px; margin: 0 0 18px; }
+  .web ol.steps > li > .n { top: -4px; font-size: 30px; }
+  .web p.result { margin: 6px 0 0; padding-left: 24px; }
+  .web figure { margin: 18px 0 26px; text-align: center; }
+  .web .frame { border: 1px solid var(--rule); border-radius: 14px; }
+  .web figure.clip video { display: block; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid var(--rule); border-radius: 18px; background: var(--rule); }
+  .web figure.clip figcaption { margin-top: 10px; font-size: 15px; }
+  .web figure.clip figcaption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .web .clip:target video { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .web aside { margin: 18px 0 24px; }
+  .web aside.fix { padding: 2px 0 2px 16px; }
+  .web .fix-when { margin: 0 0 6px; }
+  .web aside.note { padding: 14px 16px; border-radius: 12px; }
+  .web .note-label { margin: 0 0 4px; }
+  .web table { margin: 12px 0 24px; font-size: 16px; }
+  .web th, .web td { padding: 10px 12px 10px 0; }
+  .web .colophon { padding-top: 32px; padding-bottom: 56px; font-size: 15px; color: var(--muted); }
+  .web :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .langs-root { max-width: 20rem; margin: 30vh auto 0; padding: 0 20px; list-style: none; font-size: 20px; }
+  .langs-root a { display: block; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+}
