@@ -95,16 +95,13 @@ fi
 
 step "6/9 clips"
 if [ "$clips" = 1 ]; then
-  shopt -s nullglob
-  webms=("$dir"/build/clips/"${lang:-}"*/*.webm)
-  shopt -u nullglob
-  if [ ${#webms[@]} -gt 0 ]; then
-    node "$here/encode.mjs" "${webms[@]}"
-  else
-    echo "no clips"
-  fi
+  node "$here/encode.mjs" --manual "$manual" ${lang_args[@]+"${lang_args[@]}"}
 else
   echo "skipped (--no-clips): no GIF or MP4, and no web edition"
+  base="$("$py" -c 'import json, sys; w = json.load(open(sys.argv[1])).get("web") or {}; print(w.get("base", "") if w.get("enabled") else "")' "$manual")"
+  if [ -n "$base" ]; then
+    echo "warning: the PDF's QR codes open $base; they work only once a full build's web edition is published there" >&2
+  fi
 fi
 
 step "7/9 book"
@@ -136,6 +133,11 @@ elif command -v verapdf > /dev/null 2>&1; then
     case "$report" in
       *FAIL*)
         echo "veraPDF: $f does not meet PDF/UA-1" >&2
+        exit 1
+        ;;
+      *PASS*) ;;
+      *)
+        echo "veraPDF could not check $f (see its report above)" >&2
         exit 1
         ;;
     esac

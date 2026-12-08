@@ -81,13 +81,13 @@ bash <skill>/scripts/build.sh docs/manual/manual.json [--lang fr] [--no-capture]
 | 2/9 manifests | `manifest.mjs`: both files, every key, every picture a page cites | Any error |
 | 3/9 writing | `lint.mjs`: the prose rules (writing.md § 8) | Any error |
 | 4/9 labels | `labels.mjs`: every bold label exists in the app | Any unknown label |
-| 5/9 pictures | `capture.mjs`: stills and clip recordings, per language | A target is missing, the app does not answer, a clip runs over 20 s |
-| 6/9 clips | `encode.mjs`: MP4 and GIF | ffmpeg fails |
-| 7/9 book | `build.py`: HTML, tagged PDF, web edition, per language | A missing picture, an accent under 3:1, a WeasyPrint error |
-| 8/9 accessibility | veraPDF against PDF/UA-1, when installed | A failed rule |
+| 5/9 pictures | `capture.mjs`: stills and clip recordings, per language | A target is missing, the app does not answer, a clip runs over 20 s (the last good clip stays) |
+| 6/9 clips | `encode.mjs`: MP4 and GIF for each clip shots.json lists, in the languages being built | ffmpeg fails; a GIF over 2 MB or an MP4 over 1 MB |
+| 7/9 book | `build.py`: HTML, tagged PDF, web edition, per language | A missing picture, an accent under 3:1, a PDF over 10 MB, a WeasyPrint error |
+| 8/9 accessibility | veraPDF against PDF/UA-1, when installed | A failed rule, or a report without a pass (veraPDF could not check) |
 | 9/9 contact sheets | `contact_sheet.py`: every page on one image, per language | — |
 
-It stops at the first stage that fails and names it (`stopped at: 5/9 pictures`). `--no-capture` rebuilds the book from the pictures already in `build/`, without running the app.
+It stops at the first stage that fails and names it (`stopped at: 5/9 pictures`). `--no-capture` rebuilds the book from the pictures already in `build/`, without running the app. `--no-clips` on a manual with a web edition warns that the PDF's QR codes still open `web.base`: they work only once a full build's web edition is published there.
 
 ## 5. What it makes
 
@@ -100,11 +100,13 @@ It stops at the first stage that fails and names it (`stopped at: 5/9 pictures`)
 | `build/clips/<lang>/<id>.gif`, `.mp4` | Each clip, to share on its own |
 | `build/shots/<lang>/<id>.png` | Each screenshot at full resolution |
 
-Seen: the demo's books are 11 A5 pages and 1.2 MB each; its clip is a 40 KB MP4 and a 396 KB GIF.
+Each build leaves only what it made: a picture no page shows leaves `build/web/<lang>/media`, a manual whose web edition is off has no `build/web`, the root page links only the languages built, and a renamed app leaves one PDF per language.
+
+Seen: the demo's books are 11 A5 pages and 1.2 MB each; its clip is a 40 KB MP4 and a 396 KB GIF. The budgets: a book up to 10 MB (it travels by email and messaging apps), a clip's GIF up to 2 MB and its MP4 up to 1 MB.
 
 ## 6. PDF, and why not GIFs in it
 
-- The PDF is built with WeasyPrint as PDF/UA-1: tagged, with a structure tree, bookmarks from the headings, alt text on every picture, the title and language set, fonts embedded.
+- The PDF is built with WeasyPrint as PDF/UA-1: tagged, with a structure tree, bookmarks from the headings, alt text on every picture, the title and language set, fonts embedded. A WeasyPrint too old for PDF/UA writes an untagged PDF and says so; `setup.sh` installs one that tags it.
 - Research: in a PDF, an animated GIF shows its first frame in Acrobat and is frozen in browser viewers; embedded video plays only in desktop Acrobat and never on mobile; PDF 2.0 deprecates movie annotations. Staff who read on a phone or get the file by WhatsApp would see a still picture with nothing to say it moves.
 - So each clip becomes a strip of its frames, read left to right, with the tap marked in each; with a web edition, a QR code and a short link open the clip itself. Without one, the GIFs and MP4s ship as files beside the PDF.
 - When someone asks for "GIFs inside the PDF", say this plainly and offer the strip and the web edition.

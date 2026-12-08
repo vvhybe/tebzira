@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const skill = join(here, '..', 'skills', 'user-manual');
 const manifest = await import(join(skill, 'scripts', 'manifest.mjs'));
-const { loadManual, flatten, checkManual, checkShots, pageRefs, checkRefs, resolveTarget } = manifest;
+const { loadManual, flatten, checkManual, checkShots, pageRefs, checkRefs, resolveTarget, checkAll } = manifest;
 
 const catalogues = {
   en: { app: { title: 'Calculator' }, key: { one: { label: '1', name: 'One' }, equals: { label: '=', name: 'Equals' } }, history: { open: 'History' } },
@@ -229,6 +229,48 @@ test('pageRefs finds shots and clips in order', () => {
   assert.deepEqual(pageRefs(md), { shots: ['one', 'three'], clips: ['two'] });
 });
 
+test('pageRefs finds a picture with a title or brackets in its alt text', () => {
+  const md = '![The total](shot:one "After step 2")\n![The [AC] key](clip:two)';
+  assert.deepEqual(pageRefs(md), { shots: ['one'], clips: ['two'] });
+});
+
+test('a clock must be a date and time like 2026-06-13T08:30:00', () => {
+  has(allErrors(({ s }) => { s.clock = '15 Jan 2026'; }), 'clock "15 Jan 2026" must be a date and time');
+  has(allErrors(({ s }) => { s.clock = '2026-06-13'; }), 'clock "2026-06-13" must be a date and time');
+  assert.deepEqual(allErrors(({ s }) => { s.clock = '2026-06-13T08:30'; }), []);
+});
+
+test('a malformed shot is an error, not a crash', () => {
+  has(allErrors(({ s }) => { s.shots.push(null); }), 'shot 2 must be an object');
+  has(allErrors(({ s }) => { s.shots[0].highlight = { target: { role: 'button', name: 'key.one.name' } }; }), 'shot first-sum-1: highlight must be a list');
+  has(allErrors(({ s }) => { s.shots[0].mask = 'key.one.name'; }), 'shot first-sum-1: mask must be a list');
+  has(allErrors(({ s }) => { s.clips.push('reuse'); }), 'clip 2 must be an object');
+});
+
+// Warnings from every check over one manual folder.
+function allWarnings(tweak) {
+  const { dir, file } = makeManual(tweak);
+  try {
+    return checkAll(file).warnings;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('a device scale under 2 is a warning: the pictures print soft', () => {
+  has(allWarnings(({ s }) => { s.device.scale = 1; }), 'device.scale 1');
+  assert.ok(!allWarnings(() => {}).some((w) => w.includes('device.scale')));
+});
+
+test('a shot or clip no page shows is a warning', () => {
+  const warnings = allWarnings(({ s, pages }) => {
+    s.shots.push({ id: 'spare', route: '', actions: [] });
+    for (const lang of ['en', 'fr']) pages[lang]['first-sum'] = `${page}\n![Adding up](clip:reuse)\n`;
+  });
+  has(warnings, 'shot "spare"');
+  assert.ok(!warnings.some((w) => w.includes('"first-sum-1"') || w.includes('"reuse"')), warnings.join('\n'));
+});
+
 test('resolveTarget maps key names per language', () => {
   const { dir, file } = makeManual();
   try {
@@ -338,6 +380,17 @@ test('alert markers are not French punctuation', () => {
   assert.equal(fixTypography('> [!IF] « Erreur »', 'fr'), '> [!IF] «\u00A0Erreur\u00A0»');
 });
 
+test('a table alignment row is not French punctuation', () => {
+  const table = '| Mot | Ce qu’il veut dire |\n| :--- | ---: |\n| AC | Efface tout |';
+  assert.equal(fixTypography(table, 'fr'), table);
+  assert.ok(!ruleIds(`# Les mots de ce guide\n\n${table}\n`, 'fr', 'glossary').includes('fr-typography'));
+});
+
+test('a bare web address keeps its question mark and colon', () => {
+  const line = 'Ouvrez exemple.fr/guide?lang=fr ou www.exemple.fr:8080/aide sur votre téléphone.';
+  assert.equal(fixTypography(line, 'fr'), line);
+});
+
 test('fr-typography flags a plain space before a colon', () => {
   assert.ok(ruleIds(jobFr('Effacer un calcul', 'Le total : 42.'), 'fr').includes('fr-typography'));
   assert.ok(!ruleIds(jobFr('Effacer un calcul', 'Le total : 42.'), 'fr').includes('fr-typography'));
@@ -431,7 +484,7 @@ test('a no-break space matches a plain one', () => {
 });
 
 // ---- capture.mjs, without a browser ----
-const { capture, resolvePlaywright, CaptureError } = await import(join(skill, 'scripts', 'capture.mjs'));
+const { capture, resolvePlaywright, serveStatic, CaptureError } = await import(join(skill, 'scripts', 'capture.mjs'));
 
 test('capture refuses a language that is not a code', async () => {
   const { dir, file } = makeManual(({ m }) => { m.messages['../x'] = 'messages/en.json'; });
@@ -529,4 +582,203 @@ test('build.sh names the stage that failed', () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('recordings are the clips shots.json lists, in the exact languages asked', async () => {
+  const { recordings } = await import(join(skill, 'scripts', 'encode.mjs'));
+  const { dir, file } = makeManual(({ m }) => { m.languages = ['en', 'fr']; });
+  try {
+    for (const [lang, id] of [['en', 'reuse'], ['fr', 'reuse'], ['en-GB', 'reuse'], ['en', 'dropped']]) {
+      mkdirSync(join(dir, 'build', 'clips', lang), { recursive: true });
+      writeFileSync(join(dir, 'build', 'clips', lang, `${id}.webm`), 'x');
+    }
+    const at = (lang) => join(dir, 'build', 'clips', lang, 'reuse.webm');
+    assert.deepEqual(recordings(file, 'en'), [at('en')], 'not en-GB, not a clip shots.json no longer lists');
+    assert.deepEqual(recordings(file), [at('en'), at('fr')], "every language manual.json names, and only those");
+    assert.deepEqual(recordings(file, 'de'), []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// ---- build.sh end to end, with the skill's own Python (skipped where setup.sh has not run) ----
+const { existsSync, chmodSync } = await import('node:fs');
+const { homedir } = await import('node:os');
+const skillPython = join(process.env.USER_MANUAL_CACHE ?? join(homedir(), '.cache', 'user-manual'), 'venv', 'bin', 'python');
+const needsVenv = existsSync(skillPython) ? false : 'the skill\'s Python: run skills/user-manual/scripts/setup.sh';
+
+// Stand-in programs on PATH: each logs its arguments, then runs `body`.
+function fakeBin(programs) {
+  const bin = mkdtempSync(join(tmpdir(), 'um-bin-'));
+  for (const [name, body] of Object.entries(programs)) {
+    writeFileSync(join(bin, name), `#!/usr/bin/env bash\necho "$*" >> "${bin}/${name}.log"\n${body}\n`);
+    chmodSync(join(bin, name), 0o755);
+  }
+  return { bin, log: (name) => (existsSync(join(bin, `${name}.log`)) ? readFileSync(join(bin, `${name}.log`), 'utf8') : '') };
+}
+
+// A manual in English only, that passes the writing checks.
+const englishOnly = ({ m, pages, cats }) => {
+  m.languages = ['en'];
+  m.messages = { en: 'messages/en.json' };
+  delete pages.fr;
+  delete cats.fr;
+  pages.en['first-sum'] = `${page}\n![Adding up](clip:reuse)\n`;
+};
+
+function buildShWith(bin, args) {
+  return spawnSync('bash', [buildSh, ...args], { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
+}
+
+test('build.sh encodes the clips shots.json lists, in the language asked and no other', { skip: needsVenv }, () => {
+  const { dir, file } = makeManual(englishOnly);
+  const fake = fakeBin({ ffmpeg: 'exit 0', gifski: 'exit 0' });
+  try {
+    for (const [lang, id] of [['en', 'reuse'], ['en-GB', 'reuse'], ['en', 'dropped']]) {
+      mkdirSync(join(dir, 'build', 'clips', lang), { recursive: true });
+      writeFileSync(join(dir, 'build', 'clips', lang, `${id}.webm`), 'x');
+    }
+    const r = buildShWith(fake.bin, [file, '--lang', 'en', '--no-capture', '--no-pdf']);
+    assert.match(r.stdout, /== 6\/9 clips/, r.stderr);
+    const encoded = fake.log('ffmpeg');
+    assert.match(encoded, /clips\/en\/reuse\.webm/);
+    assert.doesNotMatch(encoded, /en-GB/);
+    assert.doesNotMatch(encoded, /dropped/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    rmSync(fake.bin, { recursive: true, force: true });
+  }
+});
+
+// A manual build.sh can print from pictures already captured: English, one shot, no clip.
+function printableManual({ web = false } = {}) {
+  const made = makeManual((parts) => {
+    englishOnly(parts);
+    parts.pages.en['first-sum'] = page;
+    parts.s.clips = [];
+    parts.m.web = web ? { enabled: true, base: 'https://example.com/manual/' } : { enabled: false };
+  });
+  const shots = join(made.dir, 'build', 'shots', 'en');
+  mkdirSync(shots, { recursive: true });
+  const r = spawnSync(skillPython, ['-c', 'import sys; from PIL import Image; Image.new("RGB", (390, 844), (240, 240, 240)).save(sys.argv[1])', join(shots, 'first-sum-1.png')]);
+  assert.equal(r.status, 0, String(r.stderr));
+  writeFileSync(join(shots, 'first-sum-1.json'), JSON.stringify({
+    width: 390, height: 844, scale: 1, highlights: [{ n: 1, x: 20, y: 40, w: 100, h: 50 }], masks: [],
+  }));
+  return made;
+}
+
+test('build.sh stops when veraPDF cannot check the PDF', { skip: needsVenv }, () => {
+  const { dir, file } = printableManual();
+  const fake = fakeBin({ verapdf: 'echo "Error: Unable to access jarfile"; exit 1' });
+  try {
+    const r = buildShWith(fake.bin, [file, '--no-capture', '--no-clips']);
+    assert.notEqual(r.status, 0, r.stdout);
+    assert.match(r.stderr, /veraPDF could not check/);
+    assert.match(r.stderr, /stopped at: 8\/9 accessibility/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    rmSync(fake.bin, { recursive: true, force: true });
+  }
+});
+
+test('build.sh goes on when veraPDF passes the PDF', { skip: needsVenv }, () => {
+  const { dir, file } = printableManual();
+  const fake = fakeBin({ verapdf: 'echo "PASS ${@: -1}"' });
+  try {
+    const r = buildShWith(fake.bin, [file, '--no-capture', '--no-clips']);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /calculator-manual-en\.pdf/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+    rmSync(fake.bin, { recursive: true, force: true });
+  }
+});
+
+test('build.sh --no-clips warns that the PDF still points at the published web edition', { skip: needsVenv }, () => {
+  const off = printableManual();
+  const on = printableManual({ web: true });
+  const fake = fakeBin({ verapdf: 'echo "PASS ${@: -1}"' });
+  try {
+    const quiet = buildShWith(fake.bin, [off.file, '--no-capture', '--no-clips']);
+    assert.doesNotMatch(quiet.stderr, /QR code/);
+    const r = buildShWith(fake.bin, [on.file, '--no-capture', '--no-clips']);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stderr, /QR codes open https:\/\/example\.com\/manual\//);
+  } finally {
+    for (const d of [off.dir, on.dir, fake.bin]) rmSync(d, { recursive: true, force: true });
+  }
+});
+
+// ---- capture.mjs's static server ----
+
+test('the static server answers only on this computer', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'um-serve-'));
+  try {
+    for (const host of ['0.0.0.0', '192.168.1.5']) {
+      const refused = await serveStatic(root, new URL(`http://${host}:0/`)).then((server) => { server.close(); return null; }, (e) => e);
+      assert.ok(refused instanceof CaptureError, `${host}: ${refused?.message ?? 'served to the network'}`);
+      assert.match(refused.message, /127\.0\.0\.1 or localhost/);
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('the static server keeps hidden files to itself', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'um-serve-'));
+  writeFileSync(join(root, 'index.html'), '<p>app</p>');
+  writeFileSync(join(root, '.env'), 'SECRET=1');
+  mkdirSync(join(root, '.git'));
+  writeFileSync(join(root, '.git', 'config'), '[core]');
+  const server = await serveStatic(root, new URL('http://127.0.0.1:0/'));
+  try {
+    const at = `http://127.0.0.1:${server.address().port}`;
+    assert.equal((await fetch(`${at}/`)).status, 200);
+    assert.equal((await fetch(`${at}/.env`)).status, 404);
+    assert.equal((await fetch(`${at}/.git/config`)).status, 404);
+    assert.equal((await fetch(`${at}/%2Eenv`)).status, 404);
+  } finally {
+    server.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+// ---- encode.mjs's size budget, with a stand-in ffmpeg that writes files of a set size ----
+function encodeWithSizes({ gif, mp4 }) {
+  const fake = fakeBin({
+    ffmpeg: `[ "$1" = -version ] && exit 0
+out="\${@: -1}"
+case "$out" in *.gif) n=${gif} ;; *.mp4) n=${mp4} ;; *) n=10 ;; esac
+head -c "$n" /dev/zero > "$out"`,
+    gifski: `[ "$1" = --version ] && exit 0
+while [ $# -gt 0 ]; do [ "$1" = -o ] && out="$2"; shift; done
+head -c ${gif} /dev/zero > "$out"`,
+  });
+  const dir = mkdtempSync(join(tmpdir(), 'um-clip-'));
+  writeFileSync(join(dir, 'reuse.webm'), 'x');
+  const r = spawnSync(process.execPath, [join(skill, 'scripts', 'encode.mjs'), join(dir, 'reuse.webm')], {
+    encoding: 'utf8', env: { ...process.env, PATH: `${fake.bin}:${process.env.PATH}` },
+  });
+  rmSync(dir, { recursive: true, force: true });
+  rmSync(fake.bin, { recursive: true, force: true });
+  return r;
+}
+
+test('a clip within budget encodes', () => {
+  const r = encodeWithSizes({ gif: 400_000, mp4: 40_000 });
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('a GIF over 2 MB stops the build and says how to fix it', () => {
+  const r = encodeWithSizes({ gif: 2_500_000, mp4: 40_000 });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /reuse\.gif is 2\.5 MB, over the 2 MB a clip's GIF may weigh/);
+  assert.match(r.stderr, /split the clip/);
+});
+
+test('an MP4 over 1 MB stops the build', () => {
+  const r = encodeWithSizes({ gif: 400_000, mp4: 1_200_000 });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /reuse\.mp4 is 1\.2 MB, over the 1 MB/);
 });

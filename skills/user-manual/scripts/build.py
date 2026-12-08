@@ -191,6 +191,8 @@ class Ctx:
 
 # A language is a folder name in build/ and an HTML lang: a code like "fr" or "pt-BR", nothing else.
 LANGUAGE_CODE = re.compile(r"[a-z]{2,3}(-[A-Za-z0-9]{2,8})*")
+COLOUR = re.compile(r"#[0-9A-Fa-f]{6}")
+PDF_BUDGET_MB = 10  # a book this light travels by email and messaging apps
 BRAND_TYPES = {"logo": {".svg", ".png", ".jpg", ".jpeg", ".webp"}, "fonts": {".ttf", ".otf", ".woff", ".woff2"}}
 
 
@@ -237,6 +239,10 @@ def load_manual(manual_path) -> tuple[dict, Path, dict]:
         raise BuildError(f"{path}: {e}") from e
     for lang in manual.get("languages") or []:
         _language(lang)
+    for key in ("accent", "ink", "paper"):  # they go into a <style> as they are
+        value = (manual.get("brand") or {}).get(key)
+        if value is not None and not (isinstance(value, str) and COLOUR.fullmatch(value)):
+            raise BuildError(f'brand.{key} must be a colour like "#C2410C"')
     shots_path = path.parent / "shots.json"
     shots = json.loads(shots_path.read_text(encoding="utf-8")) if shots_path.exists() else {}
     return manual, path.parent, shots
@@ -641,6 +647,12 @@ def _font_faces(ctx: Ctx) -> str:
     return "\n".join(faces)
 
 
+def _css_string(text: str) -> str:
+    """Text as a CSS string inside a <style> element: quotes, backslashes and "<" escaped."""
+    escaped = text.replace("\\", "\\\\").replace('"', '\\"').replace("<", "\\3c ").replace("\n", "\\a ")
+    return f'"{escaped}"'
+
+
 def page_css(ctx: Ctx) -> str:
     """The brand's colours and the page geometry, written after manual.css."""
     c = ctx.colours
@@ -661,7 +673,7 @@ def page_css(ctx: Ctx) -> str:
   size: {g["name"]};
   margin: {g["top"]}mm {g["outer"]}mm {g["bottom"]}mm {g["inner"]}mm;
   @top-left {{ content: string(chapter, first-except); {folio} vertical-align: bottom; padding-bottom: 5mm; }}
-  @top-right {{ content: "{ctx.app.replace('"', "")}"; {folio} vertical-align: bottom; padding-bottom: 5mm; }}
+  @top-right {{ content: {_css_string(ctx.app)}; {folio} vertical-align: bottom; padding-bottom: 5mm; }}
 }}
 @page :left {{ margin-left: {g["outer"]}mm; margin-right: {g["inner"]}mm;
   @bottom-left {{ content: counter(page); {folio} font-variant-numeric: tabular-nums; }} }}
@@ -831,11 +843,25 @@ def write_pdf(html_path: Path, pdf_path: Path, roots) -> None:
     from weasyprint import HTML
 
     doc = HTML(filename=str(html_path), base_url=str(html_path.parent) + "/", url_fetcher=safe_fetcher(roots))
-    try:
+    if pdf_ua_supported():
         doc.write_pdf(str(pdf_path), pdf_variant="pdf/ua-1")
-    except (ValueError, TypeError) as e:  # a WeasyPrint without PDF/UA: an untagged PDF beats none
-        print(f"warning: PDF/UA not available ({e}); writing an untagged PDF", file=sys.stderr)
+    else:  # an older WeasyPrint: an untagged PDF beats none
+        print("warning: this WeasyPrint cannot write PDF/UA; writing an untagged PDF. "
+              "Run setup.sh for a WeasyPrint that tags it.", file=sys.stderr)
         doc.write_pdf(str(pdf_path))
+
+
+def pdf_ua_supported() -> bool:
+    try:
+        from weasyprint.pdf import VARIANTS
+    except ImportError:
+        return False
+    return "pdf/ua-1" in VARIANTS
+
+
+def cited_clips(pages) -> list[str]:
+    """The clips the pages show: ![alt](clip:<id>), with or without a title after the id."""
+    return sorted({m for md in pages for m in re.findall(r"\]\(clip:([^)\s]+)", md)})
 
 
 def encode_clips(ctx: Ctx, clip_ids) -> None:
@@ -870,9 +896,14 @@ def _copy_web_media(ctx: Ctx, media: Path) -> None:
                     dest, "WEBP", quality=82, method=6)
         else:
             shutil.copy2(source, dest)
+    kept = set(ctx.copies.values())
+    for old in media.iterdir():  # a picture no page shows any more is not published
+        if old.is_file() and old.name not in kept:
+            old.unlink()
 
 
 def _web_root(out: Path, languages) -> None:
+    languages = [lang for lang in languages if (out / lang / "index.html").exists()]
     links = "".join(f'<li><a href="{lang}/" hreflang="{lang}" lang="{lang}">{LANGUAGE_NAMES.get(lang, lang)}</a></li>'
                     for lang in languages)
     refresh = f'<meta http-equiv="refresh" content="0; url={languages[0]}/"/>' if len(languages) == 1 else ""
@@ -892,10 +923,11 @@ def build(manual_path, lang: str, *, pdf: bool = True, web=None, clips: bool = T
         raise BuildError(f"brand.accent {accent} has a contrast of {check_accent(accent):.2f}:1 with white; "
                          "highlights need 3:1 or more, so pick a darker accent")
     web = ctx.web_on if web is None else web
+    if not ctx.web_on:  # the manual has no web edition: publish nothing left from when it had one
+        shutil.rmtree(ctx.out / "web", ignore_errors=True)
     pages = list(_pages(ctx))
     if clips:
-        cited = sorted({m for _, _, md in pages for m in re.findall(r"\]\(clip:([^)\s]+)\)", md)})
-        encode_clips(ctx, cited)
+        encode_clips(ctx, cited_clips(md for _, _, md in pages))
 
     written = {}
     ctx.html_dir.mkdir(parents=True, exist_ok=True)
@@ -906,6 +938,13 @@ def build(manual_path, lang: str, *, pdf: bool = True, web=None, clips: bool = T
         name = slug(ctx.app) or "app"
         target = ctx.html_dir / f"{name}-manual-{lang}.pdf"
         write_pdf(book, target, [ctx.dir, ASSETS, *brand])
+        for old in ctx.html_dir.glob(f"*-manual-{lang}.pdf"):  # the book from before the app was renamed
+            if old != target:
+                old.unlink()
+        mb = target.stat().st_size / 1e6
+        if mb > PDF_BUDGET_MB:
+            raise BuildError(f"{target.name} is {mb:.1f} MB, over the {PDF_BUDGET_MB} MB a book may weigh to travel by email "
+                             "and messaging apps; crop the big pictures to the part each step is about")
         written["pdf"] = str(target)
 
     if web:

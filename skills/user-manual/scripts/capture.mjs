@@ -6,7 +6,7 @@
 //   clips  -> <out>/clips/<lang>/<id>.webm, <id>-<k>.png + .json { ..., tap }, <id>.json { frames, duration_ms }
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
-import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -81,8 +81,13 @@ const TYPES = {
 };
 
 // A static server for manual.serve, bound to app_url's host and port. Paths never leave the root.
+const LOOPBACK = new Set(['127.0.0.1', 'localhost', '[::1]', '::1']);
+
 export function serveStatic(root, url) {
   const base = resolve(root);
+  if (!LOOPBACK.has(url.hostname)) {
+    return Promise.reject(new CaptureError(`app_url's host is ${url.hostname}: the app folder is served to this computer only; use 127.0.0.1 or localhost`));
+  }
   return new Promise((ok, fail) => {
     const server = createServer((req, res) => {
       let path;
@@ -95,6 +100,10 @@ export function serveStatic(root, url) {
       let file = normalize(join(base, path));
       if (file !== base && !file.startsWith(base + sep)) {
         res.writeHead(403).end();
+        return;
+      }
+      if (file.slice(base.length).split(sep).some((part) => part.startsWith('.'))) {
+        res.writeHead(404).end('not found'); // .env, .git: never part of the app the pictures show
         return;
       }
       if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
@@ -260,8 +269,12 @@ class Session {
     const where = `clip ${clip.id} (${this.lang})`;
     const accent = this.manual.brand?.accent ?? '#C2410C';
     const { context, page } = await this.open(false);
-    const dir = join(this.out, 'clips', this.lang);
-    mkdirSync(dir, { recursive: true });
+    const out = join(this.out, 'clips', this.lang);
+    mkdirSync(out, { recursive: true });
+    // Every file goes to a hidden folder first, and into place only once the clip is good:
+    // a clip that fails, or runs too long, leaves the last good one as it was.
+    const dir = mkdtempSync(join(out, `.${clip.id}-`));
+    let made = null;
     try {
       await page.goto(this.url(clip.route), { waitUntil: 'load' });
       await this.settle(page);
@@ -301,10 +314,16 @@ class Session {
       await page.screencast.stop();
       writeFileSync(join(dir, `${clip.id}.json`), `${JSON.stringify({ frames: k, duration_ms: ms, video: `${clip.id}.webm` }, null, 2)}\n`);
       if (ms > MAX_CLIP_MS) throw new CaptureError(`${where}: runs ${(ms / 1000).toFixed(1)} s; split it so each clip stays under ${MAX_CLIP_MS / 1000} s`);
-      return { frames: k, duration_ms: ms };
+      made = { frames: k, duration_ms: ms };
     } finally {
-      await context.close();
+      await context.close(); // the recording is whole once its page is closed
+      try {
+        if (made) for (const f of readdirSync(dir)) renameSync(join(dir, f), join(out, f));
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
     }
+    return made;
   }
 }
 

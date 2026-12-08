@@ -13,7 +13,10 @@ const ACTIONS = ['tap', 'type', 'wait', 'goto'];
 const PAGE_SIZES = ['A4', 'A5', 'letter'];
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 const COLOUR = /^#[0-9a-f]{6}$/i;
-const REF = /!\[[^\]]*\]\((shot|clip):([^)\s]+)\)/g;
+// ![alt](shot:<id>) or ![alt](clip:<id> "title"); the alt text may hold [brackets].
+const REF = /!\[(?:[^[\]]|\[[^[\]]*\])*\]\((shot|clip):([^)\s]+)(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)/g;
+// A capture clock: a date and a time, like 2026-06-13T08:30:00, with an optional offset.
+const CLOCK = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/;
 // A language is a folder name in build/ and an HTML lang: a code like "fr" or "pt-BR", nothing else.
 export const LANGUAGE_CODE = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
 const BRAND_TYPES = { logo: ['.svg', '.png', '.jpg', '.jpeg', '.webp'], fonts: ['.ttf', '.otf', '.woff', '.woff2'] };
@@ -181,7 +184,10 @@ export function checkShots(shots, { manual: m, messages }) {
     errors.push('device needs a whole-number width and height');
   }
   if (d.scale !== undefined && !(typeof d.scale === 'number' && d.scale >= 1 && d.scale <= 4)) errors.push('device.scale must be between 1 and 4');
-  if (shots.clock != null && Number.isNaN(Date.parse(shots.clock))) errors.push(`clock "${shots.clock}" is not a date`);
+  else if (typeof d.scale === 'number' && d.scale < 2) warnings.push(`device.scale ${d.scale}: pictures print soft below 2; use 3 for phones`);
+  if (shots.clock != null && !(typeof shots.clock === 'string' && CLOCK.test(shots.clock) && !Number.isNaN(Date.parse(shots.clock)))) {
+    errors.push(`clock "${shots.clock}" must be a date and time like "2026-06-13T08:30:00"`);
+  }
   if (shots.timezone !== undefined) {
     try {
       new Intl.DateTimeFormat('en', { timeZone: shots.timezone });
@@ -213,7 +219,11 @@ export function checkShots(shots, { manual: m, messages }) {
       errors.push(`${kind}s must be a list`);
       continue;
     }
-    for (const s of list) {
+    for (const [i, s] of list.entries()) {
+      if (!isObject(s)) {
+        errors.push(`${kind} ${i + 1} must be an object with an id`);
+        continue;
+      }
       if (!isText(s.id) || !ID.test(s.id)) {
         errors.push(`${kind} id "${s.id}" must use a-z, 0-9 and -`);
         continue;
@@ -257,19 +267,23 @@ export function checkShots(shots, { manual: m, messages }) {
         continue;
       }
       if (Array.isArray(actions) && actions.some((a) => isObject(a) && a.frame)) warnings.push(`${where}: frame marks only matter in clips`);
+      for (const key of ['highlight', 'mask']) {
+        if (s[key] !== undefined && !Array.isArray(s[key])) errors.push(`${where}: ${key} must be a list`);
+      }
+      if (s.crop != null && !isObject(s.crop)) errors.push(`${where}: crop must be an object with a target`);
       const marks = new Set();
-      for (const h of s.highlight ?? []) {
+      for (const h of Array.isArray(s.highlight) ? s.highlight : []) {
         target(where, h?.target);
         if (h?.n === undefined) continue;
         if (!(Number.isInteger(h.n) && h.n > 0)) errors.push(`${where}: highlight number must be a whole number from 1`);
         else if (marks.has(h.n)) errors.push(`${where}: highlight number ${h.n} is used twice`);
         marks.add(h.n);
       }
-      if (s.crop != null) {
+      if (isObject(s.crop)) {
         target(where, s.crop.target);
         if (s.crop.pad !== undefined && !(Number.isFinite(s.crop.pad) && s.crop.pad >= 0)) errors.push(`${where}: crop.pad must be 0 or more`);
       }
-      for (const t of s.mask ?? []) target(where, t);
+      for (const t of Array.isArray(s.mask) ? s.mask : []) target(where, t);
     }
   }
   return { errors, warnings };
@@ -285,8 +299,8 @@ export function pageRefs(markdown) {
 export function checkRefs({ manual: m, dir }, shots) {
   const errors = [];
   const ids = {
-    shot: new Set((shots.shots ?? []).map((s) => s.id)),
-    clip: new Set((shots.clips ?? []).map((c) => c.id)),
+    shot: new Set((Array.isArray(shots.shots) ? shots.shots : []).filter(isObject).map((s) => s.id)),
+    clip: new Set((Array.isArray(shots.clips) ? shots.clips : []).filter(isObject).map((c) => c.id)),
   };
   for (const lang of Array.isArray(m.languages) ? m.languages : []) {
     for (const { id } of pageList(m)) {
@@ -313,13 +327,37 @@ export function resolveTarget(t, flatMessages) {
   return { role: t.role, name };
 }
 
+// Shots and clips no page shows (nor the cover): captured on every build for nothing.
+export function unusedShots({ manual: m, dir }, shots) {
+  const cited = new Set(m.cover_shot != null ? [`shot:${m.cover_shot}`] : []);
+  for (const lang of Array.isArray(m.languages) ? m.languages : []) {
+    for (const { id } of pageList(m)) {
+      const file = join(dir, lang, `${id}.md`);
+      if (!existsSync(file)) continue;
+      const refs = pageRefs(readFileSync(file, 'utf8'));
+      for (const kind of ['shot', 'clip']) for (const ref of refs[`${kind}s`]) cited.add(`${kind}:${ref}`);
+    }
+  }
+  const warnings = [];
+  for (const [kind, list] of [['shot', shots.shots], ['clip', shots.clips]]) {
+    for (const s of Array.isArray(list) ? list : []) {
+      if (isObject(s) && isText(s.id) && !cited.has(`${kind}:${s.id}`)) warnings.push(`${kind} "${s.id}" is in shots.json but no page shows it; it is captured on every build`);
+    }
+  }
+  return warnings;
+}
+
 // Every check, as the build runs them before taking a single picture.
 export function checkAll(path) {
   const L = loadManual(path);
   const shots = loadShots(L.dir);
   const a = checkManual(L);
   const b = checkShots(shots, L);
-  return { L, shots, errors: [...a.errors, ...b.errors, ...checkRefs(L, shots)], warnings: [...a.warnings, ...b.warnings] };
+  return {
+    L, shots,
+    errors: [...a.errors, ...b.errors, ...checkRefs(L, shots)],
+    warnings: [...a.warnings, ...b.warnings, ...unusedShots(L, shots)],
+  };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

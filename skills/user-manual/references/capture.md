@@ -56,8 +56,8 @@ One file beside `manual.json`. A minimal one:
 
 | Field | Meaning |
 | --- | --- |
-| `device` | The viewport in CSS pixels, the pixel ratio (`scale`, 2 or 3), and `mobile` (touch, no cursor). Phone apps: 390×844 at 3. Desk apps: 1280×800 at 2 |
-| `clock`, `timezone` | The frozen instant every capture runs at (demo-world.md § 4) |
+| `device` | The viewport in CSS pixels, the pixel ratio (`scale`, 2 or 3; under 2 is a warning, because the pictures print soft), and `mobile` (touch, no cursor). Phone apps: 390×844 at 3. Desk apps: 1280×800 at 2 |
+| `clock`, `timezone` | The frozen instant every capture runs at, a date and time like `2026-06-13T08:30:00` (demo-world.md § 4) |
 | `id` | a-z, 0-9 and `-`; unique across shots and clips. Pages cite it as `shot:<id>` or `clip:<id>` |
 | `route` | The path from `app_url`; `{lang}` becomes the language being captured |
 | `actions` | What a member of staff does to reach the state: `tap`, `type` (text), `wait` (ms, up to 10000), `goto` (a route) |
@@ -67,7 +67,7 @@ One file beside `manual.json`. A minimal one:
 | `before` (clips) | Actions run off camera: the recording starts where the job starts |
 | `frame` (clip actions) | Take a frame for the printed strip just before this action. 2 or 3 marks; the result frame is added |
 
-`node <skill>/scripts/manifest.mjs docs/manual/manual.json` checks both files, every target's message key in every language, and every picture a page cites.
+`node <skill>/scripts/manifest.mjs docs/manual/manual.json` checks both files, every target's message key in every language, and every picture a page cites. It warns about a shot or clip no page shows: it is still captured on every build.
 
 ## 3. Targets
 
@@ -93,10 +93,10 @@ One file beside `manual.json`. A minimal one:
 ## 5. Clips
 
 - Research: keep clips under 20 seconds, with 2 to 4 actions, a hold of 1 to 2 seconds before each tap and on the result, and no sound (MDN; Splunk).
-- The capture records the screen with Playwright's screencast, holds 1.2 s before each action and on the result, shows an accent tap mark on phones (a pointer on desks), and refuses a clip over 20 s.
+- The capture records the screen with Playwright's screencast, holds 1.2 s before each action and on the result, shows an accent tap mark on phones (a pointer on desks), and refuses a clip over 20 s. A clip's files go into place only once it is whole, so a clip that fails leaves the last good one.
 - Use `before` to set the scene off camera: earlier sums in the history, a filled basket, a signed-in user. Seen: the demo's reuse clip spent 10 of its 17 seconds typing the sum it reused; with `before`, it runs 5.6 s.
 - Mark 2 or 3 actions with `"frame": true`: each gives a frame taken just before it, with the tap marked; the result frame is added. In print, the frames become a strip read left to right.
-- Encoding (`scripts/encode.mjs`, run by the build): MP4 (H.264, for every browser), the WebM recording as a fallback, and a GIF for sharing on its own. gifski makes the GIF when installed; otherwise ffmpeg with a two-pass palette.
+- Encoding (`scripts/encode.mjs`, run by the build): MP4 (H.264, for every browser), the WebM recording as a fallback, and a GIF for sharing on its own. gifski makes the GIF when installed; otherwise ffmpeg with a two-pass palette. A GIF over 2 MB or an MP4 over 1 MB stops the build: split the clip.
 - Research: an animation that weighs 3.7 MB as a GIF is 551 KB as MP4 (web.dev); GIFs and video freeze or fail in almost every PDF viewer, so the PDF gets the frame strip and a QR code to the clip instead (build.md).
 
 ## 6. Running the capture
@@ -108,7 +108,7 @@ node <skill>/scripts/capture.mjs docs/manual/manual.json [--lang fr] [--only spl
 ```
 
 - It uses the app's own Playwright when the app has one (`playwright` or `@playwright/test`) at 1.65 or later, otherwise the copy `setup.sh` installs in `~/.cache/user-manual/node`. `USER_MANUAL_PLAYWRIGHT` overrides both. An older copy is passed over, because clips need `page.screencast`; with no recent copy anywhere, capture names the versions it found and asks for `setup.sh`.
-- With `serve` set in manual.json, it serves that folder itself at `app_url`; otherwise the app must already answer at `app_url`.
+- With `serve` set in manual.json, it serves that folder itself at `app_url`, on this computer only (127.0.0.1 or localhost) and never its hidden files (`.env`, `.git`); otherwise the app must already answer at `app_url`.
 - Outputs: `build/shots/<lang>/<id>.png` and `.json` (size, scale, highlight and mask boxes); `build/clips/<lang>/<id>.webm`, its frames `<id>-<k>.png` and `.json`, and `<id>.json` (frames, duration).
 
 ## 7. When it fails

@@ -265,6 +265,17 @@ class RenderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outside the manual"):
             fetch("https://example.com/tracker.png")
 
+    def test_the_pdf_reads_only_files_under_its_folders(self):
+        root = self.tmp.resolve()
+        inside = root / "build" / "shots" / "en" / "first-sum-1.png"
+        (root / "out").symlink_to("/etc")
+        self.assertTrue(build._allowed(inside.as_uri(), [root]))
+        self.assertTrue(build._allowed("data:image/png;base64,AAAA", [root]))
+        self.assertFalse(build._allowed("file:///etc/passwd", [root]))
+        self.assertFalse(build._allowed(f"file://{root}/en/../../../etc/passwd", [root]), "no climbing out")
+        self.assertFalse(build._allowed(f"file://{root}/out/passwd", [root]), "no link out")
+        self.assertFalse(build._allowed("https://example.com/tracker.png", [root]), "nothing from the network")
+
     def test_a_shot_named_like_a_clip_frame_keeps_its_own_picture_on_the_web(self):
         shots = json.loads((self.tmp / "shots.json").read_text())
         shots["shots"].append({"id": "reuse-1", "route": "", "actions": []})
@@ -286,6 +297,23 @@ class RenderTests(unittest.TestCase):
             self.assertEqual(im.size, (390, 844), "the clip's frame, not the shot")
         self.assertIn('<script src="../assets/web.js" defer></script>', page)
         self.assertTrue((Path(out["web"]).parents[1] / "assets" / "web.js").exists())
+
+    def test_clips_are_found_with_a_title_or_brackets_in_the_alt(self):
+        md = '![Adding [AC] up](clip:reuse "After step 2")\n![b](clip:other)\n![c](shot:keys)'
+        self.assertEqual(build.cited_clips([md]), ["other", "reuse"])
+
+    def test_brand_colours_must_be_colours_even_without_the_validator(self):
+        manual = json.loads(self.manual.read_text())
+        manual["brand"]["paper"] = "#FFFFFF;}</style><script>alert(1)</script><style>"
+        self.manual.write_text(json.dumps(manual))
+        with self.assertRaisesRegex(build.BuildError, r"brand\.paper"):
+            build.build(self.manual, "en", pdf=False, web=True, clips=False)
+
+    def test_the_app_name_cannot_end_the_style_element(self):
+        self.ctx.manual["app"] = 'Calc"} </style><script>alert(1)</script>'
+        css = build.page_css(self.ctx)
+        self.assertNotIn("</style>", css)
+        self.assertNotIn('Calc"}', css)
 
     def test_a_language_that_is_not_a_code_stops_the_build(self):
         escaped = f"../../escaped-{self.tmp.name}"  # build/<lang> would land beside the manual's folder
@@ -349,6 +377,37 @@ class RenderTests(unittest.TestCase):
         media = Path(out["web"]).parent / "media"
         self.assertTrue((media / "clip-reuse.mp4").exists())
         self.assertTrue(any(p.suffix == ".webp" for p in media.iterdir()))
+
+    def test_a_picture_no_page_shows_any_more_leaves_the_web_media(self):
+        out = build.build(self.manual, "en", pdf=False, web=True, clips=False)
+        media = Path(out["web"]).parent / "media"
+        (media / "shot-gone.webp").write_bytes(b"x")
+        build.build(self.manual, "en", pdf=False, web=True, clips=False)
+        self.assertFalse((media / "shot-gone.webp").exists())
+        self.assertTrue((media / "clip-reuse.mp4").exists())
+
+    def test_a_manual_without_a_web_edition_leaves_no_web_folder(self):
+        build.build(self.manual, "en", pdf=False, web=True, clips=False)
+        manual = json.loads(self.manual.read_text())
+        manual["web"] = {"enabled": False}
+        self.manual.write_text(json.dumps(manual))
+        build.build(self.manual, "en", pdf=False, clips=False)
+        self.assertFalse((self.tmp / "build" / "web").exists())
+
+    def test_turning_the_web_off_for_one_build_keeps_the_published_folder(self):
+        build.build(self.manual, "en", pdf=False, web=True, clips=False)
+        build.build(self.manual, "en", pdf=False, web=False, clips=False)
+        self.assertTrue((self.tmp / "build" / "web" / "en" / "index.html").exists())
+
+    def test_the_web_root_links_only_the_languages_built(self):
+        web = self.tmp / "web"
+        (web / "en").mkdir(parents=True)
+        (web / "en" / "index.html").write_text("<p>en</p>")
+        build._web_root(web, ["en", "fr"])
+        root = (web / "index.html").read_text()
+        self.assertIn('href="en/"', root)
+        self.assertNotIn('href="fr/"', root)
+        self.assertIn('url=en/', root, "one language built: the root goes straight to it")
 
 
 def pdf_figures(pdf_path):
@@ -431,6 +490,55 @@ class PdfTests(unittest.TestCase):
         figures = pdf_figures(out["pdf"])
         self.assertGreaterEqual(len(figures), 5, "cover, a shot, three clip frames, the QR codes")
         self.assertEqual([f for f in figures if not f[1].strip()], [], "PDF/UA: every figure has alt text")
+
+    def test_a_renamed_app_leaves_one_pdf_per_language(self):
+        manual_path = make_manual(self.tmp)
+        old = self.tmp / "build" / "en" / "adder-manual-en.pdf"
+        old.parent.mkdir(parents=True)
+        old.write_bytes(b"%PDF-old")
+        other = self.tmp / "build" / "en" / "notes.pdf"
+        other.write_bytes(b"%PDF-mine")
+        out = build.build(manual_path, "en", pdf=True, web=False, clips=False)
+        self.assertFalse(old.exists(), "the book from before the rename is gone")
+        self.assertTrue(Path(out["pdf"]).exists())
+        self.assertTrue(other.exists(), "a PDF that is not a manual stays")
+
+    def test_a_weasyprint_without_pdf_ua_writes_an_untagged_pdf_and_says_so(self):
+        import io
+        from contextlib import redirect_stderr
+        from unittest import mock
+
+        import pypdfium2 as pdfium
+        import pypdfium2.raw as raw
+        import weasyprint.pdf
+
+        err = io.StringIO()
+        with mock.patch.dict(weasyprint.pdf.VARIANTS), redirect_stderr(err):
+            del weasyprint.pdf.VARIANTS["pdf/ua-1"]
+            out = build.build(make_manual(self.tmp), "en", pdf=True, web=False, clips=False)
+        self.assertFalse(raw.FPDFCatalog_IsTagged(pdfium.PdfDocument(out["pdf"]).raw))
+        self.assertIn("PDF/UA", err.getvalue())
+
+    def test_a_fault_while_writing_a_tagged_pdf_is_not_hidden(self):
+        from unittest import mock
+
+        import weasyprint
+
+        def fails_when_tagged(doc, target, pdf_variant=None, **kw):
+            if pdf_variant:
+                raise ValueError("a fault inside WeasyPrint")
+            Path(target).write_bytes(b"%PDF-1.7 untagged")
+
+        with mock.patch.object(weasyprint.HTML, "write_pdf", autospec=True, side_effect=fails_when_tagged):
+            with self.assertRaises(ValueError):
+                build.build(make_manual(self.tmp), "en", pdf=True, web=False, clips=False)
+
+    def test_a_pdf_too_heavy_to_send_stops_the_build(self):
+        from unittest import mock
+
+        with mock.patch.object(build, "PDF_BUDGET_MB", 0.001):
+            with self.assertRaisesRegex(build.BuildError, r"calculator-manual-en\.pdf is [0-9.]+ MB, over the 0.001 MB"):
+                build.build(make_manual(self.tmp), "en", pdf=True, web=False, clips=False)
 
     def test_pdf_is_a4_for_desk_audience(self):
         import pypdfium2 as pdfium

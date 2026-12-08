@@ -33,8 +33,11 @@ const BANNED = {
 const DETERMINERS = new Set(['the', 'a', 'an', 'your', 'my', 'this', 'these', 'those', 'our', 'its', 'their', 'some']);
 
 // Parts of a line that are not the writer's prose: code, UI labels in bold, link and picture
-// targets, the "![" of a picture, alert markers like [!TIP], HTML, entities and bare URLs.
-const PROTECTED = /(`[^`]*`|\*\*[^*]+\*\*|\]\([^)]*\)|!\[|\[![A-Za-z]+\]|<[^>]+>|&[a-z]+;|&#\d+;|https?:\/\/\S+)/g;
+// targets, the "![" of a picture, alert markers like [!TIP], HTML, entities, URLs and bare web
+// addresses (exemple.fr/guide?lang=fr).
+const PROTECTED = /(`[^`]*`|\*\*[^*]+\*\*|\]\([^)]*\)|!\[|\[![A-Za-z]+\]|<[^>]+>|&[a-z]+;|&#\d+;|https?:\/\/\S+|[\w-]+(?:\.[\w-]+)+(?::\d+)?\/\S*)/g;
+// A table's alignment row, like | :--- | ---: |, is syntax, not prose.
+const TABLE_RULE = /^\s*\|?(\s*:?-{3,}:?\s*\|)+\s*(:?-{3,}:?)?\s*$/;
 const mask = (line) => line.replace(PROTECTED, MASK);
 
 function frenchSpacing(s) {
@@ -82,7 +85,7 @@ export function fixTypography(markdown, lang) {
     .split('\n')
     .map((line) => {
       if (/^\s*```/.test(line)) fenced = !fenced;
-      return fenced || /^\s*```/.test(line) ? line : fixLine(line);
+      return fenced || /^\s*```/.test(line) || TABLE_RULE.test(line) ? line : fixLine(line);
     })
     .join('\n');
 }

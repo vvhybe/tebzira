@@ -91,7 +91,7 @@ Read this at stage 9, once the build passes, and again at stage 10. Tags: **Rese
 
 - The PDF is tagged, has a title and a language, embeds its fonts, and has bookmarks. veraPDF passes when installed.
 - Every picture has alt text in the book’s language.
-- The PDF stays under 10 MB, so it travels by messaging apps and email.
+- The PDF stays under 10 MB, so it travels by messaging apps and email (the build stops above it).
 - The web edition reads at 390 px wide with no sideways scrolling, and respects reduced motion.
 - Research: tagged PDF with Figure alt text (PDF Association, W3C PDF1).
 

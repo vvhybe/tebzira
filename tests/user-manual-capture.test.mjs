@@ -3,7 +3,7 @@
 // Run: node --test tests/user-manual-capture.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -217,6 +217,47 @@ test('captures a clip: a video and its frames, the last one on the result', brow
       assert.ok(lastGifDelay(gif) >= 120, `the GIF holds on the result before it loops, got ${lastGifDelay(gif)} cs`);
       assert.equal(readFileSync(made.mp4).toString('latin1', 4, 8), 'ftyp');
     }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// The files of a clip captured before, which a failed capture must leave as they were.
+function lastGoodClip(dir) {
+  const out = join(dir, 'build', 'clips', 'en');
+  mkdirSync(out, { recursive: true });
+  const files = { 'reuse.webm': 'good video', 'reuse.json': '{"frames":1}', 'reuse-1.png': 'good frame', 'reuse-1.json': '{"tap":null}' };
+  for (const [name, body] of Object.entries(files)) writeFileSync(join(out, name), body);
+  return () => {
+    for (const [name, body] of Object.entries(files)) assert.ok(readFileSync(join(out, name)).equals(Buffer.from(body)), `${name} is the last good one`);
+    assert.deepEqual(readdirSync(out).filter((f) => f.startsWith('.')), [], 'no half-made clip is left behind');
+  };
+}
+
+test('a clip over 20 s stops the capture and keeps the last good clip', browser, async () => {
+  const wait = { wait: 10000 };
+  const clip = { id: 'reuse', route: '?lang={lang}', actions: [tap('one', { frame: true }), wait, wait, tap('two', { frame: true })] };
+  const dir = await demoManual({ shots: [], clips: [clip] });
+  try {
+    const unchanged = lastGoodClip(dir);
+    const r = run(dir, '--lang', 'en');
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /split it so each clip stays under 20 s/);
+    unchanged();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a clip whose button is gone keeps the last good clip', browser, async () => {
+  const clip = { id: 'reuse', route: '?lang={lang}', actions: [tap('one', { frame: true }), { tap: { role: 'button', text: 'Gone' }, frame: true }] };
+  const dir = await demoManual({ shots: [], clips: [clip] });
+  try {
+    const unchanged = lastGoodClip(dir);
+    const r = run(dir, '--lang', 'en');
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /Gone/);
+    unchanged();
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

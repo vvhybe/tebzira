@@ -67,7 +67,7 @@ Show the owner the job list at stage 3 and the contact sheets at stage 9, before
 - `scripts/lint.mjs <manual.json> [--fix]`: the prose rules; `--fix` corrects French spacing and apostrophes.
 - `scripts/labels.mjs <manual.json>`: every bold label exists in the app.
 - `scripts/capture.mjs <manual.json> [--lang xx] [--only id] [--out dir]`: stills and clips from the running app.
-- `scripts/encode.mjs <webm>...`: MP4 and GIF from a clip recording.
+- `scripts/encode.mjs <webm>...` or `--manual <manual.json> [--lang xx]`: MP4 and GIF from clip recordings, within their size budget.
 - `scripts/build.py <manual.json> [--lang xx] [--no-pdf] [--no-web] [--no-clips]`: the HTML, the tagged PDF and the web edition.
 - `scripts/contact_sheet.py <pdf> <png>`: every page on one image.
 - `assets/templates/`: a starting `manual.json` and `shots.json`.
