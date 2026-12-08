@@ -59,7 +59,7 @@ jobs:
       - name: Every user-manual test, none skipped
         shell: bash
         run: |
-          node --test tests/user-manual.test.mjs tests/user-manual-demo.test.mjs tests/user-manual-capture.test.mjs | tee node.log
+          node --test --test-reporter=spec tests/user-manual.test.mjs tests/user-manual-demo.test.mjs tests/user-manual-capture.test.mjs | tee node.log
           grep -q '^ℹ skipped 0$' node.log || { echo "a Node test was skipped: the tools above did not install"; exit 1; }
           ~/.cache/user-manual/venv/bin/python -m unittest tests/test_user_manual_build.py -v 2>&1 | tee py.log
           if grep -q 'skipped' py.log; then echo "a Python test was skipped: the tools above did not install"; exit 1; fi
