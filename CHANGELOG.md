@@ -17,6 +17,7 @@ All notable changes to the skills in this repository. Versions follow [Semantic 
 
 ### Fixed
 
+- **user-manual 1.0.2**: the web edition squashed every full phone screenshot. A rule meant for the PDF capped a tall picture's height at 100 mm in both editions, while the web edition sets each picture's width, so a screenshot shown 242 px wide but capped near 378 px high lost a third of its height. The cap now lives only in the print edition's page style, and a test keeps any height cap on a picture out of the web edition.
 - **user-manual 1.0.1**: a skill installed through a link (`~/.claude/skills/user-manual` pointing at a clone) ran none of its checks. Each script compared the path it was called by with the path Node had resolved, so `lint.mjs`, `labels.mjs`, `manifest.mjs`, `capture.mjs` and `encode.mjs` exited 0 having checked nothing, and `build.sh` reported a build that never looked at the pages. The scripts now resolve the link before comparing, `build.sh` finds its folder with `pwd -P`, and a test runs every script through a link.
 
 ### Changed

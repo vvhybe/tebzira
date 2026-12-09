@@ -136,7 +136,6 @@ svg.qr { flex: none; }
 .book .shot.tall .frame { border-radius: 3.6mm; }
 /* A full phone screen stands beside the steps it shows, the way the phone sits beside the page in the reader's hand. */
 .book .shot.tall { float: right; margin: 0.6mm 0 4mm 6mm; }
-.shot.tall img { max-height: 100mm; }
 
 .book figure.strip { clear: both; margin: 5mm 0 6mm; }
 .book ol.frames { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 3mm; }
