@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "skills" / "user-manual" / "scripts"
+ASSETS = ROOT / "skills" / "user-manual" / "assets"
 
 
 def has(*modules):
@@ -90,6 +91,20 @@ def make_manual(tmp: Path, *, web=True, audience="phone", accent="#1D6B45", page
     return tmp / "manual.json"
 
 
+class StylesheetTests(unittest.TestCase):
+    def test_the_web_edition_never_caps_a_pictures_height(self):
+        """Each picture's frame carries its width; a height cap that reaches the web edition squashes the picture."""
+        css = re.sub(r"/\*.*?\*/", "", (ASSETS / "manual.css").read_text(), flags=re.S)
+        capped = []
+        for selectors, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            declarations = dict(d.split(":", 1) for d in body.split(";") if ":" in d)
+            heights = [v.strip() for k, v in declarations.items() if k.strip() in ("height", "max-height")]
+            if not any(v != "auto" for v in heights):
+                continue
+            capped += [s.strip() for s in selectors.split(",") if "img" in s and not s.strip().startswith(".book ")]
+        self.assertEqual(capped, [], "only the print edition may cap a picture's height")
+
+
 @unittest.skipUnless(HAS_DEPS, "markdown-it-py, segno and Pillow: run skills/user-manual/scripts/setup.sh")
 class RenderTests(unittest.TestCase):
     def setUp(self):
@@ -158,9 +173,9 @@ class RenderTests(unittest.TestCase):
     def test_tall_phone_shot_gets_class_tall(self):
         self.assertIn('class="shot tall"', build.shot_figure("first-sum-1", self.ctx))
         self.assertIn('class="shot"', build.shot_figure("keys", self.ctx))
-        css = (SCRIPTS.parent / "assets" / "manual.css").read_text()
-        self.assertRegex(css, r"\.shot\.tall img\s*\{[^}]*max-height:\s*100mm")
-        self.assertIn(".shot.tall img { max-height: 100mm; }", build.page_css(self.ctx))
+        self.assertIn(".shot.tall img { max-height: 100mm; }", build.page_css(self.ctx), "the print edition caps it")
+        self.ctx.edition = "web"
+        self.assertNotIn("max-height", build.page_css(self.ctx), "the web edition sizes it by its width alone")
 
     def test_a_full_screen_prints_beside_the_steps(self):
         css = (SCRIPTS.parent / "assets" / "manual.css").read_text()
