@@ -782,3 +782,25 @@ test('an MP4 over 1 MB stops the build', () => {
   assert.equal(r.status, 1);
   assert.match(r.stderr, /reuse\.mp4 is 1\.2 MB, over the 1 MB/);
 });
+
+// Skills are often installed as a link (~/.claude/skills/user-manual -> a clone). A script called
+// through the link must still run: comparing paths without resolving the link made every check
+// exit 0 having checked nothing.
+test('each script runs when the skill is reached through a symbolic link', async () => {
+  const { symlinkSync } = await import('node:fs');
+  const { spawnSync } = await import('node:child_process');
+  const dir = mkdtempSync(join(tmpdir(), 'um-link-'));
+  const link = join(dir, 'user-manual');
+  symlinkSync(skill, link);
+  try {
+    for (const script of ['manifest.mjs', 'lint.mjs', 'labels.mjs', 'capture.mjs']) {
+      const r = spawnSync(process.execPath, [join(link, 'scripts', script)], { encoding: 'utf8' });
+      assert.notEqual(r.status, 0, `${script} through a link exited ${r.status} without its argument`);
+      assert.match(r.stderr, /usage/i, `${script} through a link printed no usage`);
+    }
+    const r = spawnSync(process.execPath, [join(link, 'scripts', 'encode.mjs')], { encoding: 'utf8' });
+    assert.notEqual(r.status, 0, 'encode.mjs through a link exited 0 without its argument');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

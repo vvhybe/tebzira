@@ -4,7 +4,7 @@
 // Usage: node encode.mjs <clip.webm>... [--no-gif] [--no-mp4] [--width 420]
 //        node encode.mjs --manual <manual.json> [--lang xx]   every clip shots.json lists, as captured
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, realpathSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -92,7 +92,8 @@ export function encodeClip(webm, { gif = true, mp4 = true, width = 420, fps = 12
   return made;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Run as a script, also through a linked skill folder: Node resolves the link in import.meta.url.
+if (process.argv[1] && realpathSync(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {

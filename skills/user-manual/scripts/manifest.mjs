@@ -3,7 +3,7 @@
 //   manual.json  what the manual says, in which languages, for whom
 //   shots.json   how each picture is taken from the running app
 // Usage: node manifest.mjs <manual.json>   (prints problems; exits 1 on any error)
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, realpathSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -360,7 +360,8 @@ export function checkAll(path) {
   };
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Run as a script, also through a linked skill folder: Node resolves the link in import.meta.url.
+if (process.argv[1] && realpathSync(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) {
   const file = process.argv[2];
   if (!file) {
     console.error('usage: node manifest.mjs <manual.json>');

@@ -2,7 +2,7 @@
 // Checks manual pages against the writing rules: a title that names the job, one short
 // sentence at a time, no filler words, and French spacing done right.
 // Usage: node lint.mjs <manual.json> [--fix]   (--fix corrects French spacing and apostrophes in place)
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadManual, pageList, LANGUAGES_WITH_RULES } from './manifest.mjs';
@@ -213,7 +213,8 @@ export function lintPage(markdown, { lang, kind = 'job' }) {
   return problems.sort((a, b) => a.line - b.line);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Run as a script, also through a linked skill folder: Node resolves the link in import.meta.url.
+if (process.argv[1] && realpathSync(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const file = args.find((a) => !a.startsWith('--'));
   if (!file) {

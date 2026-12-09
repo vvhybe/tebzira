@@ -3,7 +3,7 @@
 // a value of the app's message catalogue, or one of manual.terms. A label that drifts from
 // the app ("Histroy", or last year's button name) fails here, before the manual ships.
 // Usage: node labels.mjs <manual.json>
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadManual, pageList } from './manifest.mjs';
@@ -62,7 +62,8 @@ export function checkLabels({ manual: m, dir, messages }) {
   return problems;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Run as a script, also through a linked skill folder: Node resolves the link in import.meta.url.
+if (process.argv[1] && realpathSync(resolve(process.argv[1])) === fileURLToPath(import.meta.url)) {
   const file = process.argv[2];
   if (!file) {
     console.error('usage: node labels.mjs <manual.json>');
