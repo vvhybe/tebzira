@@ -7,7 +7,7 @@
 # It stops at the first stage that fails and names it.
 set -euo pipefail
 
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 cache="${USER_MANUAL_CACHE:-$HOME/.cache/user-manual}"
 py="$cache/venv/bin/python"
 

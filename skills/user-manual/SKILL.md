@@ -3,7 +3,7 @@ name: user-manual
 description: Writes the user manual a client's staff need for an app built for them, as a designed PDF with an optional phone-first web edition. One page per job of their day, named in their words, with numbered steps of one action each and the screen's result after each. Real screenshots of the real app on made-up demo data, one highlight style, short clips that print as frame strips with a QR code to the playing clip, a chapter titled with the app's exact error messages, and a glossary. It learns the app from its code (routes, roles, message catalogue), captures every picture by script so the manual rebuilds when the app changes, checks plain language and every bold label against the app, and typesets a tagged PDF in the client's own colours. English and French rules ship with it. Use when asked for a user manual, user guide, staff guide or how-to PDF for an app's end users, or to update one after the app changed. Not for developer docs, API references, release notes or marketing.
 license: MIT
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   author: vvhybe
 ---
 
