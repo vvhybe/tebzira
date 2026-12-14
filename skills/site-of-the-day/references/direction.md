@@ -69,14 +69,15 @@ Those ideas came from a name, a logo, an artifact, a place and a line, because t
 1. **Write three candidates from three different inventory rows,** at most one from the name or the logo. The name and the logo are where every agent looks first, so an idea taken from them is the likeliest to look like someone else's.
 2. **Run the competitor test on each.** Put the nearest competitor's name (inspiration.md § 5) in the sentence. If it is still true of them today, from what their site shows, and no less striking ("our cloud is fast and secure"), the idea belongs to the category, not the company: drop it. "Clean and modern" is not an idea.
 3. **Run the visitor test on each.** Take the device away and put plain text in its place. If the visitor loses nothing they came for (no fact is harder to find, no step harder to take, no proof less clear), the device is decoration. It needn't be the only way in: it has to carry something better than plain text would. An idea from the name passes the competitor test by construction; it has to pass this one.
-4. **Hold it against the register.** An idea that needs more energy or play than § 1 allows is the wrong idea for this site, however good it is.
+4. **Check it stands on what is known.** An idea whose first screen rests on a fact in the ledger's Unknown list waits: ask for that fact in the findings report, and build the feel gate on it only once it's in, or choose a candidate that stands on known facts.
+5. **Hold it against the register.** An idea that needs more energy or play than § 1 allows is the wrong idea for this site, however good it is.
 5. **Pick one,** and put the other two in the report with the reason each lost, so the owner can overrule you.
 
-An idea can be plain. The real document as the page, the timetable set like the one on the wall, the light of the place: not every idea is a metaphor, and not every brand needs a mascot.
+An idea can be plain: not every idea is a metaphor, and not every brand needs a mascot. The examples in this file are devices too, each from one brand: an idea that matches one is taken unless this brand's material leads there on its own.
 
 ## 3. One live thing
 
-Give the site one thing the visitor can do with the real content, made from the idea, when the content holds one. At low energy it is quiet; a site whose content holds nothing to do goes without rather than forcing a toy. From shipped work:
+Give the site one thing the visitor can do with the real content, made from the idea, when the content holds one. It needn't be an input: it can be something the visitor follows or watches change. At low energy it is quiet; a site whose content holds nothing to do goes without rather than forcing a toy. From shipped work:
 
 - edit an invoice and watch the real A4 document change, totals tweening
 - pick a system in the catalog and land on a contact form already filled in with it
@@ -93,6 +94,7 @@ Rules: it uses real content, works with a thumb on a phone, never blocks reading
 - **"Colors out of balance"** from an owner is about proportion and temperature, not one hex value. Re-balance the fields before you swap colors.
 - **Drop inherited colors.** A color that came from the template or an old wordmark PNG is not the brand.
 - **Light or dark** comes from the brand material and the scene (who looks, where, in what light), not from the category. Change ground where the content changes (a stage for the product, paper for reading), not to keep the scroll busy; a site may stay on one ground. When the material and the scene disagree (ink on paper, read on a phone at night), build the first screen both ways and let the feel gate decide. A navbar that adapts to the section behind it makes the switches feel designed (building-blocks.md).
+- **No material to sample yet?** A colour may be provisional where a picture may not: name the tokens, their jobs and proportions, mark each hex provisional with what it will be sampled from, and re-sample before phase 3.
 - **One theme or two.** One, unless visitors read here at length or the product itself has two. With two, every token has both values in DESIGN.md, the logo and each picture are checked on both, `color-scheme` is set, an inline script applies the stored choice before paint, and the contract says which one the feel gate shows.
 - **Contrast without forcing it.** Body text 4.5:1, large text 3:1, computed for every text token on every ground it sits on (verification.md § 10). A deep brand color against pure white reads harsh and "forced": add tints and mid-tones between them.
 - **Avoid the generated defaults** unless the brand owns them: indigo-to-violet gradients, cream with terracotta, near-black with a neon glow, single-hue icon chips everywhere ("the average purple AI style"). See tells.md.
@@ -113,13 +115,13 @@ Type is the decision most often left to habit. Make it by procedure:
 
 When you can't render or check here (no fonts installed, no network), name the shortlist in order, mark the choice provisional with what is unchecked, and make the specimen page the build's first task. A face's licence or history recalled from memory is unchecked: say so.
 
-A face is taken when it is on the board, near the top of Typewolf's most-popular list or of a free library sorted by popularity, or a framework's or UI kit's default. The training-data defaults are taken (Inter as a display face, Space Grotesk, Playfair Display, Fraunces, Instrument Sans, DM Sans, Outfit, Plus Jakarta Sans), and so is whatever came to mind first. A taken face passes only through step 2, when the brand already uses it. Write the check you ran beside each shortlisted face. A paid face reaches the shortlist through a foundry's trial files (toolkit.md § 3).
+A face is taken when it is on the board, on Typewolf's most-popular list (on its home page), in the first 100 of Google Fonts sorted by popularity, or a framework's or UI kit's default. The training-data defaults are taken (Inter as a display face, Space Grotesk, Playfair Display, Fraunces, Instrument Sans, DM Sans, Outfit, Plus Jakarta Sans), and so is whatever came to mind first. A taken face passes only through step 2, when the brand already uses it. Write the check you ran beside each shortlisted face. A paid face reaches the shortlist through a foundry's trial files (toolkit.md § 3): rendering a trial needs no one's approval, buying the face is the owner's call.
 
 Load it well: preload the face the first screen uses, set `font-display: swap` with a fallback whose metrics are adjusted (`size-adjust`, `ascent-override`) so the headline doesn't jump, and subset each script.
 
 Then set the scale and the surfaces:
 
-- Two or three sizes do the visible work: one very large, one small; five sizes at most in all, counted by role (a script set a step larger keeps its role). Headlines stay within two lines at every width. Display sizes scale with `clamp()` between the two drawn widths: write the minimum, the maximum and the widths. Do the arithmetic before falling in love with a sentence: about 32 characters is safe at a confident size in English, and French and German run longer.
+- Two or three sizes do the visible work, their contrast set by what leads the first screen: a page led by a picture, a table or a product may need no very large type; five sizes at most in all, counted by role (a script set a step larger keeps its role). Headlines stay within two lines at every width. Display sizes scale with `clamp()` between the two drawn widths: write the minimum, the maximum and the widths. Do the arithmetic before falling in love with a sentence: about 32 characters is safe at a confident size in English, and French and German run longer.
 - Theme the browser surfaces from the palette: `::selection`, `caret-color`, `accent-color`, `scrollbar-color`, focus rings, `text-underline-offset`, and `font-variant-numeric: tabular-nums` wherever numbers align. It is the cheapest signal that a site was built rather than assembled.
 
 ## 6. Structure and composition
@@ -145,7 +147,7 @@ Then set the scale and the surfaces:
 - the one thing that leads, and how much larger it is than the rest;
 - the frame its content brings: a document's own proportions (the A4 invoice), a photograph's crop, a table's columns, a route's line.
 
-Set the grid from those frames rather than from habit: columns, gutters, margins and one spacing unit, written down at 1440 and at 390. Count the frames: when the widest repeating content has seven parts, a column count divisible by seven gives each whole columns; a reading measure of about 60 characters fixes a text column's width; a notebook's square can be the unit itself. Twelve columns with 24 px gutters is a default, not a decision: keep it only when you can name the content that fills them. Draw the first viewport three times: at 1440, at 390, and at the heights phone browsers leave (about 553 to 760 px). The phone gets its own composition, its own crops and line breaks. Before that, sketch it in three different compositions from the content's frame and hold each against the board: words on one side and a picture on the other, with a dark pill button, is what every quiet brief gets, so it ships only when it beats the other two.
+Set the grid from those frames rather than from habit: columns, gutters, margins and one spacing unit, written down at 1440 and at 390. Count the frames: when the widest repeating content has seven parts, a column count divisible by seven gives each whole columns; a reading measure of about 60 characters fixes a text column's width; a notebook's square can be the unit itself. Twelve columns with 24 px gutters is a default, not a decision: keep it only when you can name the content that fills them. Draw the first viewport three times: at 1440, at 390, and at the heights phone browsers leave (about 553 to 760 px). The phone gets its own composition, its own crops and line breaks. Before that, sketch it in three different compositions from the content's frame (ASCII is enough) and hold each against the board: words on one side and a picture on the other, with a dark pill button, is what every quiet brief gets, so it ships only when it beats the other two.
 
 The idea runs through the whole site as its language: palette, type, one motif, the 404. Each section's device (how its content is arranged and handled) comes from that section's own content and differs from its neighbor's (SKILL.md, ground rule 12). Carry the language into the pricing, the FAQ, the footer and the 404; the commonest failure is a distinctive first screen followed by stock blocks.
 
@@ -186,11 +188,11 @@ Owners sometimes ask for "something different" after a direction has shipped to 
 
 ## 10. The direction contract
 
-Before code, fill `assets/templates/direction-contract.md` in the scratchpad: two pages at most, not counting the sketches, a line or two per field. The working behind each field (the board, the specimens, the candidates) stays in its own file and is named, not copied. It holds the register, the idea and the two that lost, the type with its reasons, the grid, the motion line, the first viewport, the signature moments, the brand exceptions, what the idea assumes, and which ledger claims each section carries. Sketch the acts as ASCII wireframes, the first viewport at 1440 and at 390.
+Before code, fill `assets/templates/direction-contract.md` in the scratchpad, a line or two per field. The working behind each field (the board, the specimens and the checks, the candidates) stays in its own file and is named, not copied. It holds the register, the idea and the two that lost, the type with its reasons, the grid, the motion line, the first viewport, the signature moments, the brand exceptions, what the idea assumes, and which ledger claims each section carries. Sketch the first viewport's three compositions as ASCII wireframes, and the winner at 1440, at 390 and at about 553 px tall.
 
 Then start `assets/templates/DESIGN.md` in the scratchpad as the build spec: the tokens, the type scale, the grid and the motion line, with the values you chose. Phase 3 builds from it, and phase 8 brings it up to date with what shipped. Where a value must come from the product and isn't in hand yet (a status name, a code, a message), mark the slot with where to read it (`‹status 3, from the product's status list›`), never a sample value.
 
-Show the owner the contract, the sketch and the type screenshots, not a mood board. Never copy the contract into shipped source, comments or data attributes. The critique (phase 7) audits the build against it.
+Show the owner the contract, the sketches and the type screenshots, not a mood board, and go on to the feel gate unless they redirect. Never copy the contract into shipped source, comments or data attributes. The critique (phase 7) audits the build against it.
 
 Ask of every part of the plan: would this appear on any similar site? If yes, replace it with something specific to this brand, then build.
 
@@ -198,7 +200,7 @@ Ask of every part of the plan: would this appear on any similar site? If yes, re
 
 - **The voice comes first.** Write it from the inventory's voice row: three of the owner's or the brand's own sentences, then the rules you can read off them (length, person, what they never say). Write three headlines in that voice and run the competitor test on each (§ 2). Errors, empty states, button labels, the 404 and `alt` text are copy too, in every language.
 - Specific and verifiable. A call to action says what happens ("Download on the App Store", "Book a 30-minute call"), never "Get started" or "Learn more".
-- Use the brand's own lines (reel captions, taglines) where they fit. What the owner says to you is a brief, not copy: it goes on the site only when they say so.
+- Use the brand's own lines (reel captions, taglines) where they fit. What the owner says to you is a brief, not copy: it goes on the site only when they say so. When their own sentence is the best line on the table, propose it as it is and ask; never paraphrase it into a weaker one.
 - B2B: speak to the reader about their situation in their words, and build trust with specifics, not badges.
 - When the audience is everyone, link hard terms to an explanation: a customer-facing changelog links "Liquid Glass" to Apple's page; a help center explains "tax ID" inline.
 - No genre verbs (unlock, supercharge, seamless, elevate, effortless, cutting-edge, all-in-one), no "not just X, it's Y", no middle-dot meta strings, no tiny uppercase eyebrow above every heading, no `→` tacked onto link text.
@@ -213,7 +215,7 @@ Screenshots approve a concept. Only a hand on a scroll wheel approves the mechan
 
 Before the sections below the fold and before the inner pages:
 
-1. Build the first screen and the first scroll on the real stack, with the real signature, and nothing else. With no repo yet, a static page in the stack the contract names is the gate; scaffold the project after it. Build it from the real material in hand (a phone photograph counts) and ask for what's missing in the findings report; a slot nothing can fill yet is marked as waiting, never filled with a stand-in.
+1. Build the first screen and the first scroll on the real stack, with the real signature, and nothing else. With no repo yet, a static page in the stack the contract names is the gate; scaffold the project after it. Build it from the real material in hand (a phone photograph counts) and ask for what's missing in the findings report; a slot nothing can fill yet is marked as waiting, never filled with a stand-in, and is never the first screen's largest or second-largest element.
 2. On a still site, the gate asks how the first screen and the first scroll read at reading pace: the crop, the type's size on a phone, where the eye lands.
 3. Start the dev server, ask the owner to open it in their own browser and on their phone, and ask one thing: does it feel right?
 4. If the idea lands and the feel doesn't, keep the idea and change the mechanism. Write down what they praised, in their words ("vivid, cozy"), and carry exactly that into the next version.

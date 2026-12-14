@@ -1,6 +1,6 @@
 # Direction contract: <site>
 
-Two pages at most, a line or two per field; the working behind each field stays in its own file. Written before code, shown to the owner with the type screenshots, audited in the critique. Never copied into shipped source, comments or data attributes.
+A line or two per field; the working behind each field (the board, the specimens, the candidates) stays in its own file. Written before code, shown to the owner with the type screenshots, audited in the critique. Never copied into shipped source, comments or data attributes.
 
 **Mode:** <Persuade | Read | Experience>
 
@@ -14,15 +14,15 @@ Visitor test: <what the visitor would lose if the device were plain text>
 The two that lost: <idea> (<why>); <idea> (<why>)
 Assumes: <any fact about the material the idea depends on, and who confirms it>
 
-**Own world:** <palette as named tokens with proportions measured from the brand's material, and each accent's job; component language; the signature device>. Recognizable with all content removed.
+**Own world:** <palette as named tokens with proportions measured from the brand's material (or provisional, with what they'll be sampled from), and each accent's job; component language; the signature device>. Recognizable with all content removed.
 
-**Type:** <each face: source, licence, roles, and a reason that would be false for another brand; the faces ruled out and why>
+**Type:** <each face: source, licence, roles, and a reason that would be false for another brand. The checks and the faces ruled out live in the specimens file: name it>
 
 **Grid:** <columns, gutters, margins and spacing unit at 1440 and 390, and the content frame they come from>
 
 **Motion line:** <duration range, distance and curve, and how the brand's real thing moves>
 
-**First viewport:** <what is where, at what scale, at 1440, at 390 and at about 553 px tall; the headline; the primary action and where it sits>
+**First viewport:** <the three compositions in a line each, and why the winner won; then what is where in it, at what scale, at 1440, at 390 and at about 553 px tall; the headline; the primary action and where it sits>
 
 **Order:** <the visitor's jobs, each with its proof, in the order this visitor needs them, and why; then each section's verb and layout word>
 

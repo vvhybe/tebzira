@@ -23,7 +23,7 @@ To name an earned tell for the scanner, put `site-of-the-day-allow: <rule> <reas
 | Indigo or violet gradients on the hero, buttons and glows | The brand's sampled palette, mostly flat |
 | Gradient-filled headline text | Solid ink; emphasis from size or weight |
 | Glowing or gradient "Get started" button | A flat button named for its action |
-| Cream ground with a terracotta, rust or clay accent and a serif display face (the "warm editorial" fix that became the look) | Warmth from the brand's own material, a photograph or a full field of color |
+| Cream ground with a terracotta, rust or clay accent and a serif display face (the "warm editorial" fix that became the look) | Warmth from the brand's own material |
 | Near-black ground with one neon accent and a glow | A dark palette from the brand, no glow |
 | Glass panels and backdrop blur as decoration | Opaque surfaces one tone step from the ground; blur only for a specific effect |
 | Soft grey shadow under every card | A tone step between surfaces; shadows only on what floats |
@@ -86,8 +86,8 @@ To name an earned tell for the scanner, put `site-of-the-day-allow: <rule> <reas
 
 A device lifted from a reference site reads as a copy to the owner, even when no visitor would place it. A hero that took one portfolio's loader and silk background almost as is was rejected: "I'm just a copy, a Frankenstein." Take the quality the reference has, never its mechanism (direction.md § 9). The same holds inside one site: a device reused from another of its sections reads as a template (SKILL.md, ground rule 12).
 
-The recipes in this skill are reference sites too. A seal slam, a countdown, a walking character, a street of photographs, a case room, a real sky: each belonged to one brand, and reused on another it is the same copy. Take a recipe's mechanics and traps, never its device, unless the contract names it with the inventory row that earns it.
+The recipes in this skill are reference sites too. A seal slam, a countdown, a walking character, a street of photographs, a case room, a real sky: each belonged to one brand, and reused on another it is the same copy. Take a recipe's mechanics and traps, never its device, unless the contract names it with the inventory row that earns it. The examples across these references (a stamped 404, a document as the page, an input that answers) are devices of the same kind.
 
 ## Why removing tells is not enough
 
-A page with every tell removed and nothing in their place is empty with good manners, and that reads as generated too: anyone could guess it from the category plus the list of things to avoid. The tells were filling the gap where an idea should have been. Fill it first, with the idea, the product, the real content, scale, and a field of color. Then remove what's left.
+A page with every tell removed and nothing in their place is empty with good manners, and that reads as generated too: anyone could guess it from the category plus the list of things to avoid. The tells were filling the gap where an idea should have been. Fill it first, with the idea, the product and the real content, at the scale they ask for. Then remove what's left.

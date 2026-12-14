@@ -41,7 +41,7 @@ To capture one section without a fixed navbar over it, add `[data-shot-hide]{dis
 
 Check every section in each of these:
 
-- **Widths:** 1440 (desktop), **1920×710** (a short laptop window; it exposes bottom-of-page reveal bugs), 1280×720 (a common laptop), 1024 and 768 (tablets, where two columns collide), 390 and 320 (phones), and 844×390 (a phone on its side). Then drag once from 320 to 1920 and stop wherever something breaks.
+- **Widths:** 1440 (desktop), **1920×710** (a short laptop window; it exposes bottom-of-page reveal bugs), 1280×720 (a common laptop), 1024 and 768 (tablets, where two columns collide), 390 and 320 (phones), and 844×390 (a phone on its side). Then run `overflow.js` (§ 4), which steps from 320 to 1440, and look at every width where something breaks.
 - **Phone heights:** a 390×844 viewport has none of a phone browser's toolbars. Also run 375×553 (an SE in Safari), 360×640, 393×660 and 402×756, and measure the clearances between the headline, the mark and the call to action (gotchas.md § Rendering and layout). An owner's phone screenshot is the test you failed.
 - **Themes:** light and dark if the site has both (set the stored theme, then reload).
 - **Reduced motion:** `page.emulateMedia({ reducedMotion: 'reduce' })`. Intro targets must be visible, no video may autoplay, tiles and counters show their end state.

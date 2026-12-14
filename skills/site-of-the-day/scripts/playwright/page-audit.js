@@ -26,12 +26,22 @@ async (page) => {
       const text = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
       return `${tag}${el.id ? '#' + el.id : ''}${cls ? '.' + cls : ''}${text ? ` "${text}"` : ''}`;
     };
+    // Lines of text, from the text's own boxes: element boxes and glyph boxes start at different
+    // heights under tight leading, and a small word sits lower on the same line, so group by middle.
     const lineCount = (el) => {
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      const tops = new Set();
-      for (const r of range.getClientRects()) if (r.width > 1 && r.height > 1) tops.add(Math.round(r.top / 4));
-      return tops.size;
+      const mids = [];
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        if (!node.textContent.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        for (const r of range.getClientRects()) if (r.width > 1 && r.height > 1) mids.push({ mid: (r.top + r.bottom) / 2, h: r.height });
+      }
+      mids.sort((a, b) => a.mid - b.mid);
+      let lines = 0;
+      let last = -Infinity;
+      for (const m of mids) if (m.mid - last > m.h / 2) { lines++; last = m.mid; }
+      return lines;
     };
     const accessibleName = (el) =>
       (el.getAttribute('aria-label') || '').trim() ||

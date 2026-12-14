@@ -89,7 +89,7 @@ List eight to twelve things that belong to this company and no competitor. The i
 
 **For a person** (Experience mode), the rows become the work itself, the tools, the habit before working (a notebook, a sketch, a ritual), the hand (handwriting and drawings, never a real signature), the names they have gone by, the places they may show, and their own lines.
 
-**Then list the visitor's jobs:** the three things visitors most often come to do or find, in their words, from the owner, the inbox or the business profile's questions. Each is one action from the first screen on a phone, and the page's order follows them and their proof. When the action is a call or a message, plan no form (contact-email.md, top).
+**Then list the visitor's jobs:** the three things visitors most often come to do or find, in their words, from the owner, the inbox or the business profile's questions. With none of those, derive them from the audiences, say so, and ask the owner to confirm them. Each is one action from the first screen on a phone, and the page's order follows them and their proof. When the action is a call or a message, plan no form (contact-email.md, top).
 
 ## 5. Collect brand material
 
