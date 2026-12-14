@@ -25,6 +25,7 @@ This skill runs the whole job; companions add range at one phase. Call one with 
 | 2 Direction | `frontend-design` | the calibration list of generated defaults; the "spend boldness in one place" discipline | any look it would reach for on every brief |
 | 2 Direction | `impeccable`, `taste-skill` | critique vocabulary, anti-pattern lists, type and spacing range | a house style |
 | 2 Direction | `ui-ux-pro-max` | UX checklists, stack-specific guidance, chart and component patterns | picking a palette or a pairing from its database over the brand's own |
+| 3 Build | `pick-ui-library` (emilkowalski/skills) | one library per job (a dialog, a drawer, a toast, a command menu, a changing number) from a short list its author keeps current, with a reason. It runs only when called by name | an installed component in place of the signature, which is built from the brand (toolkit.md § 6) |
 | 4 Motion | `motionmaxxing` | a film the visitor watches (a reel, a launch film, an intro sting): its idea from the brand, its measured curves, its honest review of the render | scroll-driven motion on the page itself, which follows motion.md |
 | 6 SEO | `seo-audit`, `seo-page`, `seo-images`, `seo-geo` (claude-seo) | a second audit of metadata, images, structured data and AI-search readiness | ratings, reviews or counts in JSON-LD that the ledger can't source |
 | 7 Verify | `web-perf`, `performance-optimization` | Core Web Vitals, what blocks paint, what costs a frame | buying speed with pixels: cut work, never resolution (feedback.md § 1) |

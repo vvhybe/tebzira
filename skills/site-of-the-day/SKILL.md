@@ -67,7 +67,7 @@ Work through the phases in order. Read each reference when you reach its phase, 
 | 1. Discovery | Audit the site (with none, the board is the study), find the truth sources, write the claims ledger, the subject inventory and the visitor's jobs, collect brand material, report findings | [discovery.md](references/discovery.md) |
 | 2. Direction | Set the register, find the idea among three candidates, set palette, type (from rendered specimens), composition and the motion line, pick the signature moments, write the direction contract and a first DESIGN.md, show it | [direction.md](references/direction.md), [tells.md](references/tells.md), [toolkit.md](references/toolkit.md) § 3 |
 | 2b. Feel gate | Build only the first screen and first scroll on the real stack; the owner opens it and scrolls it; change the mechanism, not the idea | [direction.md](references/direction.md) § 12 |
-| 3. Build it still | Tokens, the hero, each act with real content, the inner pages. Motion off in your head | [building-blocks.md](references/building-blocks.md), [media.md](references/media.md), [read-mode.md](references/read-mode.md), [experience-mode.md](references/experience-mode.md) |
+| 3. Build it still | Tokens, the hero, each act with real content, the inner pages. Motion off in your head | [building-blocks.md](references/building-blocks.md), [media.md](references/media.md), [read-mode.md](references/read-mode.md), [experience-mode.md](references/experience-mode.md), [toolkit.md](references/toolkit.md) § 6 |
 | 4. Motion and signature | One choreographed intro, state-driven moments, the signature. 3D only when it earns its place | [motion.md](references/motion.md), [three-d.md](references/three-d.md), [toolkit.md](references/toolkit.md) § 4 and 5 |
 | 5. Contact and conversion | Shared validation, the form, an edge route, a designed notification email, booking or lead prefill | [contact-email.md](references/contact-email.md) |
 | 6. SEO and standards | Server rendering, metadata, social cards, structured data, crawler files, headers. Its own stacked PR | [seo-standards.md](references/seo-standards.md) |
@@ -83,6 +83,7 @@ This skill runs the whole job and calls specialists for range. At each phase, if
 | Phase | Companions, if installed |
 | --- | --- |
 | 1 Discovery, 2 Direction | `superpowers:brainstorming` (the owner's intent), `frontend-design`, `impeccable`, `taste-skill`, `ui-ux-pro-max` (range and critique) |
+| 3 Build it still | `pick-ui-library` (which library for a dialog, a drawer, a toast, a command menu, a changing number) |
 | 4 Motion and signature | `motionmaxxing` (a film, a reel, an intro sting) |
 | 6 SEO and standards | `seo-audit`, `seo-page`, `seo-images`, `seo-geo` (claude-seo) |
 | 7 Verify | `web-perf` or `performance-optimization`, `browser-testing-with-devtools`, `superpowers:verification-before-completion` |
@@ -90,7 +91,7 @@ This skill runs the whole job and calls specialists for range. At each phase, if
 
 **Stack.** The recipes shipped on Next.js, React, Tailwind and GSAP, hosted on Cloudflare Pages, and the snippets show that stack. The method, the checks and most scripts don't depend on it: on Astro, SvelteKit, Nuxt or plain HTML, keep the rule and translate the recipe to the target's own framework and versions. With no repo yet, pick the lightest stack that carries the signature and say why in the contract: this one is a default to justify, not a given.
 
-**Tools.** [toolkit.md](references/toolkit.md) lists the galleries, type sources, motion and 3D materials, and mockup and film tools that hold up, with what each costs. Reach for one once the direction contract names what it builds; a paid one is the owner's call.
+**Tools.** [toolkit.md](references/toolkit.md) lists the galleries, type sources, motion and 3D materials, mockup and film tools, and UI libraries that hold up, with what each costs. Reach for one once the direction contract names what it builds; a paid one is the owner's call.
 
 ## Scripts
 

@@ -241,7 +241,7 @@ site-of-the-day/
 │   ├── read-mode.md          help centers, docs and changelogs
 │   ├── experience-mode.md    portfolios: rooms, a gallery, a biography, the owner's voice, privacy
 │   ├── companions.md         the specialist skills it calls, by phase, and what to refuse
-│   ├── toolkit.md            galleries, type sources, motion and 3D materials, film tools, with costs
+│   ├── toolkit.md            galleries, type sources, materials, film tools, UI libraries, with costs
 │   ├── contact-email.md      the form, the route, bot checks, the team email, booking
 │   ├── seo-standards.md      rendering, metadata, social cards, JSON-LD, headers, static exports
 │   ├── verification.md       the browser loop and the scripted checks

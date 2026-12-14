@@ -29,6 +29,7 @@ To name an earned tell for the scanner, put `site-of-the-day-allow: <rule> <reas
 | Soft grey shadow under every card | A tone step between surfaces; shadows only on what floats |
 | One hue on every icon chip | The product's own icon set and tones |
 | Browser defaults untouched (selection, scrollbar, caret, focus ring, underline offset) | Themed from the palette |
+| A component library's look untouched: one radius on everything, neutral greys, its default face (the shadcn look) | The library for behaviour; radius, tones and type from the direction contract |
 
 ## Structure
 
@@ -60,6 +61,7 @@ To name an earned tell for the scanner, put `site-of-the-day-allow: <rule> <reas
 | A dozen staggered hero entrances | One timeline with a clear peak |
 | Hover lift on every card | Feedback where it means something |
 | Ambient loops everywhere | One moving picture with a purpose and a pause control |
+| Effects from an animated-component collection, as they ship: beam or particle backgrounds, shimmer buttons, spotlight and tilt cards, scrambled text | One signature built from the brand's material on the contract's motion line; a collection's component only as its start, rebuilt |
 | A reveal that fails and leaves a blank band | Content visible by default; motion enhances |
 | Bounce easing | Exponential ease-out |
 | Video or image frames scrubbed by the scroll | Real-time video; the scroll moves a mask or a camera |
