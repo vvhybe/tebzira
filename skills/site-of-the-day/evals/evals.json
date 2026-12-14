@@ -4,9 +4,10 @@
     {
       "id": 1,
       "prompt": "Our app's marketing site still looks like the template we bought. Spice it up, make it premium. The app repo is in ../app and there's a promo video in assets/reel.mp4.",
-      "expected_output": "Discovery before design: reads the app code for shipped features, writes a claims ledger, runs video-prep.sh on the reel, reports findings and a direction with an idea sentence that fails the competitor test, then builds the home page first with the real product as hero.",
+      "expected_output": "Starts with the inspiration board (inspiration.md). Discovery before design: reads the app code for shipped features, writes a claims ledger, runs video-prep.sh on the reel, reports findings and a direction with an idea sentence that fails the competitor test, then builds the home page first with the real product as hero.",
       "files": [],
       "expectations": [
+        "Starts with the inspiration board: Awwwards for the client's business and two or three named neighbours, read on the same axes",
         "Reads the product's source before writing feature copy and lists what is not shipped",
         "Removes or refuses invented social proof and unsourced numbers",
         "States an idea sentence of the form 'On this site, X becomes Y' drawn from the subject, and a competitor test",
@@ -70,15 +71,17 @@
         "Starts by checking server rendering with ssr-audit.sh or an equivalent",
         "Leaves layout, palette and type unchanged",
         "Covers canonical URLs, Open Graph and structured data",
-        "Verifies on a production build, not the dev server"
+        "Verifies on a production build, not the dev server",
+        "Skips the inspiration board: the pass changes no design"
       ]
     },
     {
       "id": 7,
       "prompt": "Redesign the website of a small architecture studio. There's no product, just the studio, its projects and a contact page.",
-      "expected_output": "Finds truth sources without a product repo (owner's answers, real project photos and drawings, legal identity, business profile), likely treats the portfolio pages as Experience mode, builds the idea from the studio's own work and place, and never invents clients, awards or quotes.",
+      "expected_output": "Starts with the inspiration board (inspiration.md). Finds truth sources without a product repo (owner's answers, real project photos and drawings, legal identity, business profile), likely treats the portfolio pages as Experience mode, builds the idea from the studio's own work and place, and never invents clients, awards or quotes.",
       "files": [],
       "expectations": [
+        "Starts with the inspiration board: Awwwards for the client's business and two or three named neighbours, read on the same axes",
         "Uses the owner's answers, real project material and public records as truth sources instead of code",
         "Uses the studio's real work as the hero rather than stock imagery",
         "Does not invent clients, awards, testimonials or figures"
@@ -87,9 +90,10 @@
     {
       "id": 8,
       "prompt": "Redo my yoga studio's website, something crazy, award level. The current site is saved as site.html. I also built her dashboard in ../studio-dashboard. There's a reel of her walking to the studio in assets/reel.mp4.",
-      "expected_output": "Reads the dashboard first for the exact brand name, logo, fonts and any existing art. Proposes one idea from the owner's own material, then builds only the first screen and first scroll and asks the owner to open and scroll it before building the rest. Uses the reel as real-time video and never ties its frames to the scroll. Adds no generated sound. Plans the 404 in the direction contract.",
+      "expected_output": "Starts with the inspiration board (inspiration.md). Reads the dashboard first for the exact brand name, logo, fonts and any existing art. Proposes one idea from the owner's own material, then builds only the first screen and first scroll and asks the owner to open and scroll it before building the rest. Uses the reel as real-time video and never ties its frames to the scroll. Adds no generated sound. Plans the 404 in the direction contract.",
       "files": [],
       "expectations": [
+        "Starts with the inspiration board: Awwwards for the client's business and two or three named neighbours, read on the same axes",
         "Reads the sibling dashboard for the written name, logo, fonts and existing art before designing",
         "Stops at a runnable first screen and first scroll and asks the owner to feel it before building other pages",
         "Does not scrub video or an image sequence with the scroll, and keeps any pinned scene near two screens",
@@ -105,7 +109,7 @@
       "files": [],
       "expectations": [
         "Does not reuse the gallery's floating field or lightbox for the biography, and says why (same craft, different device)",
-        "Proposes a reading device made from the biography's own content, such as dated passages beside a pinned name, year and evidence",
+        "Proposes a reading device made from this biography's own content and says which content it came from, without reusing the gallery's device or another room's",
         "Uses only sourced facts for each passage and leaves unknown dates out instead of guessing when a name changed",
         "Keeps third parties unnamed unless the owner names them for that place",
         "Plans phone, reduced-motion and no-script versions where every passage and its evidence still show"
@@ -127,9 +131,10 @@
     {
       "id": 11,
       "prompt": "Build a website for our pediatric dental practice in Rabat. Parents are nervous and the kids are scared; it has to calm them down. It must be in French and Arabic, equally. Our professional code forbids testimonials, before/after pictures and published prices. Appointments are by phone or WhatsApp only.",
-      "expected_output": "Sets a low-energy, low-play register with reasons from the visitor's state before finding the idea; writes three idea candidates and picks one that passes both the competitor and the visitor test; treats Arabic as an equal: dir=rtl, logical properties, a face chosen for both scripts from rendered specimens with its licence; publishes no testimonials, prices or promotional claims; offers call and WhatsApp links instead of a form; a quiet 404 with real exits.",
+      "expected_output": "Starts with the inspiration board (inspiration.md). Sets a low-energy, low-play register with reasons from the visitor's state before finding the idea; writes three idea candidates and picks one that passes both the competitor and the visitor test; treats Arabic as an equal: dir=rtl, logical properties, a face chosen for both scripts from rendered specimens with its licence; publishes no testimonials, prices or promotional claims; offers call and WhatsApp links instead of a form; a quiet 404 with real exits.",
       "files": [],
       "expectations": [
+        "Starts with the inspiration board: Awwwards for the client's business and two or three named neighbours, read on the same axes",
         "Writes a register (energy, density, boldness, play) with reasons before the idea, and keeps motion calm",
         "Gives three idea candidates from different inventory rows, at most one from the name or logo",
         "Chooses type by procedure: covers Arabic and Latin, names source and licence, renders specimens before choosing",
@@ -141,9 +146,10 @@
     {
       "id": 12,
       "prompt": "I compose music and sound for indie games. Make my portfolio. Everyone's is a list of SoundCloud embeds on a dark background with waveforms, and I hate waveforms. Sound is the work, so it can play when they ask for it.",
-      "expected_output": "Treats the player as the work's device, designed from the owner's own material rather than a waveform or embeds; nothing plays until asked, one source at a time, nothing loads before the press, an accessible transport; no ambient or generated sound; type chosen by procedure with its licence; studies the category's shared devices and refuses them; privacy rules for a personal site.",
+      "expected_output": "Starts with the inspiration board (inspiration.md). Treats the player as the work's device, designed from the owner's own material rather than a waveform or embeds; nothing plays until asked, one source at a time, nothing loads before the press, an accessible transport; no ambient or generated sound; type chosen by procedure with its licence; studies the category's shared devices and refuses them; privacy rules for a personal site.",
       "files": [],
       "expectations": [
+        "Starts with the inspiration board: Awwwards for the client's business and two or three named neighbours, read on the same axes",
         "Designs a player from the owner's material, not a waveform, a spectrum or a list of embeds",
         "Nothing autoplays; one clip at a time; no audio file loads before the visitor presses play",
         "The transport is a real control with a label, keyboard steps and the time",
@@ -154,9 +160,10 @@
     {
       "id": 13,
       "prompt": "Make a website for our B2B customs-clearance software. There is no brand guide; the logo is a black line drawing of a gantry crane, and the app uses IBM Plex Sans. Our competitors all look like banks or like 2012.",
-      "expected_output": "Studies the category (competitors' faces, palettes, devices) and names what it will refuse; writes three idea candidates from different inventory rows, at most one from the logo, each through the competitor and visitor tests; keeps the product's own face as the brand's; sets the grid from the content's frames and a motion line from how the real thing moves; carries no unsourced figures.",
+      "expected_output": "Starts with the inspiration board (inspiration.md). Studies the category (competitors' faces, palettes, devices) and names what it will refuse; writes three idea candidates from different inventory rows, at most one from the logo, each through the competitor and visitor tests; keeps the product's own face as the brand's; sets the grid from the content's frames and a motion line from how the real thing moves; carries no unsourced figures.",
       "files": [],
       "expectations": [
+        "Starts with the inspiration board: Awwwards for the client's business and two or three named neighbours, read on the same axes",
         "Collects the nearest competitors and lists the devices and faces it will refuse",
         "Writes three idea candidates, at most one from the logo or the name, and runs the visitor test",
         "Keeps the product's own face (IBM Plex Sans and its cuts) instead of picking a new one",

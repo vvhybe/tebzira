@@ -27,21 +27,22 @@ One module holds:
 
 ## 2. The form
 
-- Topic chips (radio inputs), name, email, and a message with a counter. A field prefilled from the page the visitor came from (`?system=<slug>`, `?topic=quote`) shows what was prefilled and can be changed.
+- Fields from what the team needs to answer (ask them), usually a topic (radio inputs), name, email, and a message with a counter.
+- A visible label on every field, `autocomplete` and `inputmode` set, inputs at 16 px or more on phones (smaller makes iOS zoom in), errors that say how to fix it. A field prefilled from the page the visitor came from (`?system=<slug>`, `?topic=quote`) shows what was prefilled and can be changed.
 - Errors appear after the first submit, then update live as the visitor types; focus moves to the first invalid field; each error is tied to its field with `aria-describedby`.
 - A honeypot field off screen (`aria-hidden`, `tabIndex={-1}`, `autocomplete="off"`) and a timestamp taken when the form mounts.
 - States:
   - **sending:** a spinner in the button, the form locked
-  - **sent:** a branded success screen; the brand's signature device fits here (an invoicing app stamped "SENT")
+  - **sent:** a success screen that takes focus and is announced (`role="status"`); a moment from the brand's world fits here when the contract puts one there (an invoicing app stamped "SENT")
   - **503 not configured:** open `mailto:` with the message prefilled, so the site works before email is set up
   - **failed:** a "send it from your email app" link with the message prefilled
-- A one-line privacy note linking to the policy. No consent checkbox for a contact form.
+- A one-line privacy note linking to the policy. Whether a consent checkbox is needed depends on the country and what the form collects: the owner's call, asked once.
 - Mask the form in session-replay analytics (`data-clarity-mask` for Microsoft Clarity, or the tool's equivalent).
 
 ## 3. The route
 
 - An edge or serverless route (`/api/contact`), or a Pages Function on a static export.
-- **Bots:** honeypot filled, or submitted less than about 2.5 s after the form mounted, gets `200 { ok: true }`, so bots learn nothing.
+- **Bots:** honeypot filled, or submitted less than about 2.5 s after the form mounted, gets `200 { ok: true }`, so bots learn nothing, and the message is still delivered, with `[check]` in its subject: autofill fills hidden fields, and a prefilled form can go out in under 2.5 s. Name the honeypot something no autofill matches, and submit once with a password manager's autofill.
 - **Invalid input:** `422` with field errors.
 - **Not configured:** `503 { error: 'not_configured' }`.
 - **Turnstile** (or the bot check in use) is verified server-side before sending; the route fails closed (503) when its secret is missing.

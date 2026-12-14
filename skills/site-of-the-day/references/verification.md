@@ -13,6 +13,7 @@ Look at everything you build in a real browser before you claim it works. Screen
 7. Platform checks
 8. Before every commit, and after every merge
 9. Feel, which screenshots can't show
+10. Accessibility and speed
 
 ## 1. Kickoff: baseline and before captures
 
@@ -40,7 +41,7 @@ To capture one section without a fixed navbar over it, add `[data-shot-hide]{dis
 
 Check every section in each of these:
 
-- **Widths:** 1440 (desktop), **1920×710** (a short laptop window; it exposes bottom-of-page reveal bugs), 390 and 320 (phones). Add 768 when the layout changes there.
+- **Widths:** 1440 (desktop), **1920×710** (a short laptop window; it exposes bottom-of-page reveal bugs), 1280×720 (a common laptop), 1024 and 768 (tablets, where two columns collide), 390 and 320 (phones), and 844×390 (a phone on its side). Then drag once from 320 to 1920 and stop wherever something breaks.
 - **Phone heights:** a 390×844 viewport has none of a phone browser's toolbars. Also run 375×553 (an SE in Safari), 360×640, 393×660 and 402×756, and measure the clearances between the headline, the mark and the call to action (gotchas.md § Rendering and layout). An owner's phone screenshot is the test you failed.
 - **Themes:** light and dark if the site has both (set the stored theme, then reload).
 - **Reduced motion:** `page.emulateMedia({ reducedMotion: 'reduce' })`. Intro targets must be visible, no video may autoplay, tiles and counters show their end state.
@@ -63,6 +64,7 @@ Check every section in each of these:
 - **Auto-advance:** leave the page alone and log the active chapter and `currentTime` every second for 25 s.
 - **API branches:** call `fetch('/api/...')` from inside the page; fake responses with `page.route`.
 - **Keyboard:** tab through the page; every control reachable in reading order with a visible focus ring; the menu closes on Escape; galleries respond to arrow keys; closing a view gives focus back to what opened it.
+- **States:** screenshot the primary button, a link in running text, a field and a card in every state (rest, hover, press, focus, busy, done, failed, off), side by side, and look at the sheet. A touch screen gets something in place of hover.
 - **Sharpness:** in any large view, the image's `naturalWidth` is at least its displayed width times `devicePixelRatio`.
 - **Stillness:** what is meant to hold still (a held photograph, a settled name) keeps the same `transform` over half a second; under reduced motion, nothing moves on its own.
 
@@ -86,7 +88,7 @@ cp .env "$B/.env" 2>/dev/null || true     # when the build reads env values (pri
 
 ## 7. Platform checks
 
-- **iPhone Safari:** reload the page and check that the status bar keeps the page's color (gotchas.md § iOS status bar).
+- **iPhone Safari:** reload the page and check that the status bar keeps the page's color (gotchas.md § Mobile browsers).
 - **Bot checks:** headless browsers don't get Turnstile tokens on production hosts. Test the form end to end on localhost, or ask the owner to submit once from their browser.
 - **Functions:** run the host's local runner against the production build (for Cloudflare Pages: `npx wrangler pages dev out`) to exercise middleware, redirects and API routes with the production CSP.
 - **Deploy previews:** after pushing, wait for the preview build (`gh pr checks <n>`) and open it. A transient "failed to publish Functions" after assets uploaded is often a host-side hiccup; retry the deployment once before changing code.
@@ -115,3 +117,13 @@ cp .env "$B/.env" 2>/dev/null || true     # when the build reads env values (pri
 - **List where the visitor can stop.** In every pinned or scroll-driven scene, screenshot each position a visitor might rest on, including just before and after each hand-over. A half-blended frame at rest is a defect (gotchas.md § Motion and media).
 - **Speed up timed experiences** instead of waiting them out: an init script that scales `performance.now()` and the `requestAnimationFrame` timestamp by 30 runs a one-minute sequence in two seconds.
 - **Sound can't be heard here.** Check that the `AudioContext` is running after the click and that the mute toggle's state and stored choice are right; the owner listens on a device.
+
+## 10. Accessibility and speed
+
+- **Axe on every page:** `@axe-core/playwright` in a test, or `axe.min.js` injected through the browser. No serious or critical finding ships.
+- **Contrast:** every text token on every ground it sits on, computed from the tokens, in a table in DESIGN.md. A brand colour sampled from a logo is where it fails.
+- **Keyboard only,** from the first screen to the primary action (§ 5): focus kept inside an open menu or dialog, the page behind it inert, and focus returned on close. The menu button carries `aria-expanded`.
+- **A canvas or WebGL signature** has its text in the DOM and a way past it.
+- **At 200% zoom and with `forced-colors: active`,** nothing is lost.
+- **One screen-reader pass** of the first screen: what is announced, in what order.
+- **Speed on a production build,** phone profile: `npx lighthouse <url> --preset=perf --form-factor=mobile`. Largest paint under 2.5 s, layout shift under 0.1, interaction under 200 ms, or the report says what misses and why.

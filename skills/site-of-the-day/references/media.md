@@ -39,6 +39,8 @@ Three details decide whether it feels right. With `preload="none"` a chapter cli
 
 ## 3. Images
 
+**Direct the pictures before you size them.** Stock and generated pictures never stand for the client's place, people, product or work; a texture or a ground may be generated, and the report says so. Too few good pictures? Write the owner a shot list from the contract (each frame, its crop, the light, what must be in it) and build with the slots marked, never with stand-ins. Give every picture one treatment taken from the brand's material (two or three crop ratios, one grade, grain or none) and write it in DESIGN.md. Cut the phone crop for the phone with `<picture>`, set `sizes`, and give every picture an `alt` that says what it shows this visitor, or `alt=""` when it says nothing.
+
 - **Real outputs** (documents, templates, renders): WebP at about 2× the display size (`PIL ... .save(path, 'WEBP', quality=80, method=6)`). An A4 render at 840×1188 is about 45 KB.
 - **Convert PNG and JPEG photos to WebP** for mobile; keep PNG only where transparency and hard edges need it.
 - **Rounded icons for email:** bake the radius into the PNG with a mask; Outlook ignores `border-radius` on `<img>`.

@@ -19,9 +19,10 @@ Build it **still** first: tokens, the hero at desktop and phone width, then each
 
 ### Cinematic hero
 
-- **Composition.** Lay out a fixed-pixel scene (say 560×620) and scale the whole box per breakpoint (`scale-[0.6] sm:scale-[0.84] lg:scale-100`) with wrapper heights set to match. Responsive layered art without hand-tuning every element.
+- **Composition.** A fixed-pixel scene (say 560×620) scaled per breakpoint (`scale-[0.6] sm:scale-[0.84] lg:scale-100`, wrapper heights to match) works only for one picture with no text in it. Otherwise the phone gets its own composition: its own crop, its own order, the art full-bleed.
 - **Layers.** Nest three elements per layer: the outer one takes pointer parallax (`data-depth`, moved with `gsap.quickTo` on x and y), the middle one takes the intro animation, the inner one holds the static CSS `rotate`. Separate elements mean transforms never fight.
 - **The product is the art.** A real device frame with a real screen (media.md § App screenshots), a real document, the real mascot.
+- **Never hide the largest element** of the first screen (the headline or the hero picture): the browser counts the largest paint only once it shows, so an intro that hides it makes the page wait for the script. Move it with a transform from a visible state, or animate what is around it.
 - **No flash before the intro, and no blank hero without it.** An inline script in `<head>` adds a class to `<html>` (`document.documentElement.classList.add('intro')`). CSS hides intro targets only under `.intro` inside `@media (prefers-reduced-motion: no-preference)`; the timeline reveals them with `autoAlpha` and removes the class when it ends. A timeout in the same inline script removes the class after about 3 s if the timeline never started, so a slow or failed bundle still shows the hero. With scripts off or reduced motion, everything shows.
 
 ### Adaptive navbar
@@ -41,7 +42,7 @@ useEffect(() => {
 }, [pathname]);
 ```
 
-- Section links glide with the smooth scroller (`lenis.scrollTo('#id')`) on the home page and are `/#id` elsewhere. Page links get `aria-current="page"`.
+- Section links scroll to their target on the home page (`lenis.scrollTo('#id')` when the site uses smooth scroll) and are `/#id` elsewhere. Page links get `aria-current="page"`.
 - FAQ and Contact belong in the bar when visitors look for them.
 
 ### Phone menu
@@ -51,7 +52,7 @@ useEffect(() => {
 
 ### Languages and right to left
 
-A segmented control (`FR | EN`) with the current language marked, each label in its own language, not a flag toggle: flags are countries, not languages, and owners notice. Decide the URL scheme once: every language under its own prefix when they are equals, or the main one at the root (gotchas.md § Next.js, static exports and the edge). Localize the 404, and emit `hreflang` alternates (seo-standards.md).
+A segmented control with the current language marked, each language by its own name (Français, English, العربية; a code like `FR` only when the bar has no room, never for Arabic), not a flag toggle: flags are countries, not languages, and owners notice. Decide the URL scheme once: every language under its own prefix when they are equals, or the main one at the root (gotchas.md § Next.js, static exports and the edge). Localize the 404, and emit `hreflang` alternates (seo-standards.md).
 
 When a language is written right to left (Arabic, Hebrew, Persian):
 
@@ -60,6 +61,14 @@ When a language is written right to left (Arabic, Hebrew, Persian):
 - Arabic takes no letter-spacing and no capitals, needs more line height than Latin at the same size, and often a size step up to match its weight. Check headings at 320 in both scripts.
 - Give the script a real face, chosen in the type step (direction.md § 5): one family drawn for both scripts, or an Arabic face matched to the Latin's proportion and stroke (a portfolio pairs a Kufi for display with a Naskh for reading). Never the browser's fallback.
 - Write digits as the country does: Western digits in Morocco.
+
+For every language:
+
+- Dates, numbers and prices through `Intl` with the page's locale, never assembled by hand.
+- Never redirect by IP or browser language without a visible way back.
+- A phrase in another language inside a page gets its own `lang`.
+- Do the headline arithmetic per language (direction.md § 5), and subset each script's font file.
+- The form's errors, its success screen and the email the visitor gets are in the visitor's language.
 
 ## Telling the story
 
@@ -201,7 +210,7 @@ When one feature is the product's edge (its templates, its catalog), give it its
 - Logos rest in grey and take their own color on hover, only where hover exists: `@media (hover: hover) { .logo { filter: grayscale(1) } .logo:hover { filter: none } }`.
 - On phones, a deliberate grid (two columns by three rows) whose last cell reads "+12 more" beats a long scroll.
 - Lead it in order of the owner's priorities, not alphabetically.
-- **Carry the choice into the contact form.** The catalog's action links to `/contact?system=<slug>`. The form reads the parameter in a small client component (not the layout: see gotchas.md § Rendering), accepts only slugs from the catalog, preselects the topic and adds a line to the message. The team gets qualified leads.
+- **Carry the choice into the contact form.** The catalog's action links to `/contact?system=<slug>`. The form reads the parameter in a small client component (not the layout: see gotchas.md § Rendering and layout), accepts only slugs from the catalog, preselects the topic and adds a line to the message. The team gets qualified leads.
 
 ### Problem-to-answer illustrations
 
@@ -233,7 +242,7 @@ An embedded scheduling iframe clashes with the design and widens the CSP. Proxy 
 - **FAQ explorer.** Search that opens matching answers, a category rail tracked by IntersectionObserver, a grid-rows accordion and a contact fallback when nothing matches. On phones the grid needs `grid-cols-1` and `min-w-0` on the rail, or the chip row overflows the page. Link answers to the help center's guide where one exists.
 - **Changelog.** Built from git tags, the CHANGELOG and release milestones, dated by the store's release days, written for customers rather than developers, with hard terms linked to an explanation. An RSS feed lets followers subscribe. Keep it on the marketing site and link it from the help center.
 - **Legal pages.** A quiet closing card with ways to get help. Keep acronyms like "FAQ" intact if the button styles change case (`normal-case`).
-- **404.** Not a dead end: real exits and `robots: noindex`, in the site's own world. Its form follows the register's play level (direction.md § 8): a small toy the visitor can do where play is high, one exact sentence and the ways back where it is low.
+- **404.** Not a dead end: real exits and `robots: noindex`, in the site's own world. Its idea is in the contract (direction.md § 8); the play level sets how much the visitor can do there.
 
 ## Experience mode: portfolios and showcases
 

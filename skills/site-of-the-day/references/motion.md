@@ -15,8 +15,8 @@ Motion goes on after the site works still. It answers the visitor or tells the s
 
 The budget is an upper limit, not a checklist: at low energy (direction.md § 1) most of it stays unused.
 
-- **One choreographed intro**, run once, in the contract's motion line (direction.md § 7). On one site: masked line reveals, layered entrances, then a seal slamming with `power4.in`, a page jolt and an ink ring. A quiet site may have none.
-- **User-driven:** pointer depth on hero layers, hover sheen, magnetic calls to action, drag and keyboard on galleries.
+- **One choreographed intro**, run once, in the contract's motion line (direction.md § 7). What moves and how is the contract's, never this list's. A quiet site may have none.
+- **User-driven:** what answers the pointer, a drag or a key, named in the contract. A gallery takes drag and the keyboard.
 - **State-driven:** live demos, tiles that play once when scrolled into view (with a replay), stories that follow scroll and advance on their own after the visitor lingers.
 - **Scroll-linked:** transforms, opacity, a camera move. A scene that lifts or opens as you scroll (`scrub`), a trajectory that fills. Never video frames (§ 2).
 - **One or two signature moments** (direction.md § 8). Never several competing ones.
@@ -27,7 +27,7 @@ Avoid identical fade-ups on every block, ambient loops everywhere, hover lift on
 
 - Content is visible by default. Motion starts from an already-visible state, or it hides things only under a class an inline script sets, inside `@media (prefers-reduced-motion: no-preference)`, with a timeout that shows everything if the timeline never runs (building-blocks.md § Cinematic hero).
 - Animate `transform` and `opacity` first. `clip-path`, `filter`, `mask` and `backdrop-filter` are fine when they stay smooth on a mid-range phone. Never animate `top`, `left`, `width` or `height`.
-- Durations, distances and curves come from the contract's motion line (direction.md § 7). Without one: exponential ease-out for entrances, `power4.in` for impacts, no bounce.
+- Durations, distances and curves come from the contract's motion line (direction.md § 7). No motion line yet? Write one first (direction.md § 7): there is no fallback curve. Never bounce.
 - Calm beats clever. A 3D-flip dialog was rejected as "jerky"; a sheet that slides was praised.
 - Keep the footer, the closing call to action and anything near the bottom free of scroll reveals. Short screens may never scroll far enough to trigger them.
 - Every moving thing that lasts more than five seconds can be paused.
@@ -39,7 +39,7 @@ Avoid identical fade-ups on every block, ambient loops everywhere, hover lift on
 ## 3. The toolkit
 
 - **GSAP + ScrollTrigger** for timelines, scrubbed scroll and pinned scenes. Wrap everything in `gsap.matchMedia()` with `'(prefers-reduced-motion: no-preference)'`, and clean up with `ctx.revert()` on unmount.
-- **Lenis** for smooth scroll when the site is a story; drive ScrollTrigger from it, and use `lenis.scrollTo` for in-page links.
+- **Native scroll** by default. **Lenis** only when the contract names a scene that needs it (chapters that advance on their own), with the reason; then drive ScrollTrigger from it and use `lenis.scrollTo` for in-page links. Check the keyboard and find-in-page with it on.
 - **IntersectionObserver** for "play once when seen" and for reading lines.
 - **`requestAnimationFrame`** writing straight to the DOM for anything tied to video time or pointer position, so React doesn't re-render 60 times a second.
 - **CSS scroll-driven animations** (`animation-timeline: view()` / `scroll()`) for simple scroll-linked effects, inside `@supports (animation-timeline: scroll())` with a static fallback.
@@ -48,7 +48,7 @@ Avoid identical fade-ups on every block, ambient loops everywhere, hover lift on
 
 ## 4. Recipes
 
-Each recipe was one brand's device. Take its mechanics and traps; take the device only when the contract names it, with the inventory row that earns it (tells.md § Borrowed devices).
+Each recipe was one brand's device. Take its mechanics and traps; take the device only when the contract names it, with the inventory row that earns it (tells.md § Borrowed devices). Masked lines, pointer depth, a magnetic button and smooth scroll are on most award sites: check the board's trends (inspiration.md § 5) before you take one.
 
 - **Masked headline lines.** Each line in an `overflow-hidden` wrapper, the text rising from `yPercent: 110`. Add bottom padding and an equal negative margin to the mask so descenders aren't clipped, and check the accent face's descenders at the largest size.
 - **Pointer depth.** `gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3' })` per layer, scaled by `data-depth`; fine pointers only (`matchMedia('(pointer: fine)')`).
@@ -74,4 +74,5 @@ With `prefers-reduced-motion: reduce`: no intro, no autoplay, no parallax, no au
 - Keep main-thread work out of scroll handlers; read layout once, write in rAF.
 - Pause video, canvas and WebGL when off screen or when the tab is hidden (`document.visibilityState`).
 - Hero video: `playsInline muted loop preload="metadata"`, a poster, WebM first then MP4; play only while visible.
-- Check a mid-range phone profile in DevTools (4× CPU slowdown). If a moment drops below about 50 fps, simplify it before you polish it.
+- Check a mid-range phone in your own Chromium (verification.md § 9) with the CPU throttled 4× (`Emulation.setCPUThrottlingRate` over CDP), and record a trace. If a moment drops below about 50 fps, simplify it before you polish it.
+- Write the motion libraries' total gzipped size in the contract, and load anything the first screen doesn't use later.

@@ -10,13 +10,13 @@ Searched: <date>, <the Awwwards searches and filters you ran, e.g. /inspiration_
 
 One row per site, eight to twelve rows, about half from the business. Levels are low, middle or high against the web at large (direction.md § 1). Mark what you couldn't see as unchecked. These rows are evidence: later phases read only the counted section.
 
-| Site (link) | From | Award, year | Energy | Density | Boldness | Play | Faces | Palette (ground / text / accent) | Layout (grid; first three sections' verbs) | Motion (on arrival; what scroll drives; curve if the code shows it) | Signature | Its quality, in a sentence |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| <url> | <business or neighbour> | <SOTD 2025> | <low> | <middle> | <high> | <low> | <face, face> | <#hex / #hex / #hex> | <12 columns; browse, compare, book> | <lines rise; a pinned story; unchecked> | <the moment it is remembered for> | <what it does better than the rest> |
+| Site (link) | From | Award, year | Read | Energy | Density | Boldness | Play | Faces | Palette (ground / text / accent, shares) | Layout (grid; first three sections' verbs) | Motion (on arrival; what scroll drives; curve if the code shows it) | Signature | Tags | Its quality, in a sentence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| <url> | <business or neighbour> | <SOTD 2025, or no award> | <full, or three screens> | <low> | <middle> | <high> | <low> | <face, face> | <#hex 70% / #hex 25% / #hex 5%> | <12 columns; browse, compare, book> | <lines rise; a pinned story; unchecked> | <the moment it is remembered for> | <pinned-scene, serif-display> | <what it does better than the rest> |
 
 ## Counted (the only part later phases read)
 
-- **Trends to refuse** (a device on three or more sites): <device, on which sites>
+- **Trends to refuse** (a tag on three or more sites): <tag, on which sites>
 - **Theirs** (a device on one or two sites, its owner's signature): <device, site>
 - **Faces taken** (to the type step's ruled-out list): <faces>
 - **Where the category sits** on each axis: energy <level>, density <level>, boldness <level>, play <level>

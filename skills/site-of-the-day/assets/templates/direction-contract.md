@@ -1,6 +1,6 @@
 # Direction contract: <site>
 
-One page at most, a line or two per field. Written before code, shown to the owner with the type screenshots, audited in the critique. Never copied into shipped source, comments or data attributes.
+Two pages at most, a line or two per field; the working behind each field stays in its own file. Written before code, shown to the owner with the type screenshots, audited in the critique. Never copied into shipped source, comments or data attributes.
 
 **Mode:** <Persuade | Read | Experience>
 
@@ -14,7 +14,7 @@ Visitor test: <what the visitor would lose if the device were plain text>
 The two that lost: <idea> (<why>); <idea> (<why>)
 Assumes: <any fact about the material the idea depends on, and who confirms it>
 
-**Own world:** <palette as named tokens with proportions (60/30/10) and each accent's job; component language; the signature device>. Recognizable with all content removed.
+**Own world:** <palette as named tokens with proportions measured from the brand's material, and each accent's job; component language; the signature device>. Recognizable with all content removed.
 
 **Type:** <each face: source, licence, roles, and a reason that would be false for another brand; the faces ruled out and why>
 
@@ -24,18 +24,15 @@ Assumes: <any fact about the material the idea depends on, and who confirms it>
 
 **First viewport:** <what is where, at what scale, at 1440, at 390 and at about 553 px tall; the headline; the primary action and where it sits>
 
-**Acts:**
-```
-[ 1. Opening  ] <hero: what the visitor sees and does>
-[ 2. Middle   ] <each section: the visitor's verb and its layout word>
-[ 3. Finale   ] <closing line, actions, footer>
-```
+**Order:** <the visitor's jobs, each with its proof, in the order this visitor needs them, and why; then each section's verb and layout word>
 
 **Signature moments (one or two):** <what, where, and the reduced-motion version; say whether the live thing is one of them>
 
 **Live thing:** <what the visitor can do with real content>
 
-**404:** <the idea, from the same world as the hero, at the play level>
+**States:** <how a control answers hover, press, focus, busy, done, failed and off, in this brand's material; what a touch screen gets in place of hover>
+
+**404:** <its own idea, from an inventory row the hero didn't use; the play level sets how much the visitor can do there>
 
 **Feel gate:** <what the owner will open and scroll, and when>
 
@@ -43,4 +40,4 @@ Assumes: <any fact about the material the idea depends on, and who confirms it>
 
 **Proof:** <which ledger claims each section carries>
 
-**Done when:** verified at 1440, 1920×710, 390, 320 and the phone heights, every theme, reduced motion, production build; critique ≥ 9 or the gap reported.
+**Done when:** verified at the widths and phone heights of verification.md § 3, every theme, reduced motion, production build; axe and speed as verification.md § 10; critique ≥ 9 or the gap reported.

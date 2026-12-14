@@ -94,7 +94,7 @@ A Next.js static export (`output: 'export'`) with Pages Functions for the few dy
 - Tag links between the company's own properties with UTM parameters (`utm_source=<site>&utm_medium=referral&utm_campaign=<placement>`), but not redirects or `llms.txt`.
 - Lighthouse's simulated mobile LCP on a framework site can sit far above the observed LCP; check the observed value before chasing it.
 - Analytics that set third-party cookies lower Lighthouse Best Practices. That is a trade-off the owner chooses knowingly, with the privacy policy and any consent banner updated to match; record it so later audits don't "fix" it.
-- For a team that needs to see progress, keep a before/after report (delivery.md § Progress report).
+- For a team that needs to see progress, keep a before/after report (delivery.md § 4).
 
 ## 9. Verify
 

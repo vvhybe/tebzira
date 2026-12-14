@@ -1,4 +1,4 @@
-# Phase 7b: Critique, scored
+# Phase 7: Critique, scored
 
 Passing the scripted checks means nothing broken was measured. It says nothing about whether the site is good. This file is how you find out, and the rule is simple: **you don't report the work as done until your own written critique scores it 9 or higher**, or your report says plainly what keeps it below.
 

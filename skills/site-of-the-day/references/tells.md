@@ -43,7 +43,7 @@ To name an earned tell for the scanner, put `site-of-the-day-allow: <rule> <reas
 | Tiny tracked uppercase eyebrow above every heading | Fold it into the heading or delete it |
 | Pill badge above the headline ("New", "Introducing") | Say it in the supporting sentence |
 | 01 / 02 / 03 section numbering | Order shown by position, scale or the words; a real `<ol>` when it is a list |
-| Every section centered | Left-anchored by default, one centered moment |
+| Every section centered | Alignment from each section's content frame (direction.md § 6); one centered moment at most |
 | Every section the same layout family | A different composition from each neighbor |
 | A distinctive first screen followed by stock blocks | The idea carried into pricing, FAQ, footer and 404 |
 | Emoji or Unicode glyphs as icons | One drawn icon library, one stroke and weight |
@@ -63,7 +63,7 @@ To name an earned tell for the scanner, put `site-of-the-day-allow: <rule> <reas
 | Ambient loops everywhere | One moving picture with a purpose and a pause control |
 | Effects from an animated-component collection, as they ship: beam or particle backgrounds, shimmer buttons, spotlight and tilt cards, scrambled text | One signature built from the brand's material on the contract's motion line; a collection's component only as its start, rebuilt |
 | A reveal that fails and leaves a blank band | Content visible by default; motion enhances |
-| Bounce easing | Exponential ease-out |
+| Bounce easing | The curve of the contract's motion line |
 | Video or image frames scrubbed by the scroll | Real-time video; the scroll moves a mask or a camera |
 | A pinned scene many screens long | About two screens, the next content in sight |
 | Sound the visitor didn't start (an ambient bed, sound on hover or on arrival), even behind a toggle | None. Sound inside an experience the visitor starts, with a visible mute (media.md § 11), or the work's own sound on request |

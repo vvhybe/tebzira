@@ -3,13 +3,14 @@ version: alpha
 name: <site>-design-system
 description: <one sentence: the brand's visual world and its signature, as built>
 
+# Delete any token this site doesn't use. Proportions are measured, not assumed.
 colors:
-  ground: "<#hex>"          # ~60% of the surface
-  ground-alt: "<#hex>"      # the alternate section ground (dark or light)
+  ground: "<#hex>"          # <share>% of the surface
+  ground-alt: "<#hex>"      # only if the site changes ground, and why
   ink: "<#hex>"             # body text on ground
   ink-muted: "<#hex>"       # secondary text; tinted, never plain grey
-  brand: "<#hex>"           # ~30%: support fields, the brand's own color
-  accent: "<#hex>"          # ~10%: the primary action only
+  brand: "<#hex>"           # <share>%: the brand's own color, and where
+  accent: "<#hex>"          # <share>%: its one job
   signal: "<#hex>"          # one job only (e.g. data, or problems)
   on-brand: "<#hex>"
 
@@ -27,12 +28,12 @@ typography:
     lineHeight: <n>
   body:
     fontFamily: "<Body face>, <fallbacks>"
-    fontSize: 16px
-    lineHeight: 1.55
+    fontSize: <px>
+    lineHeight: <n>
   caption:
     fontFamily: "<face>"
-    fontSize: 13px
-    lineHeight: 1.4
+    fontSize: <px>
+    lineHeight: <n>
 
 spacing:
   section-y: <px, desktop>
