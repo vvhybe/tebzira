@@ -1,0 +1,27 @@
+# Inspiration board: <client>
+
+Fill this first, once you know the client (inspiration.md). Keep it and its screenshots in the scratchpad: the sites are other people's work.
+
+Business: <in a gallery's words, e.g. yoga>
+Neighbours: <e.g. fitness, because the visitor trains the same body; beauty, because both sell how the visitor will feel>
+Searched: <date>, <the Awwwards searches and filters you ran, e.g. /inspiration_search/yoga/, /fitness/, /beauty/, sites of the day>
+
+## The sites
+
+One row per site, eight to twelve rows, about half from the business. Levels are low, middle or high against the web at large (direction.md § 1). Mark what you couldn't see as unchecked. These rows are evidence: later phases read only the counted section.
+
+| Site (link) | From | Award, year | Energy | Density | Boldness | Play | Faces | Palette (ground / text / accent) | Layout (grid; first three sections' verbs) | Motion (on arrival; what scroll drives; curve if the code shows it) | Signature | Its quality, in a sentence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| <url> | <business or neighbour> | <SOTD 2025> | <low> | <middle> | <high> | <low> | <face, face> | <#hex / #hex / #hex> | <12 columns; browse, compare, book> | <lines rise; a pinned story; unchecked> | <the moment it is remembered for> | <what it does better than the rest> |
+
+## Counted (the only part later phases read)
+
+- **Trends to refuse** (a device on three or more sites): <device, on which sites>
+- **Theirs** (a device on one or two sites, its owner's signature): <device, site>
+- **Faces taken** (to the type step's ruled-out list): <faces>
+- **Where the category sits** on each axis: energy <level>, density <level>, boldness <level>, play <level>
+- **The bar** (the two or three sites the build has to beat): <sites, and why>
+- **Nearest competitor** (for the competitor test): <name, link, or "unchecked: from memory">
+- **Qualities to carry** (one per site at most, never a mechanism): <quality, from which site>
+- **Gaps** (what no site does for its visitor; a question for discovery, not an idea): <gap>
+- **Dead or unreachable:** <site, what happened>

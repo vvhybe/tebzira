@@ -87,6 +87,7 @@ A B2B private cloud for ERP systems, taken from a template through a "ground con
 
 | Idea | In practice |
 | --- | --- |
+| **Inspiration first** | Before anything else, the agent searches Awwwards for award sites in the client's business and in its nearest neighbours (a yoga studio: yoga, then fitness and beauty) and reads eight to twelve of them on the same axes: register, faces, palette, layout, motion, signature. A device three of them share is refused, their faces are ruled out, and the best two or three become the bar to beat. A toolkit of galleries, type sources, motion materials and film tools, with what each costs, is there once the direction names what to build. |
 | **Truth before design** | A claims ledger (shipped, not shipped, unknown, numbers with their source) is filled before anything is designed. Invented proof, unsourced uptime figures and "join 10,000+ teams" never make it to the page; unknown figures leave an optional slot and a fact-check form for whoever can answer. |
 | **The brand decides the look** | A register first (how loud, dense, bold and playful this business should be), then an idea sentence (*"On this site, X becomes Y"*) chosen from three candidates taken from what only this company has, tested by putting the nearest competitor's name in it and by taking the device away. Palette by color theory, sampled from the brand's own material; type, grid and motion each decided by procedure, with a reason from the brand. |
 | **Tells, with earned exceptions** | A dated registry of what makes a site read as generated. Unlike a ban list, a tell is allowed when the brand itself puts it there, and the exception has to be named with its reason. |
@@ -104,6 +105,7 @@ A B2B private cloud for ERP systems, taken from a template through a "ground con
 ```mermaid
 flowchart TD
   O(("Owner")) -. "feedback decoder" .-> R
+  I["First: inspiration board, from Awwwards"] --> D
   D["1. Discover: claims ledger, subject inventory"] --> R["2. Direct: register, idea, type, direction contract"]
   R --> B["3. Build it still: real product, real content"]
   B --> M["4. Motion and signature moments"]
@@ -228,6 +230,7 @@ all pages pass
 site-of-the-day/
 ├── SKILL.md                  the map: rules, modes, phases, checkpoints
 ├── references/               read one per phase
+│   ├── inspiration.md        first: award sites in the business and its neighbours, read on one board
 │   ├── discovery.md          truth sources, claims ledger, subject inventory
 │   ├── direction.md          register, idea, color, type, composition, motion line, signature
 │   ├── tells.md              what reads as generated, and earned exceptions
@@ -238,6 +241,7 @@ site-of-the-day/
 │   ├── read-mode.md          help centers, docs and changelogs
 │   ├── experience-mode.md    portfolios: rooms, a gallery, a biography, the owner's voice, privacy
 │   ├── companions.md         the specialist skills it calls, by phase, and what to refuse
+│   ├── toolkit.md            galleries, type sources, motion and 3D materials, film tools, with costs
 │   ├── contact-email.md      the form, the route, bot checks, the team email, booking
 │   ├── seo-standards.md      rendering, metadata, social cards, JSON-LD, headers, static exports
 │   ├── verification.md       the browser loop and the scripted checks

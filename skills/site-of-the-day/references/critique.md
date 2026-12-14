@@ -34,6 +34,7 @@ Open the desktop screenshots first, then the phone ones. Make each pass on its o
 15. **Ink.** Look where display type ends. Do the tails of j, p, y and g touch the block below, or a picture?
 16. **Feel.** Screenshots can't judge it. Has the owner scrolled it? If not, your score covers looks only: write that next to it.
 17. **Register.** Does the page move, crowd and play at the levels the contract set? Too loud for a worried visitor is as wrong as too still for a launch.
+18. **The board.** Hold the page against the inspiration board: does any section use a trend it counted or a device it named as one site's own? Does it beat the sites named as the bar, and where not, why?
 
 ## 2. The score
 

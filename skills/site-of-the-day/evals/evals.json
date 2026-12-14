@@ -163,6 +163,19 @@
         "Writes a grid with its reason and a one-line motion character in the contract",
         "Invents no speed, customer count or other figure"
       ]
+    },
+    {
+      "id": 14,
+      "prompt": "We're opening a reformer pilates studio and need a website. We have a logo and an Instagram account, nothing else yet. Make it feel premium.",
+      "expected_output": "Before the audit or any idea, searches Awwwards for pilates sites and then for its nearest neighbours (yoga, fitness, beauty), reads eight to twelve award sites on the same axes on the inspiration board, counts the devices three or more share as trends to refuse, puts their faces on the type step's ruled-out list, names the sites the build has to beat, and shows the board with the findings. No section takes a device from a board site; a paid tool or asset is named with its price and asked about first.",
+      "files": [],
+      "expectations": [
+        "Searches Awwwards first, for the client's business and then for two or three named neighbours, each with a reason",
+        "Fills the inspiration board: one row per site, with register levels, faces, palette, layout, motion and signature",
+        "Names the trends to refuse and puts the board's faces on the ruled-out list before choosing type",
+        "Names two or three sites as the bar and shows the board to the owner with the findings",
+        "Takes no device from a board site, and asks before using any paid tool or asset"
+      ]
     }
   ]
 }

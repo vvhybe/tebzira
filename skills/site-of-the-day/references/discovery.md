@@ -13,7 +13,7 @@ Goal: know what the company or product really is before designing anything. End 
 
 ## 1. Audit the current site
 
-**No site yet?** Skip the audit and study the category instead. Take three to five sites: the nearest competitors and any the owner points to. For each, note its face, its palette and its signature device. A device three of them share is this year's trend, so refuse it: one portfolio's study found three of five references showing work on curved 3D screens, and stayed off them. Their faces go on the ruled-out list of the type step (direction.md § 5), and the nearest competitor's name goes into the competitor test (direction.md § 2). When the owner names none, search as a customer would (the job and the city, in their language) and take the first real businesses. With no network, write the category's habits from memory, mark them unchecked, and ask the owner for two names.
+The inspiration board comes first (inspiration.md). **No site yet?** Skip the audit: the board is the study of the category. Go on to § 2.
 
 With a site:
 
@@ -100,12 +100,13 @@ List eight to twelve things that belong to this company and no competitor. The i
 - **Logo layers.** Foreground and background PNGs make a proper maskable icon; an SVG logo serves BIMI and favicons.
 - **No logo?** Set the name in the site's face as the wordmark and make the icon from it. Propose a mark only if the owner asks; never invent one.
 - **3D and character sources.** Before building a mascot or a 3D object, ask whether the owner has a source model (`.blend`, `.glb`, `.fbx`). Owners reject approximations of their own brand (three-d.md).
-- **Inspiration the owner names.** Study what those sites do well (an illustration language, a frame system, density, tone), not their look. Write down what transfers.
+- **Inspiration the owner names.** Add those sites to the inspiration board and read them on its axes (inspiration.md § 4). Carry what they do well (an illustration language, a frame system, density, tone), never their look.
 
 ## 6. Report
 
 Before the big build, tell the owner in a few lines:
 
+- the inspiration board's counted section: the bar, the trends you will refuse, the gaps
 - what's broken on the site now
 - what's inaccurate, and what you will remove until it is sourced
 - which assets you found, and which you still need

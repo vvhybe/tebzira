@@ -16,6 +16,7 @@ A method for making a site its owner is proud to show, whether you start from no
 The site is finished when all of these hold, and not before:
 
 - Every claim on the site traces to a source you can name: product code, legal text, the billing system, or the owner's written answer.
+- It started from an inspiration board: award sites in the client's business and its nearest neighbours, read on the same axes. No section takes a device from the board or a trend it counted ([inspiration.md](references/inspiration.md)).
 - The design comes from the brand's own material; its idea fails the competitor test and passes the visitor test; its register, type, grid and motion each have a reason from this brand ([direction.md](references/direction.md)).
 - The brand is exact: the name as the brand file writes it, the real logo at every size, the owner's own fonts and colors where they exist.
 - One or two signature moments at the register the direction contract sets (something the visitor does, watches or stops at); everything else is disciplined. Each section's device comes from its own content: no two sections share one.
@@ -41,6 +42,7 @@ The site is finished when all of these hold, and not before:
 11. **Feel outranks screenshots.** Scroll moves transforms and cameras, never video frames. Pinned scenes stay near two screens. No sound the visitor didn't start. When an owner likes the idea and rejects how it behaves, keep the idea and change the mechanism.
 12. **Same craft, never the same device.** When the owner points at a finished section as the bar ("do it like that one"), they mean its level, not its mechanism. A gallery is browsed, a biography is read, a body of work is investigated: each gets a device made from its own content. A device that fits one section reads as a copy in the next. A device is how a section's content is arranged and handled, not an effect: a table set well is one. Sections differ in device and share one language (type, palette, spacing, the motion line).
 13. **Taste is decided, not defaulted.** The register, the type, the grid and the motion are written in the direction contract before code, each with a reason from this brand. An agent's defaults are the same on every brief, which is why sites built on them look alike: a value with no reason is one of them.
+14. **Inspiration first.** Once you know the client, and before the audit, search Awwwards for sites in its business, then in its nearest neighbours (for yoga: fitness and beauty), and read each one on the same axes. The board sets the bar and names what to refuse, the trends and each site's own signature; it never supplies a device. Every later choice is made knowing it.
 
 ## First, pick the mode
 
@@ -60,12 +62,13 @@ Work through the phases in order. Read each reference when you reach its phase, 
 
 | Phase | Do | Read |
 | --- | --- | --- |
+| First. Inspiration | Name the client's business and its two or three nearest neighbours, search Awwwards for each, read 8 to 12 live sites on the same axes, count the trends and each site's own signature | [inspiration.md](references/inspiration.md) |
 | 0. Kickoff | Branch off the default branch, start the dev server (note the real port), capture the "before" set for the report when there is a site already | [verification.md](references/verification.md) § 1 |
-| 1. Discovery | Audit the site (with none, study its category), find the truth sources, write the claims ledger, the subject inventory and the visitor's jobs, collect brand material, report findings | [discovery.md](references/discovery.md) |
-| 2. Direction | Set the register, find the idea among three candidates, set palette, type (from rendered specimens), composition and the motion line, pick the signature moments, write the direction contract and a first DESIGN.md, show it | [direction.md](references/direction.md), [tells.md](references/tells.md) |
+| 1. Discovery | Audit the site (with none, the board is the study), find the truth sources, write the claims ledger, the subject inventory and the visitor's jobs, collect brand material, report findings | [discovery.md](references/discovery.md) |
+| 2. Direction | Set the register, find the idea among three candidates, set palette, type (from rendered specimens), composition and the motion line, pick the signature moments, write the direction contract and a first DESIGN.md, show it | [direction.md](references/direction.md), [tells.md](references/tells.md), [toolkit.md](references/toolkit.md) § 3 |
 | 2b. Feel gate | Build only the first screen and first scroll on the real stack; the owner opens it and scrolls it; change the mechanism, not the idea | [direction.md](references/direction.md) § 12 |
 | 3. Build it still | Tokens, the hero, each act with real content, the inner pages. Motion off in your head | [building-blocks.md](references/building-blocks.md), [media.md](references/media.md), [read-mode.md](references/read-mode.md), [experience-mode.md](references/experience-mode.md) |
-| 4. Motion and signature | One choreographed intro, state-driven moments, the signature. 3D only when it earns its place | [motion.md](references/motion.md), [three-d.md](references/three-d.md) |
+| 4. Motion and signature | One choreographed intro, state-driven moments, the signature. 3D only when it earns its place | [motion.md](references/motion.md), [three-d.md](references/three-d.md), [toolkit.md](references/toolkit.md) § 4 and 5 |
 | 5. Contact and conversion | Shared validation, the form, an edge route, a designed notification email, booking or lead prefill | [contact-email.md](references/contact-email.md) |
 | 6. SEO and standards | Server rendering, metadata, social cards, structured data, crawler files, headers. Its own stacked PR | [seo-standards.md](references/seo-standards.md) |
 | 7. Verify and critique | Browser loops at every width and theme, the scripted checks, a production build, then the scored critique, up to three rounds | [verification.md](references/verification.md), [critique.md](references/critique.md) |
@@ -86,6 +89,8 @@ This skill runs the whole job and calls specialists for range. At each phase, if
 | 8 Ship | `commit-commands`, `/ship` when the owner types it |
 
 **Stack.** The recipes shipped on Next.js, React, Tailwind and GSAP, hosted on Cloudflare Pages, and the snippets show that stack. The method, the checks and most scripts don't depend on it: on Astro, SvelteKit, Nuxt or plain HTML, keep the rule and translate the recipe to the target's own framework and versions. With no repo yet, pick the lightest stack that carries the signature and say why in the contract: this one is a default to justify, not a given.
+
+**Tools.** [toolkit.md](references/toolkit.md) lists the galleries, type sources, motion and 3D materials, and mockup and film tools that hold up, with what each costs. Reach for one once the direction contract names what it builds; a paid one is the owner's call.
 
 ## Scripts
 
@@ -108,6 +113,7 @@ Copy into the target repo or the scratchpad and adapt:
 - `assets/render-email.ts`: renders React Email templates to HTML without `react-dom/server`, for edge routes.
 - `assets/JsonLd.tsx`: a JSON-LD script tag that is safe to embed.
 - `assets/ScrollTriggerRefresh.tsx`: re-measures GSAP scroll triggers whenever the page height changes.
+- `assets/templates/inspiration-board.md`: one row per site on the same axes, then the trends to refuse, the faces taken and the bar (first step).
 - `assets/templates/claims-ledger.md`: shipped, not shipped, unknown and numbers, each with a source (phase 1).
 - `assets/templates/direction-contract.md`: the register, the idea and the two that lost, type, grid and motion with their reasons, the first viewport, the signatures and the brand exceptions (phase 2).
 - `assets/templates/critique-round.md`: the scored critique, one block per round (phase 7).
@@ -119,7 +125,8 @@ Copy into the target repo or the scratchpad and adapt:
 Confirm these before publishing anything that depends on them. Ask once with options; don't stall the build:
 
 - the brand file: the exact written name, the logo source, the fonts, and the owner's other products
-- the nearest competitors, and any site the owner points to as a reference: their faces and devices are ruled out, not borrowed
+- the inspiration board, the nearest competitors and any site the owner points to as a reference: their faces and devices are ruled out, not borrowed
+- any paid tool or asset, with its price and licence, before you use it
 - launch status and store availability, from the live store listing rather than env flags
 - prices and plans, and their source
 - a professional code (medicine, law, finance) that limits what the site may say or show
