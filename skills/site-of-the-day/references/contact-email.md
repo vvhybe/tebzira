@@ -2,6 +2,8 @@
 
 A contact form that doesn't deliver is worse than none. This phase makes the form truthful, bot-resistant and pleasant for the team that receives it.
 
+**No form when none is wanted.** When the owner takes contact by phone, WhatsApp or email only, the action is a link built into the design (`tel:`, a message with its first line prefilled, an address kept out of the HTML and decoded in the browser as experience-mode.md § 7 describes), and no form collects what they didn't ask for, least of all health details or a child's.
+
 ## Contents
 
 1. Shared data and validation

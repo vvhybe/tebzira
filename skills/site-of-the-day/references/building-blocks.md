@@ -1,12 +1,12 @@
 # Phase 3: Building blocks
 
-Patterns that shipped, with the traps each one hit. Adapt every one to the new brand and to the target repo's versions: Tailwind 4 has `@theme`, `@utility`, `size-*` and `bg-linear-*`; Tailwind 3 needs `theme.extend` and plugins. The snippets are minimal sketches in React and TypeScript, not drop-in components.
+Patterns that shipped, with the traps each one hit. Each block is two things: a device that belonged to one brand, and traps that belong to everyone. Read a block when the contract names a device of its kind; ideas come from the inventory (direction.md § 2), never from browsing this file. Adapt every one to the new brand and to the target repo's versions: Tailwind 4 has `@theme`, `@utility`, `size-*` and `bg-linear-*`; Tailwind 3 needs `theme.extend` and plugins. The snippets are minimal sketches in React and TypeScript, not drop-in components.
 
 Build it **still** first: tokens, the hero at desktop and phone width, then each section with real content. Motion comes in phase 4.
 
 ## Contents
 
-- Hero and navigation: cinematic hero, adaptive navbar, phone menu, language switch
+- Hero and navigation: cinematic hero, adaptive navbar, phone menu, languages and right to left
 - Telling the story: scroll story with pinned film, live preview button, walk-through countdown, trail map, a minute the visitor can do
 - Showing the product: live UI tiles, interactive product demo, coverflow gallery with floating stats, spotlighting the differentiator
 - Company and B2B: catalog with real logos and lead prefill, problem-to-answer illustrations, honest comparison, own booking UI
@@ -49,9 +49,17 @@ useEffect(() => {
 - A solid panel under the bar that closes on Escape, an outside `pointerdown` and a route change. Translucent panels let the hero text ghost through.
 - **Every action in the bar is also in the menu**, the primary one included. A contact button that is hidden on phones and missing from the menu is a lost lead.
 
-### Language switch
+### Languages and right to left
 
-A segmented control (`FR | EN`) with the current language marked, not a flag toggle: flags are countries, not languages, and owners notice. Keep the default locale in the URL scheme, localize the 404, and emit `hreflang` alternates (seo-standards.md).
+A segmented control (`FR | EN`) with the current language marked, each label in its own language, not a flag toggle: flags are countries, not languages, and owners notice. Decide the URL scheme once: every language under its own prefix when they are equals, or the main one at the root (gotchas.md § Next.js, static exports and the edge). Localize the 404, and emit `hreflang` alternates (seo-standards.md).
+
+When a language is written right to left (Arabic, Hebrew, Persian):
+
+- Set `lang` and `dir="rtl"` on `<html>` per locale, and use logical properties everywhere (`ms-*`, `ps-*`, `start-*`, `text-start`, `inset-inline`), so each composition mirrors on its own.
+- Mirror the layout, never the content: photographs, logos, art, code and phone numbers stay as they are. Wrap numbers and Latin names in `dir="ltr"` with `unicode-bidi: isolate`.
+- Arabic takes no letter-spacing and no capitals, needs more line height than Latin at the same size, and often a size step up to match its weight. Check headings at 320 in both scripts.
+- Give the script a real face, chosen in the type step (direction.md § 5): one family drawn for both scripts, or an Arabic face matched to the Latin's proportion and stroke (a portfolio pairs a Kufi for display with a Naskh for reading). Never the browser's fallback.
+- Write digits as the country does: Western digits in Morocco.
 
 ## Telling the story
 
@@ -197,7 +205,7 @@ When one feature is the product's edge (its templates, its catalog), give it its
 
 ### Problem-to-answer illustrations
 
-B2B visitors need to see their problem understood before they see a product. A language that worked for a cloud company, inspired by large infrastructure sites:
+B2B visitors need to see their problem understood before they see a product. Draw it in a language from the client's own world: their documents, their tools' diagrams. The one below was a cloud company's, taken from infrastructure diagrams; keep its method, not its look:
 
 - Problems drift as noise over a jagged line in a warning color, cross into the brand's panel, and the line runs flat with a pill naming the fix.
 - Before/after diagrams: scattered blocks, tangled wires and a variable bill against one private cloud, one contact and a flat bill.
@@ -220,12 +228,12 @@ An embedded scheduling iframe clashes with the design and widens the CSP. Proxy 
 
 ## Inner pages
 
-- **Page hero.** One dark-stage hero for inner pages with breadcrumbs (emit `BreadcrumbList` JSON-LD from it), the heading and a CSS rise-in. No scroll triggers.
+- **Page hero.** One hero for inner pages, on the site's own ground, with breadcrumbs (emit `BreadcrumbList` JSON-LD from it), the heading and a CSS rise-in. No scroll triggers.
 - **Footer.** Static, the same on every page, no reveal animations, so it shows even on short screens. It closes the page; it isn't a sitemap dump.
 - **FAQ explorer.** Search that opens matching answers, a category rail tracked by IntersectionObserver, a grid-rows accordion and a contact fallback when nothing matches. On phones the grid needs `grid-cols-1` and `min-w-0` on the rail, or the chip row overflows the page. Link answers to the help center's guide where one exists.
 - **Changelog.** Built from git tags, the CHANGELOG and release milestones, dated by the store's release days, written for customers rather than developers, with hard terms linked to an explanation. An RSS feed lets followers subscribe. Keep it on the marketing site and link it from the help center.
 - **Legal pages.** A quiet closing card with ways to get help. Keep acronyms like "FAQ" intact if the button styles change case (`normal-case`).
-- **404.** A signature moment, not a dead end (direction.md § 6), with real exits and `robots: noindex`. Make it a small toy from the site's own world: something the visitor can do, not only look at.
+- **404.** Not a dead end: real exits and `robots: noindex`, in the site's own world. Its form follows the register's play level (direction.md § 8): a small toy the visitor can do where play is high, one exact sentence and the ways back where it is low.
 
 ## Experience mode: portfolios and showcases
 

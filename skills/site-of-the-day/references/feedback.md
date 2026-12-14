@@ -13,10 +13,10 @@ Owners rarely speak in design terms. They say "not enough spice" or "it looks ch
 | The owner says | It means | Do |
 | --- | --- | --- |
 | "Not enough spice. It's just 'we added a video'." | The change is an addition, not an upgrade. The site still doesn't show off the product. | More product, more interaction, more depth: a live demo, real artifacts, a story that moves. Not more decoration. |
-| "It feels like PowerPoint, not a website." | Stacked centered blocks that each fade in. | Composition: pinned stories, layered depth, interactive demos, state-driven motion (motion.md). |
+| "It feels like PowerPoint, not a website." | Stacked centered blocks that each fade in. | Composition from each section's content and verb (direction.md § 6), a live demo of the core job, motion that answers (motion.md). Not a pinned story by reflex. |
 | "I want #upgrade, not #update." | A plain label where a crafted moment belongs. | Turn the call to action into a moment: a live preview capsule with a progress ring and chapter captions instead of "Watch in 23 seconds". |
 | "Not the kind of spice I'm looking for. I want a full renovation." | A light-touch pass was offered for a request that wanted a new direction. | Start from discovery and the idea sentence again; propose a whole direction, palette to mascot. |
-| "The colors are out of balance. We need color theory." | Proportion and temperature are off, not one hex. | A temperature contrast (complementary warm against cool) and 60/30/10 proportions; accents with single jobs (direction.md § 3). |
+| "The colors are out of balance. We need color theory." | Proportion and temperature are off, not one hex. | A temperature contrast (complementary warm against cool) and 60/30/10 proportions; accents with single jobs (direction.md § 4). |
 | "All indigo is boring, the average purple AI style." | One generated hue everywhere. | The product's own palette and icon tones, varied per topic. |
 | "The contrast looks forced." | A saturated brand color slammed against white. | Tints and mid-tones between them; keep contrast natural. |
 | "It's a cheap replica with a wide head." | An approximation of the brand's own mark. | Get the source asset (the owner's model) and pass the exactness gate (three-d.md). |
@@ -44,7 +44,7 @@ Owners rarely speak in design terms. They say "not enough spice" or "it looks ch
 | "Don't let this masterpiece be shy in the menu." | A signature hidden behind a link. | Its own page with SEO, a door on the home page, and the 404 (building-blocks.md § A minute the visitor can do). |
 | "We're missing sound for this." (after "creepy noise" elsewhere) | Sound inside an experience the visitor starts is welcome; ambient sound is not. | Sound made in the browser, started by their click, with a visible mute that is remembered (media.md § 11). |
 | "What's the point of that sticky line?" | A component that outlived the concept it was built for. | Keep its best idea in the smallest form (a scroll sensor that appears only when rushed) or remove it. |
-| "I didn't mean copy cat. Where is my personal touch? I'm just a copy, a Frankenstein." | A reference's device was rebuilt almost as is (its loader, its silk background). | Name the quality they liked in the reference, then find the owner's own version of it in their material (direction.md § 1). |
+| "I didn't mean copy cat. Where is my personal touch? I'm just a copy, a Frankenstein." | A reference's device was rebuilt almost as is (its loader, its silk background). | Name the quality they liked in the reference, then find the owner's own version of it in their material (direction.md § 2). |
 | "Don't copy the style of the gallery. That floating style only works for pictures; I need a strategy that suits a biography." | A device that fits one section was reused for another. | Same craft, new device, made from the new section's content (SKILL.md ground rule 12; experience-mode.md § 4). |
 | "It's about me, my brand and my work. It's called the work for a reason." | Content hung in a room that isn't about it (drawings on the work's wall). | Take it down and give it its own room (experience-mode.md § 1). |
 | "The comic style can and will not contain my photos." | Content has outgrown the device it lives in. | Give it a section of its own, and hand off between the two (experience-mode.md § 5). |

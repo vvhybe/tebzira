@@ -7,7 +7,7 @@
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-0b0b0b?style=flat" alt="MIT license"></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent%20Skills-compatible-0b0b0b?style=flat" alt="Agent Skills compatible"></a>
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-0b0b0b?style=flat" alt="Claude Code plugin"></a>
-  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/site--of--the--day-v3.0.0-0b0b0b?style=flat" alt="site-of-the-day v3.0.0"></a>
+  <a href="../../CHANGELOG.md"><img src="https://img.shields.io/badge/site--of--the--day-v3.1.0-0b0b0b?style=flat" alt="site-of-the-day v3.1.0"></a>
 </p>
 
 # site-of-the-day
@@ -88,7 +88,7 @@ A B2B private cloud for ERP systems, taken from a template through a "ground con
 | Idea | In practice |
 | --- | --- |
 | **Truth before design** | A claims ledger (shipped, not shipped, unknown, numbers with their source) is filled before anything is designed. Invented proof, unsourced uptime figures and "join 10,000+ teams" never make it to the page; unknown figures leave an optional slot and a fact-check form for whoever can answer. |
-| **The brand decides the look** | An idea sentence (*"On this site, X becomes Y"*) taken from what only this company has, tested by putting the nearest competitor's name in it. Palette by color theory, sampled from the brand's own material. |
+| **The brand decides the look** | A register first (how loud, dense, bold and playful this business should be), then an idea sentence (*"On this site, X becomes Y"*) chosen from three candidates taken from what only this company has, tested by putting the nearest competitor's name in it and by taking the device away. Palette by color theory, sampled from the brand's own material; type, grid and motion each decided by procedure, with a reason from the brand. |
 | **Tells, with earned exceptions** | A dated registry of what makes a site read as generated. Unlike a ban list, a tell is allowed when the brand itself puts it there, and the exception has to be named with its reason. |
 | **Three modes** | Persuade (product and company sites), Read (help centers, docs, changelogs) and Experience (portfolios, galleries, biographies) each get their own rules. A help center is not a landing page, and a biography is not a gallery. |
 | **Same craft, never the same device** | When an owner says "do it like that section", they mean its level. Each section gets a device made from its own content: a gallery is browsed, a biography is read, a body of work is investigated. |
@@ -104,7 +104,7 @@ A B2B private cloud for ERP systems, taken from a template through a "ground con
 ```mermaid
 flowchart TD
   O(("Owner")) -. "feedback decoder" .-> R
-  D["1. Discover: claims ledger, subject inventory"] --> R["2. Direct: idea sentence, direction contract"]
+  D["1. Discover: claims ledger, subject inventory"] --> R["2. Direct: register, idea, type, direction contract"]
   R --> B["3. Build it still: real product, real content"]
   B --> M["4. Motion and signature moments"]
   M --> C["5. Contact and conversion"]
@@ -229,7 +229,7 @@ site-of-the-day/
 ├── SKILL.md                  the map: rules, modes, phases, checkpoints
 ├── references/               read one per phase
 │   ├── discovery.md          truth sources, claims ledger, subject inventory
-│   ├── direction.md          the idea, color theory, type, acts, signature, two directions
+│   ├── direction.md          register, idea, color, type, composition, motion line, signature
 │   ├── tells.md              what reads as generated, and earned exceptions
 │   ├── building-blocks.md    heroes, scroll stories, live demos, B2B blocks, pricing, inner pages
 │   ├── motion.md             the motion budget, recipes, reduced motion

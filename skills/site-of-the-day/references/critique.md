@@ -25,7 +25,7 @@ Open the desktop screenshots first, then the phone ones. Make each pass on its o
 6. **Type.** A decisive jump from body to headline. Five sizes at most. Headlines within two lines at every width, no orphan word, no clipped descenders.
 7. **Color.** Name the proportions: what holds most of the surface, what supports, where the accent is. Count the accent: on the primary action and one more thing, or everywhere?
 8. **Product and pictures.** Is the product itself visible, as real UI or real output? Is every image doing a job? Any grey box, stretched image or fake screen made of bars?
-9. **Sameness.** Write one word per section for its layout (split, full-bleed, list, demo, gallery, statement). The same word twice in a row is the template showing.
+9. **Sameness.** Write, per section, the visitor's verb and the layout in a word (split, full-bleed, list, demo, gallery, statement, or your own). The same pair twice in a row is the template showing.
 10. **Phone.** Its own composition with its own crops and line breaks, or the desktop squeezed? Does anything overlap (markers on the mascot, a progress bar on a heading)? Is every action reachable, the menu included?
 11. **Substance.** Does each section deliver its information completely? Would a visitor leave knowing what they came to learn?
 12. **Truth.** Is every claim on screen in the claims ledger as shipped? Any number without a source?
@@ -33,6 +33,7 @@ Open the desktop screenshots first, then the phone ones. Make each pass on its o
 14. **The contract.** Hold the build against the direction contract: does the first viewport match, did the signature land, are the brand exceptions the only tells?
 15. **Ink.** Look where display type ends. Do the tails of j, p, y and g touch the block below, or a picture?
 16. **Feel.** Screenshots can't judge it. Has the owner scrolled it? If not, your score covers looks only: write that next to it.
+17. **Register.** Does the page move, crowd and play at the levels the contract set? Too loud for a worried visitor is as wrong as too still for a launch.
 
 ## 2. The score
 
@@ -40,12 +41,12 @@ Four criteria, 1 to 10 each, weighted like an awards jury: **design 40%, usabili
 
 - **Design:** composition, typography, color, imagery, craft. 9–10: every screen holds as a poster; nothing could be removed or moved. 7: clean and professional, little tension. 6: tidy but anonymous, reads as a kit.
 - **Usability:** orientation in seconds, readable text, obvious actions, an honest phone version. 9–10: you know what it is and what to do without scrolling, flawless on a phone. 7: works, with one real problem.
-- **Creativity:** an idea you can state in one sentence, carried through. 9–10: specific to this company and not seen applied this way. 7: a tasteful version of a known approach. 6 or less: the category default.
+- **Creativity:** an idea you can state in one sentence, carried through at the boldness the contract set. 9–10: specific to this company and not seen applied this way; a quiet site scores 9 when nothing on it could move to a competitor's. 7: a tasteful version of a known approach, or this skill's own recipes reused. 6 or less: the category default.
 - **Content:** words and pictures that are specific, true and edited. 9–10: every line could only be about this company. 6 or less: slogans and filler.
 
 `overall = 0.4 × design + 0.3 × usability + 0.2 × creativity + 0.1 × content`
 
-For calibration, strong award-site winners land around 7.5 to 8.5 from a jury. A 9 from you means a stranger would call it the best site in its category. If your first score for your own work is 9, score it again as the juror who didn't build it.
+For calibration, strong award-site winners land around 7.5 to 8.5 from a jury. A 9 from you means a stranger would call it the best site in its category. If your first score for your own work is 9, score it again as the juror who didn't build it. When you can start a second agent, give it the screenshots, the contract and § 1 to § 3 of this file, and no code or word from you: its score is the score. A hero that scored 8.7 from its builder's screenshots was rejected on the owner's first scroll. Reporting 7.5 with its reasons is a correct outcome.
 
 ## 3. Caps
 
@@ -59,7 +60,8 @@ These override the arithmetic.
 - The first screen could belong to a competitor: **creativity ≤ 6**.
 - An unearned tell visible in a screenshot (tells.md): **overall ≤ 7**.
 - The product never appears as real UI or real output: **design ≤ 7**.
-- The same fade on every block, or a page that barely moves: **design ≤ 7**.
+- The same fade on every block: **design ≤ 7**.
+- Motion well above or below the contract's energy (a page for worried visitors that performs, a launch that sits still): **design ≤ 7**.
 - Two or more mostly empty desktop screens, or running text small and grey: **design ≤ 6.5**.
 - Any placeholder (grey box, lorem, "Image here"): **content ≤ 5**.
 - The brand's name or logo not as the brand file has it: **overall ≤ 5**.

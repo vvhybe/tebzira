@@ -3,7 +3,7 @@ name: site-of-the-day
 description: Creates or upgrades a website to Awwwards level, end to end, with taste and without a single untrue word. It audits what is true, finds an idea only this brand could own, derives the design from the brand's own material, gives each section a device of its own, builds one or two signature moments (motion, a live demo, a gallery, a biography, optional 3D), wires a contact form that delivers, ships SEO, social cards and web standards, verifies in a real browser with a scored self-critique, and lands the work as reviewable PRs. Calls the best companion skills at each phase when they are installed (design taste, motion, performance, SEO). Covers marketing and product sites, company and B2B sites, help centers and docs, and portfolios. Use when asked to build, redesign, upgrade, "spice up" or make premium a website, or to run an SEO or Open Graph pass on one. Not for app dashboards or admin tools (use dashboard-upgrade), motion-graphics films, or single-component tweaks.
 license: MIT
 metadata:
-  version: 3.0.0
+  version: 3.1.0
   author: vvhybe
 ---
 
@@ -16,12 +16,12 @@ A method for making a site its owner is proud to show, whether you start from no
 The site is finished when all of these hold, and not before:
 
 - Every claim on the site traces to a source you can name: product code, legal text, the billing system, or the owner's written answer.
-- The design comes from the brand's own material, and its idea fails the competitor test ([direction.md](references/direction.md)).
+- The design comes from the brand's own material; its idea fails the competitor test and passes the visitor test; its register, type, grid and motion each have a reason from this brand ([direction.md](references/direction.md)).
 - The brand is exact: the name as the brand file writes it, the real logo at every size, the owner's own fonts and colors where they exist.
-- One or two signature moments the visitor does or watches; everything else is disciplined. Each section's device comes from its own content: no two sections share one.
+- One or two signature moments at the register the direction contract sets (something the visitor does, watches or stops at); everything else is disciplined. Each section's device comes from its own content: no two sections share one.
 - Nothing needs motion to be seen. With reduced motion, final states show.
 - It was checked in a real browser at 1440, 1920×710, 390 and 320 px and at the heights real phone browsers leave (about 553 to 760 px tall), in every theme, with reduced motion, on a production build.
-- The owner has scrolled the first screen in their own browser and approved how it feels, not only how it looks ([direction.md](references/direction.md) § 10).
+- The owner has scrolled the first screen in their own browser and approved how it feels, not only how it looks ([direction.md](references/direction.md) § 12).
 - Your written critique scores it 9/10 or higher, or your report says plainly where it falls short ([critique.md](references/critique.md)).
 - On a personal site, nothing on it helps anyone find, impersonate or defraud the owner ([experience-mode.md](references/experience-mode.md) § 7).
 - It lands as PRs the team can review, with a short update they can paste.
@@ -31,21 +31,22 @@ The site is finished when all of these hold, and not before:
 1. **Truth before design.** Every feature, number, price, availability date and piece of social proof traces to a source. The product's own onboarding and paywall copy often overpromises: check it in code. "Unknown" is a valid answer: make the slot optional and ask, never fill it with a plausible number. Remove fabricated proof. Copy you write in the owner's voice says only what the material shows or what they said, and a date nobody recorded stays out.
 2. **The brand decides the look.** Derive palette, type and the signature device from the brand's own material: logo, name, product UI, videos, place. Find the brand file and the owner's other products first: they settle the exact name and logo, and often hold the best idea. A device that reads as generated ([tells.md](references/tells.md)) is allowed only when the brand's material or the owner puts it there, and the direction contract names it.
 3. **The product is the hero.** Real UI and real artifacts beat icons, stock 3D and abstractions. A demo looks like the real thing: a real A4 invoice, a real rendered template, the real catalog. A person on the site comes from real footage or photographs, never from drawn primitives.
-4. **A website, not a slide deck.** Avoid stacks of centered heading-plus-image blocks that each fade in. Use composition, pinned scroll stories, layered depth, interactive demos and state-driven motion.
+4. **A website, not a slide deck.** Avoid stacks of centered heading-plus-image blocks that each fade in. Compose each section from its content and what the visitor does there (compare, choose, try, read, look): the form follows that verb (direction.md § 6).
 5. **Never hide content behind motion.** A reveal that never fires leaves a blank page. Respect `prefers-reduced-motion` by showing final states.
 6. **Owner in the loop, not in the way.** Show the direction before the full build, then let them feel the first screen and first scroll before you build the rest. Do the home page first and widen to the other pages once it is approved. Ask each open question once, with options, and keep building around it.
 7. **Configuration holds values.** Environment variables carry a URL, an ID or a token, never on/off switches or hardcoded constants. Derive dependent values from them. Commit only `.env.example`.
 8. **Follow the target repo.** Read its README, CONTRIBUTING, AGENTS.md and commitlint config. Use its package manager. Match its framework versions (Next 14 vs 16, Tailwind 3 vs 4, React 18 vs 19).
-9. **Secrets, internals and people stay out.** Never print, commit or echo a token the owner pastes. Public commits and PRs carry no client names, private prices or unfixed security gaps. On a personal site, nothing places, identifies or impersonates the owner or anyone else: audit every image before it ships (experience-mode.md § 7).
+9. **Secrets, internals and people stay out.** Never print, commit or echo a token the owner pastes. Public commits and PRs carry no client names, private prices or unfixed security gaps. Audit every photograph before it ships, the owner's own included: whatever ties a third party to the site comes out (a client's or a carrier's name, a container or plate number, a stranger's face as the subject, someone else's document; a crowd at the client's own event is the owner's call, asked once). A maker's name on a tool can stay. On a personal site, nothing places, identifies or impersonates the owner or anyone else (experience-mode.md § 7).
 10. **Never call it done below 9/10.** Score the work from screenshots before you report it. A self-rating of 6 or 7 offered after "done" is the sign of skipped work.
-11. **Feel outranks screenshots.** Scroll moves transforms and cameras, never video frames. Pinned scenes stay near two screens. No ambient or generated sound. When an owner likes the idea and rejects how it behaves, keep the idea and change the mechanism.
-12. **Same craft, never the same device.** When the owner points at a finished section as the bar ("do it like that one"), they mean its level, not its mechanism. A gallery is browsed, a biography is read, a body of work is investigated: each gets a device made from its own content. A device that fits one section reads as a copy in the next.
+11. **Feel outranks screenshots.** Scroll moves transforms and cameras, never video frames. Pinned scenes stay near two screens. No sound the visitor didn't start. When an owner likes the idea and rejects how it behaves, keep the idea and change the mechanism.
+12. **Same craft, never the same device.** When the owner points at a finished section as the bar ("do it like that one"), they mean its level, not its mechanism. A gallery is browsed, a biography is read, a body of work is investigated: each gets a device made from its own content. A device that fits one section reads as a copy in the next. A device is how a section's content is arranged and handled, not an effect: a table set well is one. Sections differ in device and share one language (type, palette, spacing, the motion line).
+13. **Taste is decided, not defaulted.** The register, the type, the grid and the motion are written in the direction contract before code, each with a reason from this brand. An agent's defaults are the same on every brief, which is why sites built on them look alike: a value with no reason is one of them.
 
 ## First, pick the mode
 
 What the visitor came to do decides how far the design may go. One project can hold several surfaces in different modes; give each its own.
 
-| Mode | Surfaces | The visitor | What leads | Read |
+| Mode | Surfaces | The visitor | What leads | Read in phase 3 |
 | --- | --- | --- | --- | --- |
 | **Persuade** | product, marketing, company, campaign, pricing | decides and acts | the product proving itself; a real action on the first screen | [building-blocks.md](references/building-blocks.md) |
 | **Read** | help center, docs, changelog, blog | understands something | the reader's question; the brand owns the frame, never the reading column | [read-mode.md](references/read-mode.md) |
@@ -55,14 +56,14 @@ A product's marketing site is Persuade even though it shows the app. Its help ce
 
 ## Workflow
 
-Work through the phases in order. Read each reference when you reach its phase, not before.
+Work through the phases in order. Read each reference when you reach its phase, not before; a pointer from the file you are reading is a reason to read that section now.
 
 | Phase | Do | Read |
 | --- | --- | --- |
 | 0. Kickoff | Branch off the default branch, start the dev server (note the real port), capture the "before" set for the report when there is a site already | [verification.md](references/verification.md) § 1 |
-| 1. Discovery | Audit the site, find the truth sources, write the claims ledger and the subject inventory, collect brand material, report findings | [discovery.md](references/discovery.md) |
-| 2. Direction | Find the idea and pass the competitor test, set palette and type, pick the signature moments, write the direction contract, show it | [direction.md](references/direction.md), [tells.md](references/tells.md) |
-| 2b. Feel gate | Build only the first screen and first scroll on the real stack; the owner opens it and scrolls it; change the mechanism, not the idea | [direction.md](references/direction.md) § 10 |
+| 1. Discovery | Audit the site (with none, study its category), find the truth sources, write the claims ledger, the subject inventory and the visitor's jobs, collect brand material, report findings | [discovery.md](references/discovery.md) |
+| 2. Direction | Set the register, find the idea among three candidates, set palette, type (from rendered specimens), composition and the motion line, pick the signature moments, write the direction contract and a first DESIGN.md, show it | [direction.md](references/direction.md), [tells.md](references/tells.md) |
+| 2b. Feel gate | Build only the first screen and first scroll on the real stack; the owner opens it and scrolls it; change the mechanism, not the idea | [direction.md](references/direction.md) § 12 |
 | 3. Build it still | Tokens, the hero, each act with real content, the inner pages. Motion off in your head | [building-blocks.md](references/building-blocks.md), [media.md](references/media.md), [read-mode.md](references/read-mode.md), [experience-mode.md](references/experience-mode.md) |
 | 4. Motion and signature | One choreographed intro, state-driven moments, the signature. 3D only when it earns its place | [motion.md](references/motion.md), [three-d.md](references/three-d.md) |
 | 5. Contact and conversion | Shared validation, the form, an edge route, a designed notification email, booking or lead prefill | [contact-email.md](references/contact-email.md) |
@@ -84,7 +85,7 @@ This skill runs the whole job and calls specialists for range. At each phase, if
 | 7 Verify | `web-perf` or `performance-optimization`, `browser-testing-with-devtools`, `superpowers:verification-before-completion` |
 | 8 Ship | `commit-commands`, `/ship` when the owner types it |
 
-**Stack.** The recipes shipped on Next.js, React, Tailwind and GSAP, hosted on Cloudflare Pages, and the snippets show that stack. The method, the checks and most scripts don't depend on it: on Astro, SvelteKit, Nuxt or plain HTML, keep the rule and translate the recipe to the target's own framework and versions.
+**Stack.** The recipes shipped on Next.js, React, Tailwind and GSAP, hosted on Cloudflare Pages, and the snippets show that stack. The method, the checks and most scripts don't depend on it: on Astro, SvelteKit, Nuxt or plain HTML, keep the rule and translate the recipe to the target's own framework and versions. With no repo yet, pick the lightest stack that carries the signature and say why in the contract: this one is a default to justify, not a given.
 
 ## Scripts
 
@@ -108,9 +109,9 @@ Copy into the target repo or the scratchpad and adapt:
 - `assets/JsonLd.tsx`: a JSON-LD script tag that is safe to embed.
 - `assets/ScrollTriggerRefresh.tsx`: re-measures GSAP scroll triggers whenever the page height changes.
 - `assets/templates/claims-ledger.md`: shipped, not shipped, unknown and numbers, each with a source (phase 1).
-- `assets/templates/direction-contract.md`: the thesis, idea, own world, first viewport, signature and brand exceptions (phase 2).
+- `assets/templates/direction-contract.md`: the register, the idea and the two that lost, type, grid and motion with their reasons, the first viewport, the signatures and the brand exceptions (phase 2).
 - `assets/templates/critique-round.md`: the scored critique, one block per round (phase 7).
-- `assets/templates/DESIGN.md`: the built design system, written at the end so later agents stay on brand (phase 8).
+- `assets/templates/DESIGN.md`: the design system. Drafted in phase 2 as the build spec (tokens, type scale, grid, motion line), brought up to date in phase 8 so later agents stay on brand.
 - `assets/templates/team-update.md`: the copy-paste update for the team chat (phase 8).
 
 ## Owner checkpoints
@@ -118,8 +119,11 @@ Copy into the target repo or the scratchpad and adapt:
 Confirm these before publishing anything that depends on them. Ask once with options; don't stall the build:
 
 - the brand file: the exact written name, the logo source, the fonts, and the owner's other products
+- the nearest competitors, and any site the owner points to as a reference: their faces and devices are ruled out, not borrowed
 - launch status and store availability, from the live store listing rather than env flags
 - prices and plans, and their source
+- a professional code (medicine, law, finance) that limits what the site may say or show
+- for a second language, which form the audience reads (for Arabic: Modern Standard or Darija), and who checks the translation
 - figures nobody can source yet (uptime, data centers, customer counts): leave them out until someone signs them off
 - the contact inbox, and an inbox the owner can read for tests
 - items not released yet in any list, catalog or carousel

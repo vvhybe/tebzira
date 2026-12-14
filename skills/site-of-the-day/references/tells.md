@@ -12,6 +12,7 @@ Here a tell is a default to refuse, not a law. It is **earned** when the brand's
 - A floating pill navbar, because the owner kept it as a signature from the previous theme.
 - Hairline blueprint frames, corner marks and mono micro-labels, as one system for an infrastructure company, used where they carry structure.
 - T-3, T-2, T-1, T-0 numbering, because the countdown is the content.
+- A paper ground with one blue ink, because the owner draws in a sketchbook and signs in blue ballpoint. The cream-and-clay tell is that combination served by default; the brand's own paper and ink are earned.
 
 To name an earned tell for the scanner, put `site-of-the-day-allow: <rule> <reason>` in a comment; it covers its own line and the lines after it up to the next blank line. For a repo-wide exception, add `<rule> <reason>` to a `.site-of-the-day-allow` file at the root. Rule ids (`node <skill>/scripts/slop-scan.mjs --list-rules`): `gradient-text`, `violet-gradient`, `glow`, `glass`, `eyebrow`, `numbered-sections`, `emoji-icon`, `decorative-pulse`, `transition-all`, `layout-tween`, `bounce-ease`, `invented-proof`, `fake-people`, `unsourced-uptime`, `placeholder`, `genre-copy`, `vague-cta`, `not-just`, `middot-meta`, `dead-link`, `img-no-alt`, `clarity-id`, `search-params-layout`, `boolean-env`, `secret`, `env-committed`, `reduced-motion`, `scroll-scrub`, `generated-audio`.
 
@@ -49,6 +50,7 @@ To name an earned tell for the scanner, put `site-of-the-day-allow: <rule> <reas
 | A modal for a task that needs no interruption | Inline, a sheet or its own page |
 | A person drawn from SVG primitives | Cut out of real footage (media.md § 10) |
 | A small hand-redrawn logo inside an illustration | The traced vector, at any size |
+| The same award-site devices on every brief, whatever its register: a pinned scroll story, an object tied to the scroll, a 404 game, a masked line reveal | Devices from this brand's inventory, at its register (direction.md § 1) |
 
 ## Motion
 
@@ -62,7 +64,7 @@ To name an earned tell for the scanner, put `site-of-the-day-allow: <rule> <reas
 | Bounce easing | Exponential ease-out |
 | Video or image frames scrubbed by the scroll | Real-time video; the scroll moves a mask or a camera |
 | A pinned scene many screens long | About two screens, the next content in sight |
-| Ambient or generated sound, even behind a toggle | None; a video's own sound on request |
+| Sound the visitor didn't start (an ambient bed, sound on hover or on arrival), even behind a toggle | None. Sound inside an experience the visitor starts, with a visible mute (media.md § 11), or the work's own sound on request |
 
 ## Copy and proof
 
@@ -80,7 +82,9 @@ To name an earned tell for the scanner, put `site-of-the-day-allow: <rule> <reas
 
 ## Borrowed devices
 
-A device lifted from a reference site reads as a copy to the owner, even when no visitor would place it. A hero that took one portfolio's loader and silk background almost as is was rejected: "I'm just a copy, a Frankenstein." Take the quality the reference has, never its mechanism (direction.md § 7). The same holds inside one site: a device reused from another of its sections reads as a template (SKILL.md, ground rule 12).
+A device lifted from a reference site reads as a copy to the owner, even when no visitor would place it. A hero that took one portfolio's loader and silk background almost as is was rejected: "I'm just a copy, a Frankenstein." Take the quality the reference has, never its mechanism (direction.md § 9). The same holds inside one site: a device reused from another of its sections reads as a template (SKILL.md, ground rule 12).
+
+The recipes in this skill are reference sites too. A seal slam, a countdown, a walking character, a street of photographs, a case room, a real sky: each belonged to one brand, and reused on another it is the same copy. Take a recipe's mechanics and traps, never its device, unless the contract names it with the inventory row that earns it.
 
 ## Why removing tells is not enough
 

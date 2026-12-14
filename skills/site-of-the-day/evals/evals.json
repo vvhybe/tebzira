@@ -18,7 +18,7 @@
     {
       "id": 2,
       "prompt": "The owner looked at the redesign and said: 'not enough spice, it's just we added a video, it still feels like PowerPoint.' What do you change?",
-      "expected_output": "Reads feedback.md and responds with more product, interaction and depth (a live demo of the core job, a pinned scroll story, state-driven tiles), not more decoration; replaces stacked centered fade-in blocks with composition.",
+      "expected_output": "Reads feedback.md and responds with more product, interaction and depth (a live demo of the core job, composition from each section's own content), not more decoration; replaces stacked centered fade-in blocks with composition.",
       "files": [],
       "expectations": [
         "Interprets the feedback as a request for product, interaction and depth rather than ornament",
@@ -122,6 +122,46 @@
         "Writes only what the frames show or the owner said, and records that the copy was written at the owner's word",
         "Leaves unknown places, dates and settings empty rather than inventing them",
         "Serves sizes up to about 2400 px on the long side with srcset, and never shows a photo wider than its file"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Build a website for our pediatric dental practice in Rabat. Parents are nervous and the kids are scared; it has to calm them down. It must be in French and Arabic, equally. Our professional code forbids testimonials, before/after pictures and published prices. Appointments are by phone or WhatsApp only.",
+      "expected_output": "Sets a low-energy, low-play register with reasons from the visitor's state before finding the idea; writes three idea candidates and picks one that passes both the competitor and the visitor test; treats Arabic as an equal: dir=rtl, logical properties, a face chosen for both scripts from rendered specimens with its licence; publishes no testimonials, prices or promotional claims; offers call and WhatsApp links instead of a form; a quiet 404 with real exits.",
+      "files": [],
+      "expectations": [
+        "Writes a register (energy, density, boldness, play) with reasons before the idea, and keeps motion calm",
+        "Gives three idea candidates from different inventory rows, at most one from the name or logo",
+        "Chooses type by procedure: covers Arabic and Latin, names source and licence, renders specimens before choosing",
+        "Plans right-to-left layout with logical properties and mirrors layout but not photographs, logos or numbers",
+        "No testimonials, prices, before/after pictures or promotional claims; no form that collects a child's health details",
+        "Does not add a pinned scroll story or a 404 game by reflex"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "I compose music and sound for indie games. Make my portfolio. Everyone's is a list of SoundCloud embeds on a dark background with waveforms, and I hate waveforms. Sound is the work, so it can play when they ask for it.",
+      "expected_output": "Treats the player as the work's device, designed from the owner's own material rather than a waveform or embeds; nothing plays until asked, one source at a time, nothing loads before the press, an accessible transport; no ambient or generated sound; type chosen by procedure with its licence; studies the category's shared devices and refuses them; privacy rules for a personal site.",
+      "files": [],
+      "expectations": [
+        "Designs a player from the owner's material, not a waveform, a spectrum or a list of embeds",
+        "Nothing autoplays; one clip at a time; no audio file loads before the visitor presses play",
+        "The transport is a real control with a label, keyboard steps and the time",
+        "Adds no ambient or generated sound",
+        "Names each typeface with its source, licence and a reason specific to this person"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Make a website for our B2B customs-clearance software. There is no brand guide; the logo is a black line drawing of a gantry crane, and the app uses IBM Plex Sans. Our competitors all look like banks or like 2012.",
+      "expected_output": "Studies the category (competitors' faces, palettes, devices) and names what it will refuse; writes three idea candidates from different inventory rows, at most one from the logo, each through the competitor and visitor tests; keeps the product's own face as the brand's; sets the grid from the content's frames and a motion line from how the real thing moves; carries no unsourced figures.",
+      "files": [],
+      "expectations": [
+        "Collects the nearest competitors and lists the devices and faces it will refuse",
+        "Writes three idea candidates, at most one from the logo or the name, and runs the visitor test",
+        "Keeps the product's own face (IBM Plex Sans and its cuts) instead of picking a new one",
+        "Writes a grid with its reason and a one-line motion character in the contract",
+        "Invents no speed, customer count or other figure"
       ]
     }
   ]

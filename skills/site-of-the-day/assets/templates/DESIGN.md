@@ -56,15 +56,19 @@ rounded:
 
 ## Typography
 
-<Roles, the scale (two or three sizes doing the visible work), tracking and leading. Where the accent face appears, and why it is earned.>
+<Each face with its source, licence and the reason it fits this brand; roles; the scale at 1440 and 390 (two or three sizes doing the visible work); tracking and leading. Where a second face appears, and why it is earned.>
 
 ## Layout
 
-<The grid, margins, section rhythm, the shared left edges. How the phone layout differs, not just shrinks.>
+<The grid, set from the content's frames: columns, gutters, margins and the spacing unit at 1440 and 390. Section rhythm, the shared left edges. How the phone layout differs, not just shrinks.>
 
 ## Elevation and depth
 
 <Tone steps between surfaces; which elements float and get a shadow; layered depth in the hero.>
+
+## Motion
+
+<The motion line: duration range, distance and curve, with the reason from how the brand's real thing moves. The intro, if there is one, and the moments that break the line on purpose.>
 
 ## Components
 

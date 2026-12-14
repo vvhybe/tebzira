@@ -107,7 +107,7 @@ cp .env "$B/.env" 2>/dev/null || true     # when the build reads env values (pri
 
 ## 9. Feel, which screenshots can't show
 
-- The owner feels it (direction.md § 10). Your tools can prove it works; they can't prove it feels good.
+- The owner feels it (direction.md § 12). Your tools can prove it works; they can't prove it feels good.
 - **Trust no frame rate until you have a baseline.** The Playwright MCP browser can run `requestAnimationFrame` near 2 fps on ordinary pages. Measure `example.com` first. One session reported a site bug that was the test browser.
 - **For real timing,** launch your own Chromium from the `playwright-core` in the npx cache: `chromium.launch({ headless: true, args: ['--disable-frame-rate-limit'] })`. Hold gestures, timed reveals and transitions only behave there.
 - **For WebGL,** use `--use-angle=swiftshader --enable-webgl --ignore-gpu-blocklist --enable-unsafe-swiftshader` and drop the frame-limit flag, or screenshots time out. Software rendering proves correctness, never smoothness. Say so in the report.

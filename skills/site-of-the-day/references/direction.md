@@ -2,22 +2,55 @@
 
 This file is what worked on shipped sites. If a design-direction skill is installed, load it too for range; this one stands on its own.
 
+Work it in order. The register sets how loud the site may be, the idea sets what it is about, and type, composition and motion follow from both. Every decision lands in the direction contract with its reason (§ 10). A value with no reason from this brand is a habit: an agent's defaults are the same on every brief, so they are exactly what makes sites look alike.
+
 ## Contents
 
-1. Find the idea
-2. One live thing
-3. Palette by color theory
-4. Type
-5. Structure the page in acts
-6. Signature moments
-7. Two directions, when the owner is unsure
-8. The direction contract
-9. Copy
-10. The feel gate
+1. Set the register
+2. Find the idea
+3. One live thing
+4. Palette by color theory
+5. Type
+6. Structure and composition
+7. Motion character
+8. Signature moments
+9. Two directions, when the owner is unsure
+10. The direction contract
+11. Copy
+12. The feel gate
 
-## 1. Find the idea
+## 1. Set the register
 
-Write one sentence, and don't build until both blanks come from the subject inventory (discovery.md § 4):
+Decide how the site behaves before deciding what it shows. Shipped sites ran at very different volumes: a yoga studio's signature is a one-minute breath; a cloud company asked for a second direction "more serious and corporate" after a louder first one; a developer's portfolio is rooms full of things to find. Answer four questions from the discovery findings, a line each:
+
+1. **What state is the visitor in when they arrive?** Worried, curious, comparing, in a hurry, at leisure.
+2. **What must they believe before they act?** That they are safe, that it is exact, that it is alive, that it is for them.
+3. **How does the business already speak?** Its messages, its place, its printed things, the owner's own words.
+4. **How long do they stay, and how often do they come back?** A page opened once may perform; a page opened every week gets out of the way.
+
+From the answers, set four levels, each low, middle or high, with its reason:
+
+- **Energy:** how much moves, how far and how fast.
+- **Density:** how much sits on one screen.
+- **Boldness:** how far the site steps from its category's habits.
+- **Play:** toys, jokes and hidden things.
+
+What the levels allow:
+
+| Level | Low | High |
+| --- | --- | --- |
+| Energy | Nothing moves on its own: feedback, and what the visitor starts | One choreographed intro, scroll-linked scenes within motion.md's limits |
+| Density | One question per screen | Tables, comparisons, many facts on a screen |
+| Boldness | The category's own forms, done exactly | Forms the category has never used |
+| Play | No toys or hidden things; the 404 is a sentence | Toys, jokes, hidden layers, a 404 game; still one live thing (§ 3) |
+
+Middle sits between: one short intro and state-driven moments, a joke in the product's own language. When two people look at one screen (a parent and a child), set the levels for the one who acts and give the other something to look at.
+
+A low level is not a lower standard. A quiet site is held to the same craft and the same 9/10, and its signature can be still: a photograph set exactly, a price list that reads like the shop's own, one sentence. When the owner asks for "crazy", they have set the levels; when they haven't, the visitor's state sets them.
+
+## 2. Find the idea
+
+Write one sentence. The first blank is an item from the subject inventory (discovery.md § 4); the second is a device made from that item.
 
 > On this site, **[something only this company has]** becomes **[the device the site is built around]**.
 
@@ -26,73 +59,119 @@ From shipped work:
 - **An invoicing app called InvoiceStamp:** the stamp in the name becomes an ink seal that slams onto a real A4 invoice in the hero, and stamps "SENT" on the contact form's success screen.
 - **A private cloud company whose logo is an astronaut:** the astronaut becomes ground control. "You fly the mission; we run ground control." The helmet becomes a mascot that carries a prop for each service, and onboarding becomes a countdown from T-3 to liftoff.
 - **That app's help center:** the app's own invoice becomes the 404 page (INV-0404 with a NOT FOUND stamp), and each topic wears the icon and tone the app itself uses for that screen.
+- **A yoga studio:** the dawn over the local mountains, already drawn for its own admin login, becomes the hero's sky, following the real hour.
+- **A developer's portfolio:** the owner's own tagline, about drawing zeros and ones with scripts, becomes a loupe that shows the 0s and 1s under the pictures, and a floor of them under the 3D mark.
 
-**The competitor test.** Put the nearest competitor's name in the sentence. If it still works ("our cloud is fast and secure"), the idea belongs to the category, not the company: go back to the inventory. "Clean and modern" is not an idea.
+Those ideas came from a name, a logo, an artifact, a place and a line, because those brands had them. None of them is the pattern. Before you pick:
 
-## 2. One live thing
+1. **Write three candidates from three different inventory rows,** at most one from the name or the logo. The name and the logo are where every agent looks first, so an idea taken from them is the likeliest to look like someone else's.
+2. **Run the competitor test on each.** Put the nearest competitor's name (discovery.md § 1) in the sentence. If it still works ("our cloud is fast and secure"), the idea belongs to the category, not the company: drop it. "Clean and modern" is not an idea.
+3. **Run the visitor test on each.** Take the device away and put plain text in its place. If the visitor loses nothing they came for (no fact is harder to find, no step harder to take, no proof less clear), the device is decoration. It needn't be the only way in: it has to carry something better than plain text would. An idea from the name passes the competitor test by construction; it has to pass this one.
+4. **Hold it against the register.** An idea that needs more energy or play than § 1 allows is the wrong idea for this site, however good it is.
+5. **Pick one,** and put the other two in the report with the reason each lost, so the owner can overrule you.
 
-Give the site one thing the visitor can do with the real content, made from the idea:
+An idea can be plain. The real document as the page, the timetable set like the one on the wall, the light of the place: not every idea is a metaphor, and not every brand needs a mascot.
+
+## 3. One live thing
+
+Give the site one thing the visitor can do with the real content, made from the idea, when the content holds one. At low energy it is quiet; a site whose content holds nothing to do goes without rather than forcing a toy. From shipped work:
 
 - edit an invoice and watch the real A4 document change, totals tweening
 - pick a system in the catalog and land on a contact form already filled in with it
 - walk the onboarding countdown by scrolling, station by station
 
-Rules: it uses real content, works with a thumb on a phone, never blocks reading, has a plain fallback, and it is one thing, not a playground.
+Rules: it uses real content, works with a thumb on a phone, never blocks reading, has a plain fallback, and it is one thing, not a playground. It can be one of the signature moments (§ 8).
 
-## 3. Palette by color theory
+## 4. Palette by color theory
 
-- **Sample, then relate.** Sample the brand's own material and name 4 to 6 tokens. Then build a relationship between them rather than a list: one temperature contrast (a warm helmet cream against deep space navy is a complementary pair), and proportions near **60/30/10** (ground, support, accent).
+- **Sample, then relate.** Sample the brand's own material and name 4 to 6 tokens. Then build a relationship between them rather than a list: one temperature contrast (a warm helmet cream against deep space navy is a complementary pair), and proportions near **60/30/10** (ground, support, accent). Measure the proportions over the whole page on a full-page screenshot; the first screen may differ on purpose. The 10 holds every accent together, and a single accent may hold far less. With the material described but not in hand, name the tokens, their jobs and proportions, and mark each hex provisional until it is sampled.
 - **Give accents jobs.** Reserve each accent for one meaning: an earth blue only for data, a flare red only for problems, the brand color on the primary action. An accent used in ten places means nothing.
+- **A brand whose colors all carry meanings** (statuses, categories): keep each to its meaning; the primary action takes ink, the inverse of its ground.
+- **A color that can't carry text** (a status green, a logo gold that fails 4.5:1 on every ground) works as a fill, a dot or a field, with its words in ink beside it.
 - **"Colors out of balance"** from an owner is about proportion and temperature, not one hex value. Re-balance the fields before you swap colors.
 - **Drop inherited colors.** A color that came from the template or an old wordmark PNG is not the brand.
-- **Light or dark** comes from the brand material and the scene (who looks, where, in what light), not from the category. Alternate dark and light sections on purpose; a navbar that adapts to the section behind it makes the switches feel designed (building-blocks.md).
+- **Light or dark** comes from the brand material and the scene (who looks, where, in what light), not from the category. Change ground where the content changes (a stage for the product, paper for reading), not to keep the scroll busy; a site may stay on one ground. When the material and the scene disagree (ink on paper, read on a phone at night), build the first screen both ways and let the feel gate decide. A navbar that adapts to the section behind it makes the switches feel designed (building-blocks.md).
 - **Contrast without forcing it.** Body text 4.5:1, large text 3:1. A deep brand color against pure white reads harsh and "forced": add tints and mid-tones between them.
 - **Avoid the generated defaults** unless the brand owns them: indigo-to-violet gradients, cream with terracotta, near-black with a neon glow, single-hue icon chips everywhere ("the average purple AI style"). See tells.md.
 
 Define the tokens once: `@theme` in Tailwind 4, `theme.extend.colors` in Tailwind 3, or CSS custom properties.
 
-## 4. Type
+## 5. Type
 
-- Keep the site's body face unless it is the problem. Add at most one accent face, and find it in the brand material (the reel's titles, the logo's lettering, the product UI).
-- Check the face at display sizes before committing: a font whose "g" looks squashed and clipped at a tight line-height, or descenders cut off by a masked reveal, shows up only when rendered.
-- Training-data default faces (Inter as a display face, Space Grotesk, Playfair Display, Fraunces, Instrument Sans, DM Sans, Outfit, Plus Jakarta Sans) need a reason beyond "it looks modern".
-- Two or three sizes do the visible work: one very large, one small. Headlines stay within two lines at every width; do the arithmetic (about 32 characters is safe at a confident size) before falling in love with a sentence.
+Type is the decision most often left to habit. Make it by procedure:
+
+1. **List what the type must do here:** the longest text someone reads, the largest word, numerals, tables and codes, every language and script the site ships (building-blocks.md § Languages and right to left), and the register's energy.
+2. **Read the brand's lettering:** the logo, the product's UI, signage, the printed things, a reel's titles. If the brand has a face (in its brand file or in its product's code), use it and stop choosing; steps 5 and 7 still apply, and step 3 doesn't rule it out. Its own cuts count as the same family: a condensed for titles, a mono for codes shown as codes, never for labels. A face found only in the product's code may be a developer's pick: keep it, and ask the owner once whether it is the brand's. On an upgrade, keep the site's body face unless it is the problem: a template's face is not the brand's. If the brand has no face, read the lettering tradition of its material instead (the stencil on a container door, the templates draughtsmen ran a pen through, a shop's painted sign) and describe it in plain words: stroke contrast, width, how curves end, drawn or built.
+3. **Rule out the faces already taken:** the reference sites' and the nearest competitors' faces (discovery.md § 1), and any face that is another brand's identity. A portfolio that took its face from a reference designer's site read as his copy, and the face was replaced.
+4. **Shortlist three faces** that answer steps 1 to 3, from at least two sources (a type library, a foundry, an open-source project), none of them the first that came to mind. Give each a reason that would be false for another brand ("its strokes are cut where they meet, showing how each letter is built") and its cost ("it has become common", "it is a large company's identity"). The portfolio's owner picked from three written like that.
+5. **Set the real words in each:** the headline, a paragraph, a price or a date, in every script, on a throwaway page in the scratchpad, at 1440 and 390. Choose from the screenshots, never from the name. A "g" squashed at tight leading, or descenders a masked reveal would clip, show only when rendered.
+6. **One family first.** Add a second face only for a job the first can't do (long reading, a second script, code shown as code), or for one room whose genre the owner chose (a typewriter face for an investigation's typed tags). The two differ in one clear thing and agree in proportion.
+7. **Check the licence** for web use and self-hosting, the weights you load, every script and the file size, and commit the licence beside the files.
+
+When you can't render or check here (no fonts installed, no network), name the shortlist in order, mark the choice provisional with what is unchecked, and make the specimen page the build's first task. A face's licence or history recalled from memory is unchecked: say so.
+
+Training-data default faces (Inter as a display face, Space Grotesk, Playfair Display, Fraunces, Instrument Sans, DM Sans, Outfit, Plus Jakarta Sans) pass only through step 2, when the brand already uses them.
+
+Then set the scale and the surfaces:
+
+- Two or three sizes do the visible work: one very large, one small; five sizes at most in all, counted by role (a script set a step larger keeps its role). Headlines stay within two lines at every width. Do the arithmetic before falling in love with a sentence: about 32 characters is safe at a confident size in English, and French and German run longer.
 - Theme the browser surfaces from the palette: `::selection`, `caret-color`, `accent-color`, `scrollbar-color`, focus rings, `text-underline-offset`, and `font-variant-numeric: tabular-nums` wherever numbers align. It is the cheapest signal that a site was built rather than assembled.
 
-## 5. Structure the page in acts
+## 6. Structure and composition
 
 **Persuade (a product or marketing site):**
 
-1. **Opening, cinematic.** The hero shows the product itself, real UI and real artifacts, with depth and one orchestrated intro. Make the seam into the next section invisible.
+1. **Opening.** The hero shows the product itself, real UI and real artifacts, at the register's energy: one orchestrated intro for a launch, a still and exact first screen for a practice. Make the seam into the next section invisible.
 2. **Middle, hands-on.** Features as working micro-UI, an interactive demo of the core job, a gallery of real outputs, plans from the billing system.
 3. **Finale.** One line in the brand's own voice, the store or sign-up actions, then a stable footer.
 
 **Persuade (a company or B2B site):** speak to the visitor directly about their pain, then show the relief.
 
-- Illustrate problem → answer, not features. A language that worked: the visitor's problems drift as noise over a jagged red line, cross into the brand's panel, and the line runs flat with a pill naming the fix. Blueprint frames with dashed outlines and corner marks, mono micro-labels, the warning color only on problems. No numbers, prices or SLAs inside the art.
+- Illustrate problem → answer, not features, in a drawing language taken from the company's own world: its documents, its tools' diagrams, its printed things. A cloud company's version (keep the method, not the look): the visitor's problems drift as noise over a jagged red line, cross into the brand's panel, and the line runs flat with a pill naming the fix, inside blueprint frames drawn from infrastructure diagrams. No numbers, prices or SLAs inside the art.
 - Comparisons stay honest and visual: a variable bill as `$`, `$$`, `$$$` against one flat `$`; green ticks against attention triangles; no invented figures.
 - Make the benefit concrete: "you get `yourcompany.bigbang.cloud`, and that's it" lands harder than a list of services.
 - The catalog's call to action carries what the visitor chose into the contact form (lead qualification).
 
-**Read and Experience:** see read-mode.md and building-blocks.md § Experience.
+**Persuade (an event):** the programme is the product. Order the page by the visitor's jobs (who plays, when, where, the ticket), and plan its states before, during and after the dates.
 
-Every section's composition differs from its neighbor's. Carry the idea into the pricing, the FAQ, the footer and the 404; the commonest failure is a distinctive first screen followed by stock blocks.
+**Read and Experience:** see read-mode.md and experience-mode.md.
 
-## 6. Signature moments
+**Compose each section from its content.** Before any wireframe, write for each section:
 
-Spend boldness on one or two moments and keep the rest disciplined. Good places:
+- the visitor's verb there: compare, choose, try, read, look, find, call;
+- the one thing that leads, and how much larger it is than the rest;
+- the frame its content brings: a document's own proportions (the A4 invoice), a photograph's crop, a table's columns, a route's line.
 
-- the hero intro (a seal slam with a page jolt and an ink ring)
-- the live thing
-- the 404: a canvas singularity whose black hole is the 0 of "404", with the mascot orbiting it and a press-and-hold that ends in a big bang; or a NOT FOUND stamp landing on an invoice
-- the contact form's success screen
-- a console easter egg for the curious
+Set the grid from those frames rather than from habit: columns, gutters, margins and one spacing unit, written down at 1440 and at 390. Count the frames: when the widest repeating content has seven parts, a column count divisible by seven gives each whole columns; a reading measure of about 60 characters fixes a text column's width; a notebook's square can be the unit itself. Twelve columns with 24 px gutters is a default, not a decision; keep it when the content asks for nothing else, and say so. Draw the first viewport three times: at 1440, at 390, and at the heights phone browsers leave (about 553 to 760 px). The phone gets its own composition, its own crops and line breaks.
+
+The idea runs through the whole site as its language: palette, type, one motif, the 404. Each section's device (how its content is arranged and handled) comes from that section's own content and differs from its neighbor's (SKILL.md, ground rule 12). Carry the language into the pricing, the FAQ, the footer and the 404; the commonest failure is a distinctive first screen followed by stock blocks.
+
+## 7. Motion character
+
+Decide how the site moves now, in one line, so the build doesn't fall back on one curve for every brand. Take it from two things:
+
+- **The register's energy** (§ 1): how much moves, how far and how fast.
+- **How the brand's real thing moves** (the verb in the inventory, discovery.md § 4): InvoiceStamp's seal slams with a hard ease-in and jolts the page; the yoga studio's signature rises and falls at the pace of a breath; a sheet that slides was praised where a 3D flip was called "jerky".
+
+Write the line in the contract: the duration range, the distance, the curve and the reason ("150 to 300 ms, never more than 12 px, a soft ease-out: things here are set down, never thrown"). Use it everywhere. A moment that breaks the line is either a signature or a mistake. Feedback to a press, a hover or focus is the exception: under about 150 ms, whatever the line says. No bounce unless the real thing bounces. When the material doesn't show how the thing moves, write that the line assumes it, and let the feel gate check it.
+
+motion.md holds the rules, the toolkit and the reduced-motion states for phase 4. Its recipes were each one brand's device: take their mechanics, never the device itself unless the contract names it.
+
+## 8. Signature moments
+
+Spend boldness on one or two moments and keep the rest disciplined. Count once, so the budgets don't overlap:
+
+- **Signature moments:** one or two, at the register's level. The live thing (§ 3) can be one of them.
+- **The 404** comes from the same world as the hero and doesn't count against them. Its form follows the play level: a small game where play is high (a canvas singularity whose black hole is the 0 of "404", with a press-and-hold that ends in a big bang), a joke in the product's own language where it is middle (a NOT FOUND stamp landing on an invoice), one exact sentence and the ways back where it is low.
+- **Section devices** (§ 6) are how each section's content is arranged. Most are quiet: a table set well is a device. Only the signatures are loud.
+
+Good places for a signature: the hero's first seconds (a seal slam with a page jolt and an ink ring), the live thing, the contact form's success screen, and, where play is high, a console easter egg for the curious.
 
 Delight lives where people aren't working. Motion that answers the visitor beats motion that performs.
 
 Decide the 404's idea here, in the contract, so it comes from the same world as the hero. On a yoga studio site a plain 404 shipped first and the owner had to ask for a crazy one; the version they loved made the digits streets and the 0 a roundabout, with the visitor walking the teacher back to the studio door.
 
-## 7. Two directions, when the owner is unsure
+## 9. Two directions, when the owner is unsure
 
 Owners sometimes ask for "something different" after a direction has shipped to a branch ("try something more serious and corporate, inspired by these sites"). Then:
 
@@ -102,26 +181,29 @@ Owners sometimes ask for "something different" after a direction has shipped to 
 - Expect a merge: "the corporate theme, with spices from the old one". List the old theme's best moments and port them deliberately.
 - The chosen direction becomes the default branch. Archive the other on a named branch (`archive/<theme>`) with its own preview; never delete it.
 
-## 8. The direction contract
+## 10. The direction contract
 
-Before code, fill `assets/templates/direction-contract.md` (about 150 words) in the scratchpad: thesis, idea sentence, own world, first viewport, signature moments, brand exceptions, and which ledger claims each section carries. Sketch the acts as ASCII wireframes. Show the owner the contract and the sketch, not a mood board.
+Before code, fill `assets/templates/direction-contract.md` in the scratchpad: one page at most, not counting the sketches, a line or two per field. It holds the register, the idea and the two that lost, the type with its reasons, the grid, the motion line, the first viewport, the signature moments, the brand exceptions, what the idea assumes, and which ledger claims each section carries. Sketch the acts as ASCII wireframes, the first viewport at 1440 and at 390.
 
-Never copy the contract into shipped source, comments or data attributes. The critique (phase 7) audits the build against it.
+Then start `assets/templates/DESIGN.md` in the scratchpad as the build spec: the tokens, the type scale, the grid and the motion line, with the values you chose. Phase 3 builds from it, and phase 8 brings it up to date with what shipped. Where a value must come from the product and isn't in hand yet (a status name, a code, a message), mark the slot with where to read it (`‹status 3, from the product's status list›`), never a sample value.
+
+Show the owner the contract, the sketch and the type screenshots, not a mood board. Never copy the contract into shipped source, comments or data attributes. The critique (phase 7) audits the build against it.
 
 Ask of every part of the plan: would this appear on any similar site? If yes, replace it with something specific to this brand, then build.
 
-## 9. Copy
+## 11. Copy
 
 - Plain, specific and verifiable. Sentence case. Active verbs. A call to action says what happens ("Download on the App Store", "Book a 30-minute call"), never "Get started" or "Learn more".
-- Use the brand's own lines (reel captions, taglines) where they fit.
+- Use the brand's own lines (reel captions, taglines) where they fit. What the owner says to you is a brief, not copy: it goes on the site only when they say so.
 - B2B: speak to the reader about their situation in their words, and build trust with specifics, not badges.
 - When the audience is everyone, link hard terms to an explanation: a customer-facing changelog links "Liquid Glass" to Apple's page; a help center explains "tax ID" inline.
 - No genre verbs (unlock, supercharge, seamless, elevate, effortless, cutting-edge, all-in-one), no "not just X, it's Y", no middle-dot meta strings, no tiny uppercase eyebrow above every heading, no `→` tacked onto link text.
 - Keywords stay platform-neutral when the product is on several platforms ("invoice maker app", not "invoice app for iPhone") until each platform is live.
 - Write the brand exactly as the brand file does, at the start of a sentence too.
 - Never build a section on what a name means until the owner has said so. A "one name, two meanings" section on a guessed etymology was written, shown and then cut.
+- Write each language by its own rules: French takes a space before `: ; ? !` and « guillemets »; Arabic takes no letter-spacing and no capitals. Ask which form of a language the audience reads (Modern Standard Arabic or Darija). A translation is a claim too: someone who speaks the language reads it before it ships.
 
-## 10. The feel gate
+## 12. The feel gate
 
 Screenshots approve a concept. Only a hand on a scroll wheel approves the mechanism. On a yoga studio site a hero that scrubbed a film with the scroll scored 8.7 from screenshots, and the owner's first words were that it stuttered and felt slow and awkward. Everything hung on it had to be rewired.
 

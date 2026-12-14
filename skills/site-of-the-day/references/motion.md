@@ -13,11 +13,13 @@ Motion goes on after the site works still. It answers the visitor or tells the s
 
 ## 1. The motion budget
 
-- **One choreographed intro**, run once: masked line reveals, layered entrances, then the signature moment (a seal slamming with `power4.in`, a page jolt, an ink ring).
+The budget is an upper limit, not a checklist: at low energy (direction.md § 1) most of it stays unused.
+
+- **One choreographed intro**, run once, in the contract's motion line (direction.md § 7). On one site: masked line reveals, layered entrances, then a seal slamming with `power4.in`, a page jolt and an ink ring. A quiet site may have none.
 - **User-driven:** pointer depth on hero layers, hover sheen, magnetic calls to action, drag and keyboard on galleries.
 - **State-driven:** live demos, tiles that play once when scrolled into view (with a replay), stories that follow scroll and advance on their own after the visitor lingers.
 - **Scroll-linked:** transforms, opacity, a camera move. A scene that lifts or opens as you scroll (`scrub`), a trajectory that fills. Never video frames (§ 2).
-- **One or two signature moments** (direction.md § 6). Never several competing ones.
+- **One or two signature moments** (direction.md § 8). Never several competing ones.
 
 Avoid identical fade-ups on every block, ambient loops everywhere, hover lift on every card, bounce easing, and any reveal that could fail to fire.
 
@@ -25,13 +27,13 @@ Avoid identical fade-ups on every block, ambient loops everywhere, hover lift on
 
 - Content is visible by default. Motion starts from an already-visible state, or it hides things only under a class an inline script sets, inside `@media (prefers-reduced-motion: no-preference)`, with a timeout that shows everything if the timeline never runs (building-blocks.md § Cinematic hero).
 - Animate `transform` and `opacity` first. `clip-path`, `filter`, `mask` and `backdrop-filter` are fine when they stay smooth on a mid-range phone. Never animate `top`, `left`, `width` or `height`.
-- Exponential ease-out for entrances; `power4.in` for impacts; no bounce.
+- Durations, distances and curves come from the contract's motion line (direction.md § 7). Without one: exponential ease-out for entrances, `power4.in` for impacts, no bounce.
 - Calm beats clever. A 3D-flip dialog was rejected as "jerky"; a sheet that slides was praised.
 - Keep the footer, the closing call to action and anything near the bottom free of scroll reveals. Short screens may never scroll far enough to trigger them.
 - Every moving thing that lasts more than five seconds can be paused.
 - **Never tie video or image-sequence frames to the scroll.** It looks perfect in screenshots and feels like dragging the film by hand. A 312-frame walk over a 700svh pin was rejected on first touch. Let video play in real time, and let the scroll move a mask, a window or a camera around it.
 - **Pinned scenes stay short.** About two screens of travel. Count the wheel ticks: if more than about 15 pass before new content arrives, cut it.
-- **No ambient or generated sound.** A noise bed behind a toggle was called creepy and removed. A video's own sound, on request, is fine.
+- **No sound the visitor didn't start.** A noise bed behind a toggle was called creepy and removed. A video's own sound on request, and sound inside an experience the visitor starts, with a visible mute (media.md § 11), are fine.
 - **Time-based, not frame-based.** Damping and press-and-hold use the elapsed time (`1 - Math.exp(-dt * k)`), so a slow device arrives at the same moment.
 
 ## 3. The toolkit
@@ -45,6 +47,8 @@ Avoid identical fade-ups on every block, ambient loops everywhere, hover lift on
 - **Canvas 2D or WebGL** when the signature needs it (a particle singularity on the 404, a 3D mascot: three-d.md). Lazy-start near the viewport, pause off screen.
 
 ## 4. Recipes
+
+Each recipe was one brand's device. Take its mechanics and traps; take the device only when the contract names it, with the inventory row that earns it (tells.md § Borrowed devices).
 
 - **Masked headline lines.** Each line in an `overflow-hidden` wrapper, the text rising from `yPercent: 110`. Add bottom padding and an equal negative margin to the mask so descenders aren't clipped, and check the accent face's descenders at the largest size.
 - **Pointer depth.** `gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3' })` per layer, scaled by `data-depth`; fine pointers only (`matchMedia('(pointer: fine)')`).

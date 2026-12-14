@@ -123,7 +123,7 @@ const rules = [
     hint: 'It feels like dragging the film. Play video in real time; let the scroll move a mask or a camera (references/motion.md § 2).' },
   { id: 'generated-audio', severity: 'warn', kinds: CODE_KINDS, title: 'Generated sound',
     re: /new\s+(window\.)?(webkit)?AudioContext\b/,
-    hint: 'Ambient or generated sound reads as creepy. Remove it unless the owner asked (references/motion.md § 2).' },
+    hint: 'Sound the visitor did not start reads as creepy. Keep it only inside an experience the visitor starts, with a visible mute (references/media.md § 11), and name it with an allow comment.' },
 
   // Copy and proof
   { id: 'invented-proof', severity: 'error', kinds: COPY_KINDS, title: 'Social proof that needs a source',

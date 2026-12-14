@@ -12,7 +12,7 @@ This skill runs the whole job; companions add range at one phase. Call one with 
 ## 1. The rules
 
 - **One phase, one question.** Call a companion for a specific job ("three directions for this idea", "audit the structured data"), not to run the project. Its output is material for the phase, never the deliverable.
-- **The gates stay here.** Every companion's output still passes the claims ledger (discovery.md § 3), the direction contract (direction.md § 8), the feel gate (direction.md § 10) and the 9/10 critique (critique.md).
+- **The gates stay here.** Every companion's output still passes the claims ledger (discovery.md § 3), the direction contract (direction.md § 10), the feel gate (direction.md § 12) and the 9/10 critique (critique.md).
 - **The brand outranks the catalog.** A style database, a palette list or a font pairing table is range, not a source. A colour or face comes from the brand's material (discovery.md § 5); a companion may help relate them, never replace them.
 - **The owner outranks every skill.** When an owner says "I won't read the plan, I need to see it", a companion's design-doc gate yields: write the short design for the record and build (feedback.md § 2).
 - **Say which you used.** The report names each companion called and what it changed, so the owner knows where an idea came from.

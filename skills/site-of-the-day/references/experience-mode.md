@@ -19,7 +19,7 @@ The visitor came to explore someone's work and to meet them. Most of this file c
 - **Keep each room to its subject.** Drawings hung on the work's wall came down: "it's called the work for a reason." Art goes to the art's room, the person to the biography.
 - **Content that outgrows its room gets its own.** Photographs squeezed into a comic's panels left for a section under it: "the comic style can and will not contain my photos."
 - **A finished room sets the level, never the device** (SKILL.md, ground rule 12). Asked for the biography "in the same style" as the photo gallery, a first pass reused the floating field and the lightbox; the owner stopped it: "that floating style only works for pictures."
-- **A genre can carry a room.** The owner chose crime for the work: every project a case (open, closed, cold), a case file per project, an archive of drawers. Pick a genre with the owner, and only for the room it fits.
+- **A genre can carry a room when the owner chooses one.** The owner chose crime for the work: every project a case (open, closed, cold), a case file per project, an archive of drawers. Don't bring a genre by default; when the owner wants one, keep it to the room it fits.
 
 ## 2. The work as a world
 
@@ -87,5 +87,6 @@ A personal portfolio is an OSINT target. One owner put it plainly: scammers woul
 - A cover treatment can carry the identity (a 1-bit cover that develops into the project's native colours on hover), but on a project's own page the screens show in their native colours.
 - Each project page is a case study: a short summary, chapters, each screen explained as a numbered figure with a note, and a story built only from verified facts. Dates come from git history and releases.
 - Carousels of shots scroll gently and loop without a seam, holding each shot long enough to see.
-- Personality lives in small, optional places: a console easter egg, keyboard navigation for the curious, a 404 that is a toy. None of it blocks the work.
+- **Work that plays** (music, sound design, film): the player is the room's device. Design it from what the work is about, the way a film got its own player with a timeline built from its chapters, never the browser's default or a list of embeds. Nothing plays until asked, one source plays at a time, nothing advances to the next on its own, and no file loads before the press. The transport is a real control with a label, keyboard steps and the time; without script, the native control is the fallback. A picture drawn from the signal (a waveform, a spectrum) is the category's default: use it only when the owner asks.
+- Personality lives in small, optional places, as far as the register's play level allows (direction.md § 1): a console easter egg, keyboard navigation for the curious, a 404 that is a toy. None of it blocks the work.
 - Client work follows the client's disclosure rules: product-level descriptions for employer-owned products, credits to roles when names are off limits, no links to private tools.
