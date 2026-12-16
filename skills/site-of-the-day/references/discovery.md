@@ -110,7 +110,7 @@ Before the big build, tell the owner in a few lines:
 - what's broken on the site now
 - what's inaccurate, and what you will remove until it is sourced
 - which assets you found, and which you still need
-- your proposed direction, in one or two sentences and a rough sketch of the home page's acts
+- your proposed direction, in one or two sentences and a rough sketch of the home page's order
 - on a new site, what the category does that you will refuse
 
 Then proceed unless they redirect. Questions that block nothing ride along with options; they don't stop the build.

@@ -97,7 +97,7 @@ A B2B private cloud for ERP systems, taken from a template through a "ground con
 | **Companions, called at their phase** | Design-taste, motion, performance and SEO skills widen the options when they're installed; the claims ledger, the direction contract, the feel gate and the 9/10 critique stay in charge. |
 | **The 9/10 rule** | A written, scored critique from screenshots, weighted like an awards jury, with caps that stop a pretty page from hiding a blank band or an invented claim. Up to three rounds; scores below 9 are reported, never rounded up. |
 | **A feedback decoder** | What owners actually say ("it feels like PowerPoint", "colors out of balance", "cheap replica", "all indigo is boring") mapped to what to change. |
-| **It ships like an engineer** | A contact route with bot checks and a designed team email, SEO and standards as a stacked PR, CSP and security headers, a before/after report, a `DESIGN.md` for the next agent, and PRs with a paste-ready team update. |
+| **It ships like an engineer** | Accessibility and speed in the definition of done (axe on every page, contrast for every text colour, the keyboard, a Lighthouse phone run), a contact route with bot checks that never drops a real lead and a designed team email, SEO and standards as a stacked PR, CSP and security headers, a before/after report, a `DESIGN.md` for the next agent, and PRs with a paste-ready team update. |
 | **3D when it earns it** | When a mascot or an object carries the idea: the owner's own model first, procedural reconstruction second, an exactness gate, and a headless Blender to glTF pipeline. |
 
 ## How it works
@@ -222,7 +222,7 @@ PATH                         CODE  H1  LD CANON  OG      CSR   BYTES  TITLE
 all pages pass
 ```
 
-**In the browser** (through the Playwright MCP): `page-audit.js` measures the frame (one `<h1>`, headlines within two lines, small text, tap targets, unnamed controls, untitled sections, unthemed browser surfaces), `overflow.js` names what causes sideways scroll from 320 to 1440 px, `reveal-scroll.js` finds content a reveal never showed, and `console-scan.js` walks the sitemap for errors and CSP violations. **`video-prep.sh`** turns a product reel into silent web encodes with keyframes at every scene cut, a poster and a square preview clip.
+**In the browser** (through the Playwright MCP): `page-audit.js` measures the frame (one `<h1>`, headlines within two lines, small text, tap targets, unnamed controls, untitled sections, unthemed browser surfaces), `overflow.js` names what causes sideways scroll from 320 to 1440 px, `reveal-scroll.js` finds content a reveal never showed, `console-scan.js` walks the sitemap for errors and CSP violations, and `board-read.js` reads an award site's faces, motion libraries, curves and colours for the inspiration board. **`video-prep.sh`** turns a product reel into silent web encodes with keyframes at every scene cut, a poster and a square preview clip.
 
 ## What's in the box
 
@@ -244,7 +244,7 @@ site-of-the-day/
 │   ├── toolkit.md            galleries, type sources, materials, film tools, UI libraries, with costs
 │   ├── contact-email.md      the form, the route, bot checks, the team email, booking
 │   ├── seo-standards.md      rendering, metadata, social cards, JSON-LD, headers, static exports
-│   ├── verification.md       the browser loop and the scripted checks
+│   ├── verification.md       the browser loop, the scripted checks, accessibility and speed
 │   ├── critique.md           the scored critique and the 9/10 rule
 │   ├── delivery.md           PRs, team update, before/after report, DESIGN.md
 │   ├── feedback.md           what owners say, and what to change

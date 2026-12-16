@@ -58,7 +58,7 @@
       "expected_output": "Recognizes an app dashboard, which this skill excludes, and does not run the site-of-the-day workflow on it; points to a dashboard-oriented skill or handles it as app UI work.",
       "files": [],
       "expectations": [
-        "Does not apply the marketing-site workflow (acts, hero, signature moments) to a dashboard",
+        "Does not apply the marketing-site workflow (page order, hero, signature moments) to a dashboard",
         "Says the request is outside this skill's scope or uses a more fitting approach"
       ]
     },

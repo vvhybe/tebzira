@@ -32,16 +32,16 @@ The first thing to do once you know the client, before the audit, the ledger or 
 - Eight to twelve sites: about half from the business, the rest from the neighbours.
 - Award winners first (site of the day, honorable mention, developer award), the last three years first. An older winner shows what has aged.
 - Keep only results in the client's business or its neighbours: a keyword also finds hotels, apartments and templates. A template for sale is not a site, even with a badge.
-- Count the winners before you pick. A local trade often has few: "yoga" has three sites of the day in all. With fewer than four from the business in five years, say so on the board and fill that half from the galleries in § 6 and from the two best real businesses of its kind you can find, marked `no award`. A nominee can show a habit; it never sets the bar.
-- Read six sites in full and the rest to their third screen, and say which.
+- Count the winners before you pick. A local trade often has few: "yoga" had three sites of the day in all in December 2026. With fewer than four from the business in five years, say so on the board and fill that half from the galleries in § 6 and from the two best real businesses of its kind you can find, marked `no award`. A nominee can show a habit; it never sets the bar.
 - Open each live site, not its thumbnail, in a real browser (the Playwright MCP, or the browser the owner connects): a page fetch reads the text, not the design. Look at 1440 and 390 px, scroll it, and use what it lets you do. Decline cookie banners with their own reject button; go through a loader or a sound gate, and note it.
+- Read six sites in full and the rest to their third screen, and say which.
 - Awwwards may refuse a headless browser (a 403): read its listings with a page fetch for names, badges and links, and open the live sites in the browser.
 - A site behind an age gate or a login stays unseen: note it and take the next one; never answer the gate for anyone.
 - A winner that no longer loads, or now redirects to something else, is dead: note it and take the next one.
 
 ## 4. Read each site the same way
 
-Read every site on the same axes, so the board can be compared and counted like vectors rather than remembered as moods. Copy `assets/templates/inspiration-board.md` into the scratchpad and fill one row per site:
+Read every site on the same axes, so the board can be compared and counted like vectors rather than remembered as moods. Copy `assets/templates/inspiration-board.md` into the scratchpad and fill one row per site. Run `scripts/playwright/board-read.js` on each (SKILL.md § Scripts): it reads the faces, the libraries, the curves and the colours the same way every time, so the rows can be counted.
 
 - **Register:** energy, density, boldness, play, each low, middle or high against the web at large, not against the other rows (direction.md § 1). Energy: nothing moves without input, something moves on arrival, things move on most screens. Density: one thing per screen, a few, many facts per screen. Boldness: the category's own forms, one step out, forms the category never used. Play: none, a joke, toys and hidden things. Where the category sits comes out of the count.
 - **Type:** its faces, from the font files it loads (`document.fonts`, or the network panel's `.woff2` requests). A computed `font-family` is often a hashed name; then read the file's own name table (`fc-scan` or fontTools), or mark it unchecked.
@@ -49,10 +49,10 @@ Read every site on the same axes, so the board can be compared and counted like 
 - **Layout:** the grid, and the verb and leading thing of its first three sections.
 - **Motion:** what moves on arrival and what the scroll drives, as you saw it. A curve only when the code shows it (a `cubic-bezier`, a GSAP `ease`); never guessed from a screenshot.
 - **Signature:** the one moment it is remembered for.
+- **Its quality:** what it does better than the rest, in a sentence (a discipline, a pace, a way of showing the product). This is the only thing you may carry.
 - **Tags:** its devices, its ground and its pictures from the list below, so the count runs on the same words. Add a tag when a device has none, and reuse it on later rows.
 
 `smooth-scroll`, `pinned-scene`, `horizontal-scroll`, `masked-line-reveal`, `loader`, `custom-cursor`, `magnetic-button`, `pointer-parallax`, `marquee`, `video-hero`, `oversized-wordmark`, `scroll-scrubbed-media`, `webgl-scene`, `image-hover-distortion`, `page-transition`, `sound-gate`, `sticky-stack-cards`, `bento`, `accordion-list`, `footer-giant-type`, `dark-ground`, `beige-ground`, `bright-field`, `photo-hero`, `still-life-photo`, `lifestyle-photo`, `founder-portrait`, `serif-display`, `grotesk-display`, `mono-labels`, `3d-object`, `game-404`.
-- **Its quality:** what it does better than the rest, in a sentence (a discipline, a pace, a way of showing the product). This is the only thing you may carry.
 
 Anything you couldn't see is marked unchecked, never filled from memory. Screenshots stay in the scratchpad. They are other people's work: never commit or publish them.
 

@@ -106,6 +106,7 @@ Run from the target repo's root. `<skill>` is this skill's folder.
   - `reveal-scroll.js` scrolls so every reveal fires before a screenshot and lists text still hidden afterwards.
   - `page-audit.js` measures the frame: one `<h1>`, headings over two lines, small text, small tap targets, unnamed controls, images without `alt`, untitled sections, unthemed browser surfaces, display-type descenders running into the next block, and captions floating off their pictures.
   - `overflow.js` finds what causes horizontal scroll from 320 to 1440 px and names the outermost culprits.
+  - `board-read.js` reads an inspiration-board site the same way every time: the faces it loads (by file), the motion libraries on the page, the curves its CSS declares, its ground and text colours by area, and its height in screens.
   - `console-scan.js` visits every sitemap URL and reports console errors, page errors, failed requests, 4xx/5xx and CSP violations.
 
 ## Assets and templates

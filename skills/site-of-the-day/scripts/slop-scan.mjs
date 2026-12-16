@@ -117,7 +117,7 @@ const rules = [
     hint: 'Animate transform and opacity; layout properties jank.' },
   { id: 'bounce-ease', severity: 'warn', kinds: [...CODE_KINDS, 'style'], title: 'Bounce or elastic easing',
     re: /\b(bounce|elastic)\.(out|in|inOut)\b|ease:\s*['"](bounce|elastic)/,
-    hint: 'Exponential ease-out for entrances, power4.in for impacts.' },
+    hint: "The curve of the contract's motion line; never bounce." },
   { id: 'scroll-scrub', severity: 'warn', kinds: CODE_KINDS, title: 'Video or image frames tied to the scroll',
     re: /currentTime\s*=[^=].*(progress|scroll)|(frames|images|sequence)\w*\[\s*Math\.(floor|round)\(.*(progress|scroll)/i,
     hint: 'It feels like dragging the film. Play video in real time; let the scroll move a mask or a camera (references/motion.md § 2).' },
