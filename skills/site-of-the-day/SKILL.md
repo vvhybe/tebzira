@@ -24,7 +24,7 @@ The site is finished when all of these hold, and not before:
 - It was checked in a real browser at the widths and phone heights of [verification.md](references/verification.md) § 3, in every theme, with reduced motion, on a production build.
 - On a production build with a phone profile, the largest paint comes under 2.5 s, layout shift under 0.1 and interaction under 200 ms, or the report says what misses. Axe finds nothing serious, every text passes its contrast, and the keyboard reaches everything ([verification.md](references/verification.md) § 10).
 - The owner has scrolled the first screen in their own browser and approved how it feels, not only how it looks ([direction.md](references/direction.md) § 12).
-- Your written critique scores it 9/10 or higher, or your report says plainly where it falls short ([critique.md](references/critique.md)).
+- Your written critique scores it a Site of the Day on the Awwwards jury's scale, placed between scored winners, or your report says plainly where it falls short ([critique.md](references/critique.md)).
 - On a personal site, nothing on it helps anyone find, impersonate or defraud the owner ([experience-mode.md](references/experience-mode.md) § 7).
 - It lands as PRs the team can review, with a short update they can paste.
 
@@ -39,7 +39,7 @@ The site is finished when all of these hold, and not before:
 7. **Configuration holds values.** Environment variables carry a URL, an ID or a token, never on/off switches or hardcoded constants. Derive dependent values from them. Commit only `.env.example`.
 8. **Follow the target repo.** Read its README, CONTRIBUTING, AGENTS.md and commitlint config. Use its package manager. Match its framework versions (Next 14 vs 16, Tailwind 3 vs 4, React 18 vs 19).
 9. **Secrets, internals and people stay out.** Never print, commit or echo a token the owner pastes. Public commits and PRs carry no client names, private prices or unfixed security gaps. Audit every photograph before it ships, the owner's own included: whatever ties a third party to the site comes out (a client's or a carrier's name, a container or plate number, a stranger's face as the subject, someone else's document; a crowd at the client's own event is the owner's call, asked once). A maker's name on a tool can stay. On a personal site, nothing places, identifies or impersonates the owner or anyone else (experience-mode.md § 7).
-10. **Never call it done below 9/10.** Score the work from screenshots before you report it. A self-rating of 6 or 7 offered after "done" is the sign of skipped work.
+10. **Never call it done below a Site of the Day's score.** Score the work from screenshots before you report it, as one Awwwards juror would and beside winners whose scores are published: 7.4 or more, the vote half the jurors gave recent winners (critique.md § 2). A low self-rating offered after "done" is the sign of skipped work.
 11. **Feel outranks screenshots.** Scroll moves transforms and cameras, never video frames. Pinned scenes stay near two screens. No sound the visitor didn't start. When an owner likes the idea and rejects how it behaves, keep the idea and change the mechanism.
 12. **Same craft, never the same device.** When the owner points at a finished section as the bar ("do it like that one"), they mean its level, not its mechanism. A gallery is browsed, a biography is read, a body of work is investigated: each gets a device made from its own content. A device that fits one section reads as a copy in the next. A device is how a section's content is arranged and handled, not an effect: a table set well is one. Sections differ in device and share one language (type, palette, spacing, the motion line).
 13. **Taste is decided, not defaulted.** The register, the type, the grid and the motion are written in the direction contract before code, each with a reason from this brand. An agent's defaults are the same on every brief, which is why sites built on them look alike: a value with no reason is one of them.
@@ -79,7 +79,7 @@ Check [gotchas.md](references/gotchas.md) whenever something behaves oddly. Read
 
 ## Companion skills
 
-This skill runs the whole job and calls specialists for range. At each phase, if one of these is installed and the phase has its job, invoke it with the Skill tool and bring back what it gives; if none is, the references here cover the phase. Companions widen the options, and this skill's gates stay in charge: the claims ledger, the direction contract, the feel gate and the 9/10 critique. No companion's default palette, face or layout overrides the brand. Read [companions.md](references/companions.md) for what to take from each and what to refuse.
+This skill runs the whole job and calls specialists for range. At each phase, if one of these is installed and the phase has its job, invoke it with the Skill tool and bring back what it gives; if none is, the references here cover the phase. Companions widen the options, and this skill's gates stay in charge: the claims ledger, the direction contract, the feel gate and the scored critique. No companion's default palette, face or layout overrides the brand. Read [companions.md](references/companions.md) for what to take from each and what to refuse.
 
 | Phase | Companions, if installed |
 | --- | --- |

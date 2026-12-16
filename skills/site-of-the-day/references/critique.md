@@ -1,6 +1,6 @@
 # Phase 7: Critique, scored
 
-Passing the scripted checks means nothing broken was measured. It says nothing about whether the site is good. This file is how you find out, and the rule is simple: **you don't report the work as done until your own written critique scores it 9 or higher**, or your report says plainly what keeps it below.
+Passing the scripted checks means nothing broken was measured. It says nothing about whether the site is good. This file is how you find out, and the rule is simple: **you don't report the work as done until your written critique scores it a Site of the Day (§ 2)**, or your report says plainly what keeps it below.
 
 Judge only screenshots, never the code. You wrote the code, so you will read your intentions into it. A problem visible in a screenshot is real, whatever the code says.
 
@@ -38,20 +38,26 @@ Open the desktop screenshots first, then the phone ones. Make each pass on its o
 
 ## 2. The score
 
-Four criteria, 1 to 10 each, weighted like an awards jury: **design 40%, usability 30%, creativity 20%, content 10%**.
-
-- **Design:** composition, typography, color, imagery, craft. 9–10: every screen holds as a poster; nothing could be removed or moved. 7: clean and professional, little tension. 6: tidy but anonymous, reads as a kit.
-- **Usability:** orientation in seconds, readable text, obvious actions, an honest phone version. 9–10: you know what it is and what to do without scrolling, flawless on a phone. 7: works, with one real problem.
-- **Creativity:** an idea you can state in one sentence, carried through at the boldness the contract set. 9–10: specific to this company and not seen applied this way; a quiet site scores 9 when nothing on it could move to a competitor's. 7: a tasteful version of a known approach, or this skill's own recipes reused. 6 or less: the category default.
-- **Content:** words and pictures that are specific, true and edited. 9–10: every line could only be about this company. 6 or less: slogans and filler.
+Score as one Awwwards juror does: four criteria in whole points from 1 to 10, weighted **design 40%, usability 30%, creativity 20%, content 10%**.
 
 `overall = 0.4 × design + 0.3 × usability + 0.2 × creativity + 0.1 × content`
 
-For calibration, strong award-site winners land around 7.5 to 8.5 from a jury. A 9 from you means a stranger would call it the best site in its category. If your first score for your own work is 9, score it again as the juror who didn't build it. When you can start a second agent, give it the screenshots, the contract and § 1 to § 3 of this file, and no code or word from you: its score is the score. A hero that scored 8.7 from its builder's screenshots was rejected on the owner's first scroll. Reporting 7.5 with its reasons is a correct outcome.
+What the numbers mean, from the jury's own pages (read in December 2026): an Honorable Mention needs an average of 6.5. Four recent Sites of the Day drew 72 juror votes between 6.0 and 9.0, with half at 7.4 or more, ten at 8 or more, and two at 9. The twelve Sites of the Day from 5 to 16 December averaged 7.26 to 7.67, eight of them 7.4 or more. Three Sites of the Month averaged 7.63 to 8.09. The jury publishes its scores only on Site of the Day pages.
+
+**The bar is a Site of the Day: 7.4 overall or more, no criterion under 7, and no cap from § 3.** That is the vote half the jurors gave recent winners. Only four of those 72 votes reached 8.5: a score that high names the screen that earns it.
+
+**Score by comparison, never from a blank.** Put your screenshots beside the scored winners on the inspiration board, the bar sites first; when the board holds fewer than two, add two from the Sites of the Day listing. For each criterion, name the scored site yours beats and the one that beats it, and score between them. A number with no site on either side is a guess.
+
+- **Design:** composition, typography, color, imagery, craft. 9: every screen holds as a poster; nothing could be removed or moved. 8: the first screen holds as a poster and no later screen falls back to a kit. 7: composed and well made, with screens that are only tidy. 6: clean and professional, little tension. 5 or less: anonymous, reads as a kit.
+- **Usability:** orientation in seconds, readable text, obvious actions, an honest phone version. 9: you know what it is and what to do without scrolling, flawless on a phone. 8: the same, with one small rough edge. 7: works, with one thing that slows the visitor. 6 or less: a real problem, such as an action hard to find or a phone version squeezed from the desktop.
+- **Creativity:** an idea you can state in one sentence, carried through at the boldness the contract set. 9: specific to this company and not seen applied this way; a quiet site gets there when nothing on it could move to a competitor's. 8: one idea of its own, carried from the first screen to the footer. 7: a tasteful version of a known approach, or this skill's own recipes reused. 6 or less: the category default.
+- **Content:** words and pictures that are specific, true and edited. 9: every line could only be about this company. 8: specific and edited, with the odd line any company could sign. 7: clear and true, with stretches any company could sign. 6 or less: slogans and filler.
+
+If your first score for your own work clears the bar, score it again as the juror who didn't build it. When you can start a second agent, give it the screenshots, the contract, the board's scored sites and § 1 to § 3 of this file, and no code or word from you: its score is the score. A hero its builder had scored 8.7 was rejected on the owner's first scroll. Reporting 7.1 with its reasons is a correct outcome.
 
 ## 3. Caps
 
-These override the arithmetic.
+These override the arithmetic, and a cap that applies keeps the work from done whatever the overall: fix what it names first.
 
 - A claim that isn't in the ledger as shipped, or an invented number or testimonial: **overall ≤ 5**.
 - A blank band where a reveal didn't fire, content clipped off screen, or horizontal scroll on a phone: **usability ≤ 5**.
@@ -63,7 +69,7 @@ These override the arithmetic.
 - The product never appears as real UI or real output: **design ≤ 7**.
 - The same fade on every block: **design ≤ 7**.
 - Motion well above or below the contract's energy (a page for worried visitors that performs, a launch that sits still): **design ≤ 7**.
-- Two or more mostly empty desktop screens, or running text small and grey: **design ≤ 6.5**.
+- Two or more mostly empty desktop screens, or running text small and grey: **design ≤ 6**.
 - Any placeholder (grey box, lorem, "Image here"): **content ≤ 5**.
 - The brand's name or logo not as the brand file has it: **overall ≤ 5**.
 - Video or image frames scrubbed by the scroll, or a pinned scene over about two screens: **usability ≤ 6**.
@@ -81,7 +87,9 @@ Idea (one sentence): …
 Live thing: …
 Layout words by section: hero=… / …=… / …
 Scores: design _ · usability _ · creativity _ · content _ → overall _._
+Placed between: design <scored site> < this < <scored site> · usability … · creativity … · content …
 Caps applied: …
+Bar (7.4, no criterion under 7, no cap): cleared | not yet: …
 Top three problems, most visible first, each with the screenshot and the fix:
 1. …
 2. …
@@ -108,4 +116,4 @@ When removing something leaves a gap, don't refill it with an ornament. Close th
 
 ## 6. When to stop
 
-Up to three rounds: critique, fix the top three, re-run the checks, critique again. Stop early when a round finds nothing a stranger would notice and the score is 9 or more. If the third round still scores under 9, report the score honestly with the remaining problems and what it would take to fix them. Never round up.
+Up to three rounds: critique, fix the top three, re-run the checks, critique again. Stop early when a round finds nothing a stranger would notice and the score clears the bar. If the third round still falls short of it, report the score honestly with the remaining problems and what it would take to fix them. Never round up.

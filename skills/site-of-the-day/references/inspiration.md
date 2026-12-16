@@ -49,6 +49,7 @@ Read every site on the same axes, so the board can be compared and counted like 
 - **Layout:** the grid, and the verb and leading thing of its first three sections.
 - **Motion:** what moves on arrival and what the scroll drives, as you saw it. A curve only when the code shows it (a `cubic-bezier`, a GSAP `ease`); never guessed from a screenshot.
 - **Signature:** the one moment it is remembered for.
+- **Jury score:** a Site of the Day's Awwwards page shows the jury's average and its four criteria (a page fetch reads it); copy them into the row. Honorable Mentions and nominees publish none: write "not published". The critique places the finished site between these scores (critique.md § 2).
 - **Its quality:** what it does better than the rest, in a sentence (a discipline, a pace, a way of showing the product). This is the only thing you may carry.
 - **Tags:** its devices, its ground and its pictures from the list below, so the count runs on the same words. Add a tag when a device has none, and reuse it on later rows.
 

@@ -40,4 +40,4 @@ Assumes: <any fact about the material the idea depends on, and who confirms it>
 
 **Proof:** <which ledger claims each section carries>
 
-**Done when:** verified at the widths and phone heights of verification.md § 3, every theme, reduced motion, production build; axe and speed as verification.md § 10; critique ≥ 9 or the gap reported.
+**Done when:** verified at the widths and phone heights of verification.md § 3, every theme, reduced motion, production build; axe and speed as verification.md § 10; critique at a Site of the Day's score (critique.md § 2) or the gap reported.

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../docs/site-of-the-day/banner.png" alt="site-of-the-day: makes a site worthy of a day on Awwwards, from scratch or from what's there: every claim true, its design from the brand's own material. 9/10 before anyone says done." width="100%">
+  <img src="../../docs/site-of-the-day/banner.png" alt="site-of-the-day: makes a site worthy of a day on Awwwards, from scratch or from what's there: every claim true, its design from the brand's own material. A Site of the Day's score before anyone says done." width="100%">
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@ Most design skills teach an agent taste. **site-of-the-day** teaches it the whol
 4. make the contact form **actually reach someone**,
 5. ship **SEO, social cards and security headers** as their own PR,
 6. **look at every screen** at four widths, in every theme, with reduced motion, on a production build,
-7. **score it honestly** and refuse to say "done" below 9/10,
+7. **score it honestly**, as an Awwwards juror would and beside winners whose scores are published, and refuse to say "done" below a Site of the Day's score,
 8. and hand over **PRs the team can review**, with an update they can paste.
 
 Along the way it calls the best specialist skills you have installed (design taste, motion, performance, SEO) at the phase each one is good at, and keeps its own gates in charge.
@@ -94,8 +94,8 @@ A B2B private cloud for ERP systems, taken from a template through a "ground con
 | **Three modes** | Persuade (product and company sites), Read (help centers, docs, changelogs) and Experience (portfolios, galleries, biographies) each get their own rules. A help center is not a landing page, and a biography is not a gallery. |
 | **Same craft, never the same device** | When an owner says "do it like that section", they mean its level. Each section gets a device made from its own content: a gallery is browsed, a biography is read, a body of work is investigated. |
 | **Personal sites are protected** | A portfolio is an OSINT target. Every image is audited before it ships: strangers' names in a frame, plates, signatures, anything that places home, location metadata. Contact details never sit in plain HTML. |
-| **Companions, called at their phase** | Design-taste, motion, performance and SEO skills widen the options when they're installed; the claims ledger, the direction contract, the feel gate and the 9/10 critique stay in charge. |
-| **The 9/10 rule** | A written, scored critique from screenshots, weighted like an awards jury, with caps that stop a pretty page from hiding a blank band or an invented claim. Up to three rounds; scores below 9 are reported, never rounded up. |
+| **Companions, called at their phase** | Design-taste, motion, performance and SEO skills widen the options when they're installed; the claims ledger, the direction contract, the feel gate and the scored critique stay in charge. |
+| **A Site of the Day's score** | A written critique from screenshots, scored as one Awwwards juror scores (whole points, the jury's weights) and placed between winners whose jury scores are published. The bar is 7.4, the vote half the jurors gave recent winners; caps stop a pretty page from hiding a blank band or an invented claim. Up to three rounds; scores below the bar are reported, never rounded up. |
 | **A feedback decoder** | What owners actually say ("it feels like PowerPoint", "colors out of balance", "cheap replica", "all indigo is boring") mapped to what to change. |
 | **It ships like an engineer** | Accessibility and speed in the definition of done (axe on every page, contrast for every text colour, the keyboard, a Lighthouse phone run), a contact route with bot checks that never drops a real lead and a designed team email, SEO and standards as a stacked PR, CSP and security headers, a before/after report, a `DESIGN.md` for the next agent, and PRs with a paste-ready team update. |
 | **3D when it earns it** | When a mascot or an object carries the idea: the owner's own model first, procedural reconstruction second, an exactness gate, and a headless Blender to glTF pipeline. |
@@ -112,8 +112,8 @@ flowchart TD
   M --> C["5. Contact and conversion"]
   C --> S["6. SEO and standards, as a stacked PR"]
   S --> V{"7. Verify and critique"}
-  V -- "below 9/10" --> B
-  V -- "9/10 or more" --> P["8. Ship: PRs, report, DESIGN.md"]
+  V -- "below the bar" --> B
+  V -- "a Site of the Day" --> P["8. Ship: PRs, report, DESIGN.md"]
 ```
 
 The method works on any stack; the recipes and snippets come from where they shipped (Next.js, React, Tailwind, GSAP, Cloudflare Pages), so they're Next.js-first. The agent reads one reference file per phase, only when it gets there, so the skill stays light in context: [`SKILL.md`](SKILL.md) is the map, and [`references/`](references) holds the detail.
@@ -245,7 +245,7 @@ site-of-the-day/
 │   ├── contact-email.md      the form, the route, bot checks, the team email, booking
 │   ├── seo-standards.md      rendering, metadata, social cards, JSON-LD, headers, static exports
 │   ├── verification.md       the browser loop, the scripted checks, accessibility and speed
-│   ├── critique.md           the scored critique and the 9/10 rule
+│   ├── critique.md           the scored critique and its bar
 │   ├── delivery.md           PRs, team update, before/after report, DESIGN.md
 │   ├── feedback.md           what owners say, and what to change
 │   └── gotchas.md            traps hit on real sites, with fixes

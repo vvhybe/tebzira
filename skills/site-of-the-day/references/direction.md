@@ -48,7 +48,7 @@ Middle sits between: one short intro and state-driven moments, a joke in the pro
 
 When the business sells a sense (taste, scent, touch, sound), name it in the contract. Pictures, words and pace carry it more than motion does, at any energy.
 
-A low level is not a lower standard. A quiet site is held to the same craft and the same 9/10, and its signature can be still: a photograph set exactly, a price list that reads like the shop's own, one sentence. When the owner asks for "crazy", they have set the levels; when they haven't, the visitor's state sets them.
+A low level is not a lower standard. A quiet site is held to the same craft and the same bar, and its signature can be still: a photograph set exactly, a price list that reads like the shop's own, one sentence. When the owner asks for "crazy", they have set the levels; when they haven't, the visitor's state sets them.
 
 ## 2. Find the idea
 

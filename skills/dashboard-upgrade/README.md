@@ -151,7 +151,7 @@ dashboard-upgrade/
 
 ## Standing on shoulders
 
-dashboard-upgrade doesn't teach taste on its own terms; it leaves that to the best design skills. If one is installed ([**impeccable**](https://github.com/pbakaus/impeccable), [**taste-skill**](https://github.com/Leonxlnx/taste-skill) or Anthropic's `frontend-design`), it loads it in the spice phase. It also shares its 9/10 rule and its feedback decoder with its sibling, [site-of-the-day](../site-of-the-day/README.md).
+dashboard-upgrade doesn't teach taste on its own terms; it leaves that to the best design skills. If one is installed ([**impeccable**](https://github.com/pbakaus/impeccable), [**taste-skill**](https://github.com/Leonxlnx/taste-skill) or Anthropic's `frontend-design`), it loads it in the spice phase. It also shares its feedback decoder, and the rule of scoring before anyone says done, with its sibling, [site-of-the-day](../site-of-the-day/README.md), which scores on the Awwwards jury's own scale.
 
 ## Contributing
 
