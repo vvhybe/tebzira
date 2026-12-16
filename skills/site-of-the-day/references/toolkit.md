@@ -46,6 +46,8 @@ The niche comes from the brand's own world more than from other websites: the pr
 | [Rijksmuseum collection](https://www.rijksmuseum.nl/en/rijksstudio) | A museum's collection online. Check each image's rights before you use it | Free to browse |
 | [Are.na](https://www.are.na) | Channels of saved references people keep by topic | Free tier; paid plans |
 
+For a developer's portfolio, a dev tool or a technical studio, the trade's own matter is the repository. [One computing student's portfolio](https://karloks.com/projects/infradeck) is built from it: each project page renders the project's README with a switch to its source file, sets the README's frontmatter as a spec card (status, role, duration, stack) and shows the commit hash beside the date, and the home page draws the student's subject, a model's weights, as a numbered figure with a caption. Read it for the principle. Its devices are its own and count as taken (direction.md § 2).
+
 ## 3. Type
 
 For the type procedure (direction.md § 5): checking what a face already means, then finding a shortlist from more than one source.
